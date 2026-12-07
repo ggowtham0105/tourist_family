@@ -1,0 +1,18 @@
+{
+  "status": "completed",
+  "states_extracted": 36,
+  "tn_districts_extracted": 38,
+  "extracted": 49,
+  "validated": 49,
+  "rejected": 0,
+  "duplicates": 0,
+  "loaded": {
+    "sources": 5,
+    "categories": 8,
+    "states": 36,
+    "districts": 38,
+    "cities": 0,
+    "destinations": 49,
+    "attractions": 65
+  }
+}

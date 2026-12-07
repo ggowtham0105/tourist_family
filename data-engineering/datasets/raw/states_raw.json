@@ -1,0 +1,2351 @@
+{
+  "states": [
+    {
+      "code": "AP",
+      "name": "Andhra Pradesh",
+      "slug": "andhra-pradesh",
+      "local_name": "ఆంధ్రప్రదేశ్",
+      "territory_type": "state",
+      "region": "South",
+      "capital": "Amaravati",
+      "tagline": "Sacred Tirumala Hills, Buddhist Stupas & Bay of Bengal Coast",
+      "introduction": "Andhra Pradesh blends Dravidian temple heritage at Tirupati and Lepakshi with ancient Buddhist sites along the Krishna delta, coastal Visakhapatnam beaches, and the Eastern Ghats valleys of Araku.",
+      "popular_cities": [
+        "Visakhapatnam",
+        "Tirupati",
+        "Vijayawada",
+        "Araku Valley",
+        "Gandikota"
+      ],
+      "cultural_highlights": [
+        "Kuchipudi Classical Dance",
+        "Kalamkari Textile Art",
+        "Tirumala Pilgrimage Traditions"
+      ],
+      "local_food": [
+        "Andhra Meals",
+        "Pesarattu",
+        "Gongura Pachadi",
+        "Tirupati Laddu",
+        "Pootharekulu"
+      ],
+      "recommended_duration_days": 5,
+      "best_visiting_season": "October to March",
+      "best_season_source": "Andhra Pradesh Tourism Development Corporation (APTDC)",
+      "best_season_qualification": "Coastal humidity and summer heat peak April–June; Araku Valley remains cooler year-round.",
+      "latitude": 15.9129,
+      "longitude": 79.74,
+      "hero_image_url": "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=1400&q=80",
+      "image_attribution": "Unsplash Open Attribution"
+    },
+    {
+      "code": "AR",
+      "name": "Arunachal Pradesh",
+      "slug": "arunachal-pradesh",
+      "local_name": "अरुणाचल प्रदेश",
+      "territory_type": "state",
+      "region": "Northeast",
+      "capital": "Itanagar",
+      "tagline": "Land of the Dawn-Lit Mountains, Tawang Monastery & Alpine Valleys",
+      "introduction": "India's northeasternmost Himalayan frontier features high-altitude Buddhist monasteries in Tawang, lush orchid valleys in Ziro, and vibrant indigenous tribal traditions. Note: Domestic travelers require an Inner Line Permit (ILP).",
+      "popular_cities": [
+        "Tawang",
+        "Ziro",
+        "Itanagar",
+        "Bomdila",
+        "Mechuka"
+      ],
+      "cultural_highlights": [
+        "Tawang Monastery (Galden Namgey Lhatse)",
+        "Ziro Music & Apatani Heritage",
+        "Losar Festival"
+      ],
+      "local_food": [
+        "Thukpa",
+        "Momos",
+        "Apong Millet Brew",
+        "Bamboo Shoot Curry"
+      ],
+      "recommended_duration_days": 7,
+      "best_visiting_season": "October to April",
+      "best_season_source": "Arunachal Pradesh Tourism",
+      "best_season_qualification": "Monsoon landslides affect mountain passes June–September; Sela Pass may see snow Dec–Feb.",
+      "latitude": 27.1,
+      "longitude": 93.6167,
+      "hero_image_url": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1400&q=80",
+      "image_attribution": "Unsplash Open Attribution"
+    },
+    {
+      "code": "AS",
+      "name": "Assam",
+      "slug": "assam",
+      "local_name": "অসম",
+      "territory_type": "state",
+      "region": "Northeast",
+      "capital": "Dispur",
+      "tagline": "Brahmaputra River Islands, One-Horned Rhinos & Tea Estates",
+      "introduction": "Centered along the mighty Brahmaputra Valley, Assam is world-renowned for Kaziranga National Park, the river island of Majuli, Kamakhya Temple, and sprawling heritage tea gardens.",
+      "popular_cities": [
+        "Guwahati",
+        "Kaziranga",
+        "Jorhat",
+        "Majuli",
+        "Sivasagar"
+      ],
+      "cultural_highlights": [
+        "Bihu Folk Festivals",
+        "Sattriya Neo-Vaishnavite Heritage",
+        "Muga Golden Silk"
+      ],
+      "local_food": [
+        "Assam Laksa / Khar",
+        "Masor Tenga",
+        "Assam Orthodox Tea",
+        "Pitha"
+      ],
+      "recommended_duration_days": 5,
+      "best_visiting_season": "November to April",
+      "best_season_source": "Assam Tourism Development Corporation",
+      "best_season_qualification": "Kaziranga & Manas National Parks typically close during monsoon flooding (May–October).",
+      "latitude": 26.2006,
+      "longitude": 92.9376,
+      "hero_image_url": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1400&q=80",
+      "image_attribution": "Unsplash Open Attribution"
+    },
+    {
+      "code": "BR",
+      "name": "Bihar",
+      "slug": "bihar",
+      "local_name": "बिहार",
+      "territory_type": "state",
+      "region": "East",
+      "capital": "Patna",
+      "tagline": "Bodh Gaya Enlightenment, Ancient Nalanda & Magadhan Heritage",
+      "introduction": "Bihar preserves monumental chapters of world history: Bodh Gaya's Mahabodhi Temple UNESCO site, the ancient monastic university ruins of Nalanda, Rajgir hills, and Vaishali.",
+      "popular_cities": [
+        "Bodh Gaya",
+        "Patna",
+        "Rajgir",
+        "Nalanda",
+        "Vaishali"
+      ],
+      "cultural_highlights": [
+        "Mahabodhi Temple Complex",
+        "Madhubani Mithila Painting",
+        "Chhath Puja"
+      ],
+      "local_food": [
+        "Litti Chokha",
+        "Sattu Paratha",
+        "Khaja",
+        "Thekua"
+      ],
+      "recommended_duration_days": 4,
+      "best_visiting_season": "October to March",
+      "best_season_source": "Bihar State Tourism Development Corporation",
+      "best_season_qualification": "Gangetic plains reach 40°C+ in April–June; winter offers comfortable pilgrimage weather.",
+      "latitude": 25.0961,
+      "longitude": 85.3131,
+      "hero_image_url": "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1400&q=80",
+      "image_attribution": "Unsplash Open Attribution"
+    },
+    {
+      "code": "CG",
+      "name": "Chhattisgarh",
+      "slug": "chhattisgarh",
+      "local_name": "छत्तीसगढ़",
+      "territory_type": "state",
+      "region": "Central",
+      "capital": "Raipur",
+      "tagline": "Chitrakote Cascades, Bastar Tribal Art & Dense Sal Forests",
+      "introduction": "Nicknamed the Rice Bowl of Central India, Chhattisgarh boasts dramatic Indravati waterfalls at Chitrakote, ancient brick temples at Sirpur, and Kanger Valley caves.",
+      "popular_cities": [
+        "Raipur",
+        "Jagdalpur",
+        "Bilaspur",
+        "Sirpur",
+        "Mainpat"
+      ],
+      "cultural_highlights": [
+        "Bastar Bell Metal (Dhokra) Craft",
+        "Bhoramdeo Architecture",
+        "Pandavani Folk Narrative"
+      ],
+      "local_food": [
+        "Chila",
+        "Faraa",
+        "Muthia",
+        "Bafauri"
+      ],
+      "recommended_duration_days": 4,
+      "best_visiting_season": "October to February",
+      "best_season_source": "Chhattisgarh Tourism Board",
+      "best_season_qualification": "Post-monsoon October–December showcases Chitrakote Falls at full flow with clear roads.",
+      "latitude": 21.2787,
+      "longitude": 81.8661,
+      "hero_image_url": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1400&q=80",
+      "image_attribution": "Unsplash Open Attribution"
+    },
+    {
+      "code": "GA",
+      "name": "Goa",
+      "slug": "goa",
+      "local_name": "गोंय",
+      "territory_type": "state",
+      "region": "West",
+      "capital": "Panaji",
+      "tagline": "Konkan Beaches, UNESCO Latin Quarters & Western Ghats Spice Farms",
+      "introduction": "India's coastal gem pairs 105 km of Arabian Sea beaches with UNESCO-listed Old Goa churches, Portuguese-era Fontainhas lanes, Dudhsagar Falls, and Konkan-Portuguese cuisine.",
+      "popular_cities": [
+        "Panaji",
+        "Margao",
+        "Calangute",
+        "Palolem",
+        "Old Goa"
+      ],
+      "cultural_highlights": [
+        "Basilica of Bom Jesus",
+        "Fontainhas Heritage Precinct",
+        "Shigmo & Carnival"
+      ],
+      "local_food": [
+        "Goan Fish Curry",
+        "Xacuti",
+        "Bebinca",
+        "Poi Bread",
+        "Sorpotel"
+      ],
+      "recommended_duration_days": 4,
+      "best_visiting_season": "November to February",
+      "best_season_source": "Goa Tourism Development Corporation (GTDC)",
+      "best_season_qualification": "Peak dry coastal season; June–September monsoon offers lush Dudhsagar Falls but limited beach shacks.",
+      "latitude": 15.2993,
+      "longitude": 74.124,
+      "hero_image_url": "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=1400&q=80",
+      "image_attribution": "Unsplash Open Attribution"
+    },
+    {
+      "code": "GJ",
+      "name": "Gujarat",
+      "slug": "gujarat",
+      "local_name": "ગુજરાત",
+      "territory_type": "state",
+      "region": "West",
+      "capital": "Gandhinagar",
+      "tagline": "White Rann of Kutch, Asiatic Lions & Stepwell Marvels",
+      "introduction": "Gujarat spans the salt desert of Kutch, the world's only wild Asiatic lion sanctuary in Gir, UNESCO stepwells at Rani ki Vav, Dwarka & Somnath shrines, and Ahmedabad's heritage pols.",
+      "popular_cities": [
+        "Ahmedabad",
+        "Bhuj",
+        "Udaipur/Dwarka",
+        "Somnath",
+        "Vadodara",
+        "Sasan Gir"
+      ],
+      "cultural_highlights": [
+        "Rann Utsav",
+        "Rani ki Vav Stepwell",
+        "Navratri Garba",
+        "Patola Silk Weaving"
+      ],
+      "local_food": [
+        "Dhokla",
+        "Undhiyu",
+        "Khandvi",
+        "Kathiyawadi Thali",
+        "Fafda Jalebi"
+      ],
+      "recommended_duration_days": 6,
+      "best_visiting_season": "November to February",
+      "best_season_source": "Tourism Corporation of Gujarat Limited (TCGL)",
+      "best_season_qualification": "Gir National Park is closed mid-June to mid-October; Great Rann white salt desert forms Nov–Feb.",
+      "latitude": 22.2587,
+      "longitude": 71.1924,
+      "hero_image_url": "https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?auto=format&fit=crop&w=1400&q=80",
+      "image_attribution": "Unsplash Open Attribution"
+    },
+    {
+      "code": "HR",
+      "name": "Haryana",
+      "slug": "haryana",
+      "local_name": "हरियाणा",
+      "territory_type": "state",
+      "region": "North",
+      "capital": "Chandigarh",
+      "tagline": "Sacred Kurukshetra, Sultanpur Wetlands & Surajkund Craft Heritage",
+      "introduction": "Surrounding the National Capital Region, Haryana anchors the epic history of Kurukshetra, migratory bird sanctuaries at Sultanpur, Morni Hills, and the annual Surajkund Crafts Mela.",
+      "popular_cities": [
+        "Kurukshetra",
+        "Gurugram",
+        "Faridabad",
+        "Panchkula",
+        "Panipat"
+      ],
+      "cultural_highlights": [
+        "Surajkund International Crafts Mela",
+        "Brahma Sarovar",
+        "Pinjore Mughal Gardens"
+      ],
+      "local_food": [
+        "Bajra Khichdi",
+        "Kachri Chutney",
+        "Kadhi Pakora",
+        "Lassi"
+      ],
+      "recommended_duration_days": 3,
+      "best_visiting_season": "October to March",
+      "best_season_source": "Haryana Tourism Corporation",
+      "best_season_qualification": "Migratory birds peak at Sultanpur Nov–Feb; Surajkund Mela is traditionally held in February.",
+      "latitude": 29.0588,
+      "longitude": 76.0856,
+      "hero_image_url": "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1400&q=80",
+      "image_attribution": "Unsplash Open Attribution"
+    },
+    {
+      "code": "HP",
+      "name": "Himachal Pradesh",
+      "slug": "himachal-pradesh",
+      "local_name": "हिमाचल प्रदेश",
+      "territory_type": "state",
+      "region": "North",
+      "capital": "Shimla",
+      "tagline": "Snow-Crowned Valleys, Kalka–Shimla Toy Train & Spiti Monasteries",
+      "introduction": "Nestled in the Western Himalayas, Himachal Pradesh offers colonial-era ridge towns like Shimla, cedar forests in Manali, Tibetan heritage in Dharamshala, and high-altitude cold deserts in Spiti.",
+      "popular_cities": [
+        "Shimla",
+        "Manali",
+        "Dharamshala",
+        "Kasol",
+        "Dalhousie",
+        "Kaza"
+      ],
+      "cultural_highlights": [
+        "UNESCO Kalka–Shimla Mountain Railway",
+        "Kullu Dussehra",
+        "Key Monastery"
+      ],
+      "local_food": [
+        "Himachali Dham",
+        "Siddu",
+        "Chana Madra",
+        "Trout Fish"
+      ],
+      "recommended_duration_days": 6,
+      "best_visiting_season": "March to June and September to December",
+      "best_season_source": "Himachal Pradesh Tourism Development Corporation (HPTDC)",
+      "best_season_qualification": "Summer (Mar–Jun) opens high passes like Spiti/Rohtang; Dec–Feb brings snowfall in Shimla/Manali.",
+      "latitude": 31.1048,
+      "longitude": 77.1734,
+      "hero_image_url": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1400&q=80",
+      "image_attribution": "Unsplash Open Attribution"
+    },
+    {
+      "code": "JH",
+      "name": "Jharkhand",
+      "slug": "jharkhand",
+      "local_name": "झारखंड",
+      "territory_type": "state",
+      "region": "East",
+      "capital": "Ranchi",
+      "tagline": "Plateau Waterfalls, Parasnath Sacred Hills & Betla Wildlife",
+      "introduction": "Named the Land of Forests, Jharkhand spans the Chotanagpur Plateau with dramatic cascades near Ranchi (Hundru & Dassam Falls), Deoghar's Baidyanath Dham, and Betla National Park.",
+      "popular_cities": [
+        "Ranchi",
+        "Deoghar",
+        "Jamshedpur",
+        "Netarhat",
+        "Hazaribagh"
+      ],
+      "cultural_highlights": [
+        "Sohrai & Kohvar Wall Art",
+        "Chhau Dance",
+        "Parasnath Jain Pilgrimage"
+      ],
+      "local_food": [
+        "Dhuska",
+        "Litti Chokha",
+        "Chilka Roti",
+        "Rugra Mushroom"
+      ],
+      "recommended_duration_days": 4,
+      "best_visiting_season": "October to March",
+      "best_season_source": "Jharkhand Tourism Development Corporation",
+      "best_season_qualification": "Post-monsoon Oct–Dec maximizes waterfall flow with pleasant plateau temperatures.",
+      "latitude": 23.6102,
+      "longitude": 85.2799,
+      "hero_image_url": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1400&q=80",
+      "image_attribution": "Unsplash Open Attribution"
+    },
+    {
+      "code": "KA",
+      "name": "Karnataka",
+      "slug": "karnataka",
+      "local_name": "ಕರ್ನಾಟಕ",
+      "territory_type": "state",
+      "region": "South",
+      "capital": "Bengaluru",
+      "tagline": "Hampi Stone Chariots, Coorg Coffee Mist & Royal Mysuru",
+      "introduction": "Karnataka stretches from UNESCO Vijayanagara boulders at Hampi and Hoysala temples to misty Kodagu coffee estates, Mysuru Palace, Bandipur tiger reserves, and Gokarna beaches.",
+      "popular_cities": [
+        "Bengaluru",
+        "Mysuru",
+        "Hampi",
+        "Coorg (Madikeri)",
+        "Gokarna",
+        "Chikkamagaluru"
+      ],
+      "cultural_highlights": [
+        "Hampi UNESCO Group of Monuments",
+        "Mysuru Dasara",
+        "Yakshagana Theater"
+      ],
+      "local_food": [
+        "Bisi Bele Bath",
+        "Mysore Pak",
+        "Neer Dosa",
+        "Pandi Curry",
+        "Maddur Vada"
+      ],
+      "recommended_duration_days": 6,
+      "best_visiting_season": "October to March",
+      "best_season_source": "Karnataka State Tourism Development Corporation (KSTDC)",
+      "best_season_qualification": "Monsoon (Jul–Sep) turns Western Ghats waterfalls dramatic; Oct–Mar is optimal across plains and hills.",
+      "latitude": 15.3173,
+      "longitude": 75.7139,
+      "hero_image_url": "https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?auto=format&fit=crop&w=1400&q=80",
+      "image_attribution": "Unsplash Open Attribution"
+    },
+    {
+      "code": "KL",
+      "name": "Kerala",
+      "slug": "kerala",
+      "local_name": "കേരളം",
+      "territory_type": "state",
+      "region": "South",
+      "capital": "Thiruvananthapuram",
+      "tagline": "Emerald Backwaters, Munnar Tea Slopes & Spice Coast Heritage",
+      "introduction": "Known as God's Own Country, Kerala connects tranquil Alappuzha backwaters, Fort Kochi's maritime quarters, Munnar's high-altitude tea gardens, and Periyar's wildlife corridors.",
+      "popular_cities": [
+        "Kochi",
+        "Munnar",
+        "Alappuzha",
+        "Thiruvananthapuram",
+        "Wayanad",
+        "Thekkady"
+      ],
+      "cultural_highlights": [
+        "Kathakali & Kalaripayattu",
+        "Vallam Kali Snake Boat Races",
+        "Onam Sadya"
+      ],
+      "local_food": [
+        "Appam with Stew",
+        "Kerala Sadya",
+        "Karimeen Pollichathu",
+        "Malabar Parotta"
+      ],
+      "recommended_duration_days": 6,
+      "best_visiting_season": "September to March",
+      "best_season_source": "Kerala Tourism (Department of Tourism, Govt. of Kerala)",
+      "best_season_qualification": "Southwest monsoon (Jun–Aug) is prime for Ayurvedic wellness; Sep–Mar offers dry backwater & hill weather.",
+      "latitude": 10.8505,
+      "longitude": 76.2711,
+      "hero_image_url": "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=1400&q=80",
+      "image_attribution": "Unsplash Open Attribution"
+    },
+    {
+      "code": "MP",
+      "name": "Madhya Pradesh",
+      "slug": "madhya-pradesh",
+      "local_name": "मध्य प्रदेश",
+      "territory_type": "state",
+      "region": "Central",
+      "capital": "Bhopal",
+      "tagline": "Khajuraho Sculptures, Sanchi Stupas & Iconic Tiger Reserves",
+      "introduction": "The Heart of Incredible India holds three UNESCO heritage icons—Khajuraho, Sanchi, and Bhimbetka rock shelters—alongside Kanha and Bandhavgarh national parks and Mahakal Ujjain.",
+      "popular_cities": [
+        "Bhopal",
+        "Indore",
+        "Khajuraho",
+        "Ujjain",
+        "Gwalior",
+        "Orchha"
+      ],
+      "cultural_highlights": [
+        "Khajuraho Temple Architecture",
+        "Sanchi Buddhist Stupa",
+        "Chanderi & Maheshwari Weaves"
+      ],
+      "local_food": [
+        "Poha Jalebi",
+        "Dal Bafla",
+        "Bhutte Ka Kees",
+        "Indori Sarafa Chaat"
+      ],
+      "recommended_duration_days": 6,
+      "best_visiting_season": "October to March",
+      "best_season_source": "Madhya Pradesh Tourism Board",
+      "best_season_qualification": "National parks (Kanha, Bandhavgarh, Pench) remain closed July–September during monsoon.",
+      "latitude": 22.9734,
+      "longitude": 78.6569,
+      "hero_image_url": "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1400&q=80",
+      "image_attribution": "Unsplash Open Attribution"
+    },
+    {
+      "code": "MH",
+      "name": "Maharashtra",
+      "slug": "maharashtra",
+      "local_name": "महाराष्ट्र",
+      "territory_type": "state",
+      "region": "West",
+      "capital": "Mumbai",
+      "tagline": "Ajanta–Ellora Caves, Sahyadri Forts & Vibrant Coastal Metropolis",
+      "introduction": "Maharashtra blends Mumbai's cosmopolitan coast and Elephanta Caves with the rock-cut UNESCO sanctuaries of Ajanta & Ellora, Sahyadri hill forts, Konkan beaches, and Tadoba forests.",
+      "popular_cities": [
+        "Mumbai",
+        "Pune",
+        "Chhatrapati Sambhajinagar",
+        "Nashik",
+        "Mahabaleshwar",
+        "Lonavala"
+      ],
+      "cultural_highlights": [
+        "Ajanta & Ellora UNESCO Caves",
+        "Chhatrapati Shivaji Maharaj Fort Heritage",
+        "Lavani & Ganeshotsav"
+      ],
+      "local_food": [
+        "Vada Pav",
+        "Misal Pav",
+        "Puran Poli",
+        "Modak",
+        "Malvani Seafood"
+      ],
+      "recommended_duration_days": 6,
+      "best_visiting_season": "October to March",
+      "best_season_source": "Maharashtra Tourism Development Corporation (MTDC)",
+      "best_season_qualification": "Sahyadri hills (Lonavala, Mahabaleshwar) also draw monsoon visitors Jun–Sep for misty valleys.",
+      "latitude": 19.7515,
+      "longitude": 75.7139,
+      "hero_image_url": "https://images.unsplash.com/photo-1567157577867-05ccb1388e66?auto=format&fit=crop&w=1400&q=80",
+      "image_attribution": "Unsplash Open Attribution"
+    },
+    {
+      "code": "MN",
+      "name": "Manipur",
+      "slug": "manipur",
+      "local_name": "মণিপুর",
+      "territory_type": "state",
+      "region": "Northeast",
+      "capital": "Imphal",
+      "tagline": "Floating Phumdis of Loktak Lake & Classical Manipuri Dance",
+      "introduction": "Surrounded by forested hills, Manipur centers around the unique floating national park of Keibul Lamjao on Loktak Lake, Ima Keithel women's market, and Kangla Fort in Imphal.",
+      "popular_cities": [
+        "Imphal",
+        "Moirang",
+        "Ukhrul",
+        "Senapati"
+      ],
+      "cultural_highlights": [
+        "Keibul Lamjao Floating Park",
+        "Sangai Festival",
+        "Ima Keithel All-Women Market"
+      ],
+      "local_food": [
+        "Eromba",
+        "Chamthong",
+        "Chak-hao Black Rice Kheer",
+        "Singju"
+      ],
+      "recommended_duration_days": 4,
+      "best_visiting_season": "October to March",
+      "best_season_source": "Manipur Tourism",
+      "best_season_qualification": "Cool, dry winter aligns with November Sangai Festival and clear visibility over Loktak Lake.",
+      "latitude": 24.6637,
+      "longitude": 93.9063,
+      "hero_image_url": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1400&q=80",
+      "image_attribution": "Unsplash Open Attribution"
+    },
+    {
+      "code": "ML",
+      "name": "Meghalaya",
+      "slug": "meghalaya",
+      "local_name": "মেঘালয়",
+      "territory_type": "state",
+      "region": "Northeast",
+      "capital": "Shillong",
+      "tagline": "Living Root Bridges, Crystal Dawki River & Cloud-Kissed Plateaus",
+      "introduction": "The Abode of Clouds is famous for Khasi bio-engineered living root bridges in Nongriat, roaring waterfalls around Sohra (Cherrapunji), Dawki's Umngot River, and Shillong's music culture.",
+      "popular_cities": [
+        "Shillong",
+        "Sohra (Cherrapunji)",
+        "Mawlynnong",
+        "Dawki",
+        "Jowai"
+      ],
+      "cultural_highlights": [
+        "Living Root Bridges (Jingkieng Jri)",
+        "Shillong Rock & Acoustic Culture",
+        "Wangala Harvest Dance"
+      ],
+      "local_food": [
+        "Jadoh",
+        "Dohneiiong",
+        "Tungrymbai",
+        "Pukhlein"
+      ],
+      "recommended_duration_days": 5,
+      "best_visiting_season": "October to May",
+      "best_season_source": "Meghalaya Tourism",
+      "best_season_qualification": "Post-monsoon Oct–Mar reveals crystal-clear Umngot River waters; Jul–Aug brings world-record rainfall.",
+      "latitude": 25.467,
+      "longitude": 91.3662,
+      "hero_image_url": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1400&q=80",
+      "image_attribution": "Unsplash Open Attribution"
+    },
+    {
+      "code": "MZ",
+      "name": "Mizoram",
+      "slug": "mizoram",
+      "local_name": "Mizoram",
+      "territory_type": "state",
+      "region": "Northeast",
+      "capital": "Aizawl",
+      "tagline": "Ridge-Top Aizawl, Phawngpui Blue Mountain & Bamboo Valleys",
+      "introduction": "Mizoram's dramatic parallel mountain ridges cradle vibrant hilltop Aizawl, Vantawng Falls, Reiek Heritage Village, and the sacred Phawngpui Peak. Note: Domestic visitors require an Inner Line Permit (ILP).",
+      "popular_cities": [
+        "Aizawl",
+        "Lunglei",
+        "Champhai",
+        "Reiek"
+      ],
+      "cultural_highlights": [
+        "Chapchar Kut Festival",
+        "Cheraw Bamboo Dance",
+        "Puan Traditional Handloom"
+      ],
+      "local_food": [
+        "Bai",
+        "Vawksa Rep",
+        "Sawhchiar",
+        "Sanpiau"
+      ],
+      "recommended_duration_days": 4,
+      "best_visiting_season": "October to March",
+      "best_season_source": "Mizoram Tourism",
+      "best_season_qualification": "Dry winter skies keep mountain ridge roads clear and ideal for Reiek and Phawngpui treks.",
+      "latitude": 23.1645,
+      "longitude": 92.9376,
+      "hero_image_url": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1400&q=80",
+      "image_attribution": "Unsplash Open Attribution"
+    },
+    {
+      "code": "NL",
+      "name": "Nagaland",
+      "slug": "nagaland",
+      "local_name": "Nagaland",
+      "territory_type": "state",
+      "region": "Northeast",
+      "capital": "Kohima",
+      "tagline": "Dzukou Valley Blooms, Hornbill Traditions & Naga Heritage Villages",
+      "introduction": "Nagaland combines dramatic emerald valleys in Dzukou, WWII history in Kohima, the sustainable village of Khonoma, and rich warrior-tribe crafts. Note: Domestic travelers require an Inner Line Permit (ILP).",
+      "popular_cities": [
+        "Kohima",
+        "Dimapur",
+        "Khonoma",
+        "Mokokchung",
+        "Mon"
+      ],
+      "cultural_highlights": [
+        "Hornbill Festival (Kisama)",
+        "Khonoma Green Village",
+        "Naga Shawl Weaving"
+      ],
+      "local_food": [
+        "Smoked Pork with Bamboo Shoot",
+        "Axone",
+        "Galho",
+        "Raja Mircha Chutney"
+      ],
+      "recommended_duration_days": 5,
+      "best_visiting_season": "October to May",
+      "best_season_source": "Nagaland Tourism",
+      "best_season_qualification": "Hornbill Festival occurs Dec 1–10 annually; Dzukou Valley lilies bloom Jun–Jul (monsoon conditions).",
+      "latitude": 26.1584,
+      "longitude": 94.5624,
+      "hero_image_url": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1400&q=80",
+      "image_attribution": "Unsplash Open Attribution"
+    },
+    {
+      "code": "OD",
+      "name": "Odisha",
+      "slug": "odisha",
+      "local_name": "ଓଡ଼ିଶା",
+      "territory_type": "state",
+      "region": "East",
+      "capital": "Bhubaneswar",
+      "tagline": "Konark Sun Chariot, Puri Jagannath & Chilika Lagoon Dolphins",
+      "introduction": "Odisha's Golden Triangle links Bhubaneswar's Kalinga temples with Puri's sacred seafront and the UNESCO Konark Sun Temple, complemented by Chilika Lake's brackish lagoon and Raghurajpur craft village.",
+      "popular_cities": [
+        "Bhubaneswar",
+        "Puri",
+        "Konark",
+        "Chilika",
+        "Cuttack"
+      ],
+      "cultural_highlights": [
+        "Konark Sun Temple UNESCO Site",
+        "Odissi Classical Dance",
+        "Pattachitra Scroll Art"
+      ],
+      "local_food": [
+        "Dalma",
+        "Chhena Poda",
+        "Pakhala Bhata",
+        "Mahaprasad"
+      ],
+      "recommended_duration_days": 5,
+      "best_visiting_season": "October to March",
+      "best_season_source": "Odisha Tourism (OTDC)",
+      "best_season_qualification": "Migratory birds fill Chilika Lake Nov–Feb; coastal heat and cyclone risk rise May–Oct.",
+      "latitude": 20.9517,
+      "longitude": 85.0985,
+      "hero_image_url": "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=1400&q=80",
+      "image_attribution": "Unsplash Open Attribution"
+    },
+    {
+      "code": "PB",
+      "name": "Punjab",
+      "slug": "punjab",
+      "local_name": "ਪੰਜਾਬ",
+      "territory_type": "state",
+      "region": "North",
+      "capital": "Chandigarh",
+      "tagline": "Golden Temple Serenity, Living Heritage & Hearty Hospitality",
+      "introduction": "Land of Five Rivers, Punjab centers around Amritsar's gleaming Harmandir Sahib (Golden Temple), Jallianwala Bagh, Anandpur Sahib's Khalsa heritage, and rich agricultural traditions.",
+      "popular_cities": [
+        "Amritsar",
+        "Chandigarh",
+        "Patiala",
+        "Jalandhar",
+        "Anandpur Sahib"
+      ],
+      "cultural_highlights": [
+        "Sri Harmandir Sahib",
+        "Bhangra & Giddha Folk Traditions",
+        "Phulkari Embroidery"
+      ],
+      "local_food": [
+        "Amritsari Kulcha",
+        "Sarson da Saag & Makki di Roti",
+        "Lassi",
+        "Pinni"
+      ],
+      "recommended_duration_days": 3,
+      "best_visiting_season": "October to March",
+      "best_season_source": "Punjab Heritage & Tourism Promotion Board",
+      "best_season_qualification": "Pleasant daytime sun and cool evenings contrast with intense May–June summer heat.",
+      "latitude": 31.1471,
+      "longitude": 75.3412,
+      "hero_image_url": "https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=1400&q=80",
+      "image_attribution": "Unsplash Open Attribution"
+    },
+    {
+      "code": "RJ",
+      "name": "Rajasthan",
+      "slug": "rajasthan",
+      "local_name": "राजस्थान",
+      "territory_type": "state",
+      "region": "North",
+      "capital": "Jaipur",
+      "tagline": "Pink City Palaces, Thar Desert Dunes & Rajput Hill Forts",
+      "introduction": "India's largest state showcases royal fortresses in Jaipur, Jodhpur, Jaisalmer, and Chittorgarh, lakeside romance in Udaipur, Pushkar fairs, and Ranthambore wildlife.",
+      "popular_cities": [
+        "Jaipur",
+        "Udaipur",
+        "Jodhpur",
+        "Jaisalmer",
+        "Pushkar",
+        "Mount Abu"
+      ],
+      "cultural_highlights": [
+        "UNESCO Hill Forts of Rajasthan",
+        "Kalbeliya Folk Music",
+        "Block Printing & Blue Pottery"
+      ],
+      "local_food": [
+        "Dal Baati Churma",
+        "Laal Maas",
+        "Pyaaz Kachori",
+        "Ghevar",
+        "Ker Sangri"
+      ],
+      "recommended_duration_days": 7,
+      "best_visiting_season": "October to March",
+      "best_season_source": "Rajasthan Tourism Development Corporation (RTDC)",
+      "best_season_qualification": "Desert temperatures frequently exceed 43°C April–June; winter nights in Jaisalmer drop near 8°C.",
+      "latitude": 27.0238,
+      "longitude": 74.2179,
+      "hero_image_url": "https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=1400&q=80",
+      "image_attribution": "Unsplash Open Attribution"
+    },
+    {
+      "code": "SK",
+      "name": "Sikkim",
+      "slug": "sikkim",
+      "local_name": "सिक्किम",
+      "territory_type": "state",
+      "region": "Northeast",
+      "capital": "Gangtok",
+      "tagline": "Khangchendzonga Peaks, Alpine Lakes & Organic Mountain Culture",
+      "introduction": "India's first fully organic state cradles Kanchenjunga panoramas, Rumtek Monastery, Tsomgo glacial lake, Yumthang Valley blooms, and Pelling skywalks.",
+      "popular_cities": [
+        "Gangtok",
+        "Pelling",
+        "Lachung",
+        "Lachen",
+        "Ravangla"
+      ],
+      "cultural_highlights": [
+        "Khangchendzonga National Park UNESCO Site",
+        "Rumtek & Pemayangtse Monasteries",
+        "Saga Dawa"
+      ],
+      "local_food": [
+        "Phagshapa",
+        "Gundruk Soup",
+        "Momos",
+        "Sael Roti",
+        "Temi Organic Tea"
+      ],
+      "recommended_duration_days": 5,
+      "best_visiting_season": "March to May and October to December",
+      "best_season_source": "Sikkim Tourism & Civil Aviation Department",
+      "best_season_qualification": "Spring brings rhododendron blooms in Yumthang; autumn gives clearest Kanchenjunga visibility.",
+      "latitude": 27.533,
+      "longitude": 88.5122,
+      "hero_image_url": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1400&q=80",
+      "image_attribution": "Unsplash Open Attribution"
+    },
+    {
+      "code": "TN",
+      "name": "Tamil Nadu",
+      "slug": "tamil-nadu",
+      "local_name": "தமிழ்நாடு",
+      "territory_type": "state",
+      "region": "South",
+      "capital": "Chennai",
+      "tagline": "Cradle of Dravidian Temple Architecture, Classical Arts & Misty Hills",
+      "introduction": "Tamil Nadu unites 2,000+ years of living Sangam heritage, UNESCO Chola & Pallava monuments, Chettinad mansions, Western Ghats hill retreats (Ooty & Kodaikanal), and a 1,076 km coastline.",
+      "popular_cities": [
+        "Chennai",
+        "Madurai",
+        "Thanjavur",
+        "Ooty",
+        "Kodaikanal",
+        "Kanyakumari",
+        "Rameswaram",
+        "Coimbatore"
+      ],
+      "cultural_highlights": [
+        "UNESCO Great Living Chola Temples",
+        "Mahabalipuram Shore Temples",
+        "Bharatanatyam & Carnatic Music"
+      ],
+      "local_food": [
+        "Madurai Jigarthanda",
+        "Chettinad Pepper Chicken",
+        "Filter Coffee",
+        "Kanchipuram Idli",
+        "Tirunelveli Halwa"
+      ],
+      "recommended_duration_days": 7,
+      "best_visiting_season": "October to March",
+      "best_season_source": "Tamil Nadu Tourism Development Corporation (TTDC)",
+      "best_season_qualification": "Plains and coastal sites are pleasant Oct–Mar after northeast monsoon; hill stations peak Apr–Jun & Sep–Nov.",
+      "latitude": 11.1271,
+      "longitude": 78.6569,
+      "hero_image_url": "https://images.unsplash.com/photo-1609137144822-42c26359f5b6?auto=format&fit=crop&w=1400&q=80",
+      "image_attribution": "Unsplash Open Attribution"
+    },
+    {
+      "code": "TG",
+      "name": "Telangana",
+      "slug": "telangana",
+      "local_name": "తెలంగాణ",
+      "territory_type": "state",
+      "region": "South",
+      "capital": "Hyderabad",
+      "tagline": "Charminar Bazaars, Golconda Citadel & Ramappa Kakatiya Art",
+      "introduction": "Telangana pairs Hyderabad's Nizami heritage and tech dynamism with UNESCO-listed Kakatiya Ramappa Temple, Thousand Pillar Temple in Warangal, and Nagarjunasagar.",
+      "popular_cities": [
+        "Hyderabad",
+        "Warangal",
+        "Nizamabad",
+        "Khammam",
+        "Pochampally"
+      ],
+      "cultural_highlights": [
+        "UNESCO Ramappa Temple",
+        "Pochampally Ikat Weaves",
+        "Bathukamma Floral Festival"
+      ],
+      "local_food": [
+        "Hyderabadi Dum Biryani",
+        "Haleem",
+        "Irani Chai & Osmania Biscuit",
+        "Sarva Pindi"
+      ],
+      "recommended_duration_days": 4,
+      "best_visiting_season": "October to February",
+      "best_season_source": "Telangana State Tourism Development Corporation (TSTDC)",
+      "best_season_qualification": "Deccan plateau summers exceed 40°C Mar–May; Oct–Feb offers crisp evenings ideal for fort walks.",
+      "latitude": 18.1124,
+      "longitude": 79.0193,
+      "hero_image_url": "https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?auto=format&fit=crop&w=1400&q=80",
+      "image_attribution": "Unsplash Open Attribution"
+    },
+    {
+      "code": "TR",
+      "name": "Tripura",
+      "slug": "tripura",
+      "local_name": "ত্রিপুরা",
+      "territory_type": "state",
+      "region": "Northeast",
+      "capital": "Agartala",
+      "tagline": "Neermahal Lake Palace, Unakoti Rock Carvings & Bamboo Crafts",
+      "introduction": "Bordered on three sides by Bangladesh, Tripura features the floating royal Neermahal water palace, Ujjayanta Palace in Agartala, and ancient colossal rock reliefs at Unakoti.",
+      "popular_cities": [
+        "Agartala",
+        "Udaipur (Tripura)",
+        "Unakoti",
+        "Melaghar"
+      ],
+      "cultural_highlights": [
+        "Unakoti Rock-Cut Sculptures",
+        "Neermahal Water Palace",
+        "Tripuri Bamboo Handicrafts"
+      ],
+      "local_food": [
+        "Mui Borok",
+        "Wahan Mosdeng",
+        "Chakhwi",
+        "Bangui Rice"
+      ],
+      "recommended_duration_days": 3,
+      "best_visiting_season": "October to March",
+      "best_season_source": "Tripura Tourism Development Corporation",
+      "best_season_qualification": "Dry winter season avoids heavy summer humidity and monsoon road delays.",
+      "latitude": 23.9408,
+      "longitude": 91.9882,
+      "hero_image_url": "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1400&q=80",
+      "image_attribution": "Unsplash Open Attribution"
+    },
+    {
+      "code": "UP",
+      "name": "Uttar Pradesh",
+      "slug": "uttar-pradesh",
+      "local_name": "उत्तर प्रदेश",
+      "territory_type": "state",
+      "region": "North",
+      "capital": "Lucknow",
+      "tagline": "Taj Mahal Wonder, Eternal Varanasi Ghats & Awadhi Heritage",
+      "introduction": "Uttar Pradesh holds iconic world treasures—Agra's Taj Mahal and Fatehpur Sikri—alongside Varanasi's ancient Ganga ghats, Ayodhya, Prayagraj Sangam, Sarnath, and Lucknow's Nawabi architecture.",
+      "popular_cities": [
+        "Agra",
+        "Varanasi",
+        "Lucknow",
+        "Ayodhya",
+        "Prayagraj",
+        "Mathura"
+      ],
+      "cultural_highlights": [
+        "Taj Mahal UNESCO Monument",
+        "Ganga Aarti at Dashashwamedh Ghat",
+        "Banarasi Silk Weaving"
+      ],
+      "local_food": [
+        "Lucknowi Tunday Kababi",
+        "Banarasi Chaat & Paan",
+        "Agra Petha",
+        "Bedmi Puri"
+      ],
+      "recommended_duration_days": 6,
+      "best_visiting_season": "October to March",
+      "best_season_source": "Uttar Pradesh Tourism",
+      "best_season_qualification": "Cool weather suits monumental walking; dense morning fog can affect trains/flights Dec–Jan.",
+      "latitude": 26.8467,
+      "longitude": 80.9462,
+      "hero_image_url": "https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=1400&q=80",
+      "image_attribution": "Unsplash Open Attribution"
+    },
+    {
+      "code": "UK",
+      "name": "Uttarakhand",
+      "slug": "uttarakhand",
+      "local_name": "उत्तराखण्ड",
+      "territory_type": "state",
+      "region": "North",
+      "capital": "Dehradun",
+      "tagline": "Rishikesh Ganga Rapids, Nainital Lakes & Himalayan Sanctuaries",
+      "introduction": "Known as Devbhumi, Uttarakhand bridges spiritual river towns Rishikesh and Haridwar, lake districts of Nainital, Jim Corbett tiger forests, and UNESCO alpine meadows in Valley of Flowers.",
+      "popular_cities": [
+        "Rishikesh",
+        "Haridwar",
+        "Nainital",
+        "Mussoorie",
+        "Dehradun",
+        "Auli"
+      ],
+      "cultural_highlights": [
+        "International Yoga Capital Rishikesh",
+        "Char Dham Himalayan Shrines",
+        "Kumaoni Aipan Art"
+      ],
+      "local_food": [
+        "Kafuli",
+        "Aloo ke Gutke",
+        "Bal Mithai",
+        "Garhwali Bhatt ki Churkani"
+      ],
+      "recommended_duration_days": 6,
+      "best_visiting_season": "March to June and September to November",
+      "best_season_source": "Uttarakhand Tourism Development Board",
+      "best_season_qualification": "High shrines & Valley of Flowers open seasonally May–Oct; monsoon Jul–Aug brings landslide risk.",
+      "latitude": 30.0668,
+      "longitude": 79.0193,
+      "hero_image_url": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1400&q=80",
+      "image_attribution": "Unsplash Open Attribution"
+    },
+    {
+      "code": "WB",
+      "name": "West Bengal",
+      "slug": "west-bengal",
+      "local_name": "পশ্চিমবঙ্গ",
+      "territory_type": "state",
+      "region": "East",
+      "capital": "Kolkata",
+      "tagline": "Darjeeling Tea Mist, Kolkata Heritage & Sundarbans Mangroves",
+      "introduction": "Stretching from the Himalayas to the Bay of Bengal, West Bengal spans Darjeeling's toy train and Kanchenjunga sunrises, Kolkata's literary & architectural heritage, Santiniketan, and the Sundarbans.",
+      "popular_cities": [
+        "Kolkata",
+        "Darjeeling",
+        "Kalimpong",
+        "Siliguri",
+        "Santiniketan"
+      ],
+      "cultural_highlights": [
+        "Durga Puja UNESCO Intangible Heritage",
+        "Darjeeling Himalayan Railway",
+        "Terracotta Temples of Bishnupur"
+      ],
+      "local_food": [
+        "Kolkata Kathi Roll",
+        "Machher Jhol",
+        "Rasgulla & Sandesh",
+        "Darjeeling First Flush Tea"
+      ],
+      "recommended_duration_days": 6,
+      "best_visiting_season": "October to March",
+      "best_season_source": "West Bengal Tourism Development Corporation",
+      "best_season_qualification": "Autumn Durga Puja (Oct) and winter clear skies suit both Kolkata & Sundarbans; Darjeeling also shines Mar–May.",
+      "latitude": 22.9868,
+      "longitude": 87.855,
+      "hero_image_url": "https://images.unsplash.com/photo-1558431382-27e303142255?auto=format&fit=crop&w=1400&q=80",
+      "image_attribution": "Unsplash Open Attribution"
+    },
+    {
+      "code": "AN",
+      "name": "Andaman & Nicobar Islands",
+      "slug": "andaman-nicobar",
+      "local_name": "अंडमान और निकोबार",
+      "territory_type": "union_territory",
+      "region": "Islands",
+      "capital": "Sri Vijaya Puram (Port Blair)",
+      "tagline": "Turquoise Coral Reefs, Radhanagar Sands & Cellular Jail History",
+      "introduction": "An emerald archipelago of 572 islands in the Bay of Bengal famed for Radhanagar Beach on Swaraj Dweep (Havelock), coral reefs around Neil Island, and historic Cellular Jail.",
+      "popular_cities": [
+        "Port Blair",
+        "Swaraj Dweep (Havelock)",
+        "Shaheed Dweep (Neil)",
+        "Baratang"
+      ],
+      "cultural_highlights": [
+        "Cellular Jail National Memorial",
+        "Marine Coral Conservation",
+        "Island Coastal Heritage"
+      ],
+      "local_food": [
+        "Grilled Andaman Lobster & Snapper",
+        "Coconut Prawn Curry",
+        "Tropical Island Produce"
+      ],
+      "recommended_duration_days": 5,
+      "best_visiting_season": "November to May",
+      "best_season_source": "Andaman & Nicobar Administration Tourism",
+      "best_season_qualification": "Calm seas and high underwater visibility for ferries and snorkeling; rough seas common Jun–Sep.",
+      "latitude": 11.7401,
+      "longitude": 92.6586,
+      "hero_image_url": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1400&q=80",
+      "image_attribution": "Unsplash Open Attribution"
+    },
+    {
+      "code": "CH",
+      "name": "Chandigarh",
+      "slug": "chandigarh",
+      "local_name": "चंडीगढ़ / ਚੰਡੀਗੜ੍ਹ",
+      "territory_type": "union_territory",
+      "region": "North",
+      "capital": "Chandigarh",
+      "tagline": "Le Corbusier Modernist Urbanism, Rock Garden & Sukhna Lake",
+      "introduction": "India's planned modernist city designed by Le Corbusier blends UNESCO Capitol Complex architecture with Nek Chand's recycled-art Rock Garden, Zakir Hussain Rose Garden, and Sukhna Lake.",
+      "popular_cities": [
+        "Chandigarh Sector 17",
+        "Sukhna Lake Precinct"
+      ],
+      "cultural_highlights": [
+        "UNESCO Capitol Complex",
+        "Nek Chand Rock Garden",
+        "Rose Festival"
+      ],
+      "local_food": [
+        "Chole Bhature",
+        "Butter Chicken",
+        "Sector 17 Street Chaat"
+      ],
+      "recommended_duration_days": 2,
+      "best_visiting_season": "October to March",
+      "best_season_source": "Chandigarh Tourism",
+      "best_season_qualification": "Pleasant walking weather across boulevards and gardens; Rose Festival runs late February.",
+      "latitude": 30.7333,
+      "longitude": 76.7794,
+      "hero_image_url": "https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=1400&q=80",
+      "image_attribution": "Unsplash Open Attribution"
+    },
+    {
+      "code": "DN",
+      "name": "Dadra & Nagar Haveli and Daman & Diu",
+      "slug": "dadra-nagar-haveli-daman-diu",
+      "local_name": "દાદરા નગર હવેલી અને દમણ દીਵ",
+      "territory_type": "union_territory",
+      "region": "West",
+      "capital": "Daman",
+      "tagline": "Portuguese Sea Fortresses, Diu Coasts & Silvassa Forest Escapes",
+      "introduction": "Combining coastal enclaves of Daman and Diu along the Arabian Sea with lush forested valleys around Silvassa, this UT showcases Diu Fort, Naida Caves, and Nagoa Beach.",
+      "popular_cities": [
+        "Diu",
+        "Daman",
+        "Silvassa"
+      ],
+      "cultural_highlights": [
+        "Diu Fort & St. Paul's Church",
+        "Warli Tribal Heritage in Silvassa",
+        "Naida Caves"
+      ],
+      "local_food": [
+        "Gujarati & Coastal Seafood",
+        "Jetty Roll",
+        "Portuguese-influenced Fish Curries"
+      ],
+      "recommended_duration_days": 3,
+      "best_visiting_season": "October to March",
+      "best_season_source": "Daman & Diu Tourism Department",
+      "best_season_qualification": "Dry sea breezes make Diu's beaches and fort ruins ideal during winter months.",
+      "latitude": 20.3974,
+      "longitude": 72.8328,
+      "hero_image_url": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1400&q=80",
+      "image_attribution": "Unsplash Open Attribution"
+    },
+    {
+      "code": "DL",
+      "name": "Delhi (NCT)",
+      "slug": "delhi",
+      "local_name": "दिल्ली",
+      "territory_type": "union_territory",
+      "region": "North",
+      "capital": "New Delhi",
+      "tagline": "Three UNESCO World Heritage Sites, Old Delhi Lanes & Capital Museums",
+      "introduction": "India's national capital layers seven historic cities—from Qutub Minar, Humayun's Tomb, and Red Fort to Lutyens' New Delhi, India Gate, National Museum, and Chandni Chowk food alleys.",
+      "popular_cities": [
+        "Old Delhi",
+        "New Delhi",
+        "Mehrauli",
+        "Nizamuddin"
+      ],
+      "cultural_highlights": [
+        "Red Fort, Qutub Minar & Humayun's Tomb",
+        "Dilli Haat Crafts",
+        "Qawwali at Hazrat Nizamuddin"
+      ],
+      "local_food": [
+        "Chole Bhature",
+        "Paranthe Wali Gali",
+        "Kebabs & Nihari",
+        "Daulat ki Chaat"
+      ],
+      "recommended_duration_days": 3,
+      "best_visiting_season": "October to March",
+      "best_season_source": "Delhi Tourism (DTTDC)",
+      "best_season_qualification": "Mild winters suit monument tours; summers (May–Jun) exceed 44°C and winter fog peaks Dec–Jan.",
+      "latitude": 28.6139,
+      "longitude": 77.209,
+      "hero_image_url": "https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=1400&q=80",
+      "image_attribution": "Unsplash Open Attribution"
+    },
+    {
+      "code": "JK",
+      "name": "Jammu & Kashmir",
+      "slug": "jammu-kashmir",
+      "local_name": "जम्मू और कश्मीर / جموں و کشمیر",
+      "territory_type": "union_territory",
+      "region": "North",
+      "capital": "Srinagar (Summer) / Jammu (Winter)",
+      "tagline": "Dal Lake Shikaras, Gulmarg Alpine Meadows & Vaishno Devi Shrines",
+      "introduction": "From Srinagar's Mughal gardens and houseboats on Dal Lake to Pahalgam's Lidder Valley, Gulmarg ski slopes, and Jammu's historic Raghunath & Katra pilgrimage trails.",
+      "popular_cities": [
+        "Srinagar",
+        "Gulmarg",
+        "Pahalgam",
+        "Sonamarg",
+        "Jammu"
+      ],
+      "cultural_highlights": [
+        "Mughal Gardens (Nishat & Shalimar)",
+        "Pashmina & Papier-Mâché Crafts",
+        "Shikara Heritage"
+      ],
+      "local_food": [
+        "Kashmiri Wazwan",
+        "Rogan Josh",
+        "Kahwa Saffron Tea",
+        "Rajma Chawal (Jammu)"
+      ],
+      "recommended_duration_days": 6,
+      "best_visiting_season": "April to October (Kashmir Valley) / December to February (Snow in Gulmarg)",
+      "best_season_source": "Jammu & Kashmir Tourism Department",
+      "best_season_qualification": "Tulip Garden blooms late Mar–Apr; winter brings snow sports in Gulmarg while highway passes may temporarily close.",
+      "latitude": 33.7782,
+      "longitude": 76.5762,
+      "hero_image_url": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1400&q=80",
+      "image_attribution": "Unsplash Open Attribution"
+    },
+    {
+      "code": "LA",
+      "name": "Ladakh",
+      "slug": "ladakh",
+      "local_name": "लद्दाख / ལ་དྭགས",
+      "territory_type": "union_territory",
+      "region": "North",
+      "capital": "Leh",
+      "tagline": "High-Altitude Pangong Tso, Nubra Dunes & Ancient Hemis Monasteries",
+      "introduction": "A stark, luminous trans-Himalayan plateau above 3,000 meters featuring Leh Palace, Pangong Lake, Nubra Valley, Magnetic Hill, and centuries-old Buddhist gompas. Acclimatization is essential on arrival.",
+      "popular_cities": [
+        "Leh",
+        "Diskit (Nubra)",
+        "Kargil",
+        "Hanle"
+      ],
+      "cultural_highlights": [
+        "Hemis & Thiksey Monasteries",
+        "Ladakhi Mask Dances",
+        "Astronomical Stargazing in Hanle"
+      ],
+      "local_food": [
+        "Thukpa",
+        "Skyu",
+        "Butter Tea (Gur Gur Chai)",
+        "Chhurpi Apricot Jam"
+      ],
+      "recommended_duration_days": 6,
+      "best_visiting_season": "May to September",
+      "best_season_source": "Administration of UT of Ladakh Tourism",
+      "best_season_qualification": "Manali–Leh and Srinagar–Leh mountain highways open May–Sep; winter flights operate year-round to Leh.",
+      "latitude": 34.1526,
+      "longitude": 77.5771,
+      "hero_image_url": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1400&q=80",
+      "image_attribution": "Unsplash Open Attribution"
+    },
+    {
+      "code": "LD",
+      "name": "Lakshadweep",
+      "slug": "lakshadweep",
+      "local_name": "ലക്ഷദ്വീപ്",
+      "territory_type": "union_territory",
+      "region": "Islands",
+      "capital": "Kavaratti",
+      "tagline": "Pristine Coral Atolls, Bangaram Lagoon & Eco-Reef Sanctuaries",
+      "introduction": "India's smallest Union Territory comprises 36 coral islands and lagoons in the Arabian Sea including Agatti, Bangaram, and Kavaratti. Note: All non-resident visitors require an entry permit.",
+      "popular_cities": [
+        "Agatti",
+        "Bangaram",
+        "Kavaratti",
+        "Minicoy"
+      ],
+      "cultural_highlights": [
+        "Coral Atoll Marine Ecology",
+        "Minicoy Lava Dance",
+        "Traditional Boat Craft"
+      ],
+      "local_food": [
+        "Tuna Curry",
+        "Coconut Rice",
+        "Malabar-Influenced Seafood"
+      ],
+      "recommended_duration_days": 4,
+      "best_visiting_season": "October to May",
+      "best_season_source": "SPORTS Lakshadweep Tourism",
+      "best_season_qualification": "Monsoon (Jun–Sep) restricts lagoon water activities and passenger ship transfers.",
+      "latitude": 10.5667,
+      "longitude": 72.6417,
+      "hero_image_url": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1400&q=80",
+      "image_attribution": "Unsplash Open Attribution"
+    },
+    {
+      "code": "PY",
+      "name": "Puducherry",
+      "slug": "puducherry",
+      "local_name": "புதுச்சேרי",
+      "territory_type": "union_territory",
+      "region": "South",
+      "capital": "Puducherry",
+      "tagline": "French Boulevard Quarters, Auroville Matrimandir & Coromandel Coast",
+      "introduction": "Comprising four coastal enclaves (Puducherry, Karaikal, Mahe, Yanam), Puducherry charms visitors with mustard-walled White Town lanes, Sri Aurobindo Ashram, Promenade Beach, and Tamil-French cuisine.",
+      "popular_cities": [
+        "Puducherry",
+        "Auroville",
+        "Karaikal",
+        "Mahe"
+      ],
+      "cultural_highlights": [
+        "White Town Heritage Precinct",
+        "Auroville Experimental Township",
+        "Chunnambar Backwaters"
+      ],
+      "local_food": [
+        "Creole & Tamil Seafood",
+        "Wood-Fired Croissants & Boulangerie",
+        "Pondy Filter Coffee"
+      ],
+      "recommended_duration_days": 3,
+      "best_visiting_season": "October to March",
+      "best_season_source": "Puducherry Tourism (PTDC)",
+      "best_season_qualification": "Coastal breeze keeps winter temperatures comfortable; northeast monsoon brings rain in Oct–Nov.",
+      "latitude": 11.9416,
+      "longitude": 79.8083,
+      "hero_image_url": "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=1400&q=80",
+      "image_attribution": "Unsplash Open Attribution"
+    }
+  ],
+  "categories": [
+    {
+      "slug": "historical-monuments",
+      "name": "Historical Monuments",
+      "description": "Forts, palaces, stepwells, UNESCO World Heritage sites, and archaeological complexes.",
+      "icon_name": "landmark",
+      "display_order": 1
+    },
+    {
+      "slug": "temples-religious",
+      "name": "Temples & Religious Destinations",
+      "description": "Living temples, mosques, churches, monasteries, gurudwaras, and sacred pilgrimage circuits.",
+      "icon_name": "sparkles",
+      "display_order": 2
+    },
+    {
+      "slug": "beaches-islands",
+      "name": "Beaches & Islands",
+      "description": "Coastal shorelines, coral lagoons, islands, and maritime heritage hubs.",
+      "icon_name": "waves",
+      "display_order": 3
+    },
+    {
+      "slug": "waterfalls-hills",
+      "name": "Waterfalls & Hill Stations",
+      "description": "Mountain retreats, misty plateaus, tea and coffee valleys, and cascading waterfalls.",
+      "icon_name": "mountain",
+      "display_order": 4
+    },
+    {
+      "slug": "wildlife-sanctuaries",
+      "name": "Wildlife & National Parks",
+      "description": "Tiger reserves, biosphere parks, bird sanctuaries, and wetland ecosystems.",
+      "icon_name": "trees",
+      "display_order": 5
+    },
+    {
+      "slug": "adventure",
+      "name": "Adventure Destinations",
+      "description": "High-altitude passes, trekking trails, river rafting hubs, and desert expeditions.",
+      "icon_name": "compass",
+      "display_order": 6
+    },
+    {
+      "slug": "cultural-heritage",
+      "name": "Cultural & Heritage Locations",
+      "description": "Living craft villages, classical arts centers, museums, and colonial quarters.",
+      "icon_name": "palette",
+      "display_order": 7
+    },
+    {
+      "slug": "food-experiences",
+      "name": "Food & Local Experiences",
+      "description": "Regional culinary trails, traditional bazaars, spice markets, and heritage eateries.",
+      "icon_name": "utensils",
+      "display_order": 8
+    }
+  ],
+  "sources": [
+    {
+      "name": "Incredible India — Ministry of Tourism",
+      "source_type": "govt_portal",
+      "base_url": "https://www.incredibleindia.gov.in/",
+      "license_info": "Government Open Reference Data",
+      "attribution_text": "Ministry of Tourism, Government of India"
+    },
+    {
+      "name": "Archaeological Survey of India (ASI)",
+      "source_type": "govt_portal",
+      "base_url": "https://asi.nic.in/",
+      "license_info": "Public Official Monument Registry",
+      "attribution_text": "Archaeological Survey of India"
+    },
+    {
+      "name": "State & UT Tourism Portals Registry",
+      "source_type": "state_tourism",
+      "base_url": "https://tourism.gov.in/",
+      "license_info": "Official State Tourism Reference",
+      "attribution_text": "Respective State & UT Tourism Departments (TTDC, KTDC, RTDC, etc.)"
+    },
+    {
+      "name": "OpenStreetMap & Wikidata Geographic Gazetteer",
+      "source_type": "open_dataset",
+      "base_url": "https://www.openstreetmap.org/",
+      "license_info": "ODbL / CC0",
+      "attribution_text": "OpenStreetMap contributors & Wikidata"
+    },
+    {
+      "name": "Namma TN Guide Legacy Curated Dataset",
+      "source_type": "admin_verified",
+      "base_url": "https://tourist-family-i6za.vercel.app/",
+      "license_info": "Curated Open Attribution",
+      "attribution_text": "Migrated from Namma TN Guide verified district catalog"
+    }
+  ],
+  "tn_districts": [
+    {
+      "slug": "ariyalur",
+      "name_en": "Ariyalur",
+      "name_ta": "அரியலூர்",
+      "tagline_en": "Gangaikonda Cholapuram & ancient fossil beds",
+      "tagline_ta": "கங்கைகொண்ட சோழபுரம் & தொல் படிமப் புதையல்",
+      "hero_image": "https://images.unsplash.com/photo-1609137144822-42c26359f5b6?auto=format&fit=crop&w=1600&q=80",
+      "thumb_image": "https://images.unsplash.com/photo-1609137144822-42c26359f5b6?auto=format&fit=crop&w=400&q=80",
+      "photographer": "Kiran CK",
+      "photographer_url": "https://unsplash.com",
+      "source": "Unsplash",
+      "license": "Unsplash License",
+      "coords": [
+        11.1401,
+        79.0786
+      ],
+      "aliases": [
+        "ariyalur",
+        "அரியலூர்",
+        "gangaikonda cholapuram",
+        "ஜெயங்கொண்டம்"
+      ]
+    },
+    {
+      "slug": "chengalpattu",
+      "name_en": "Chengalpattu",
+      "name_ta": "செங்கல்பட்டு",
+      "tagline_en": "Mamallapuram shore temples & rock-cut monolithic marvels",
+      "tagline_ta": "மாமல்லபுரம் கடற்கரை கோயில் & பல்லவர் சிற்பக் கலை",
+      "hero_image": "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=1600&q=80",
+      "thumb_image": "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=400&q=80",
+      "photographer": "Balaji Srinivasan",
+      "photographer_url": "https://unsplash.com",
+      "source": "Unsplash",
+      "license": "Unsplash License",
+      "coords": [
+        12.6939,
+        79.9757
+      ],
+      "aliases": [
+        "chengalpattu",
+        "செங்கல்பட்டு",
+        "mahabalipuram",
+        "mamallapuram",
+        "மாமல்லபுரம்"
+      ]
+    },
+    {
+      "slug": "chennai",
+      "name_en": "Chennai",
+      "name_ta": "சென்னை",
+      "tagline_en": "Marina coastal breezes, Kapaleeshwarar & colonial heritage",
+      "tagline_ta": "மெரினா கடற்கரை, கபாலீஸ்வரர் & பாரம்பரிய நகரம்",
+      "hero_image": "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=1600&q=80",
+      "thumb_image": "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=400&q=80",
+      "photographer": "Naveen Kumar",
+      "photographer_url": "https://unsplash.com",
+      "source": "Unsplash",
+      "license": "Unsplash License",
+      "coords": [
+        13.0827,
+        80.2707
+      ],
+      "aliases": [
+        "chennai",
+        "சென்னை",
+        "madras",
+        "மெட்ராஸ்",
+        "mylapore",
+        "மயிலாப்பூர்"
+      ]
+    },
+    {
+      "slug": "coimbatore",
+      "name_en": "Coimbatore",
+      "name_ta": "கோயம்புத்தூர்",
+      "tagline_en": "Western Ghats foothills, Marudhamalai & textile breeze",
+      "tagline_ta": "மேற்குத் தொடர்ச்சி மலை, மருதமலை & தென்னிந்திய மான்செஸ்டர்",
+      "hero_image": "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1600&q=80",
+      "thumb_image": "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=400&q=80",
+      "photographer": "Vivek Kumar",
+      "photographer_url": "https://unsplash.com",
+      "source": "Unsplash",
+      "license": "Unsplash License",
+      "coords": [
+        11.0168,
+        76.9558
+      ],
+      "aliases": [
+        "coimbatore",
+        "கோயம்புத்தூர்",
+        "kovai",
+        "கோவை",
+        "pollachi"
+      ]
+    },
+    {
+      "slug": "cuddalore",
+      "name_en": "Cuddalore",
+      "name_ta": "கடலூர்",
+      "tagline_en": "Silver Beach & cosmic dance at Chidambaram Nataraja",
+      "tagline_ta": "வெள்ளி கடற்கரை & சிதம்பரம் நடராஜர் ஆனந்த தாண்டவம்",
+      "hero_image": "https://images.unsplash.com/photo-1609137144822-42c26359f5b6?auto=format&fit=crop&w=1600&q=80",
+      "thumb_image": "https://images.unsplash.com/photo-1609137144822-42c26359f5b6?auto=format&fit=crop&w=400&q=80",
+      "photographer": "Suresh P",
+      "photographer_url": "https://unsplash.com",
+      "source": "Unsplash",
+      "license": "Unsplash License",
+      "coords": [
+        11.748,
+        79.7714
+      ],
+      "aliases": [
+        "cuddalore",
+        "கடலூர்",
+        "chidambaram",
+        "சிதம்பரம்",
+        "pichavaram",
+        "பிச்சாவரம்"
+      ]
+    },
+    {
+      "slug": "dharmapuri",
+      "name_en": "Dharmapuri",
+      "name_ta": "தருமபுரி",
+      "tagline_en": "Hogenakkal smoking waterfalls & river canyons",
+      "tagline_ta": "புகை எழும் ஒகேனக்கல் நீர்வீழ்ச்சி & நதிக்கரை எழில்",
+      "hero_image": "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1600&q=80",
+      "thumb_image": "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=400&q=80",
+      "photographer": "Arun Geetha",
+      "photographer_url": "https://unsplash.com",
+      "source": "Unsplash",
+      "license": "Unsplash License",
+      "coords": [
+        12.1211,
+        78.1582
+      ],
+      "aliases": [
+        "dharmapuri",
+        "தருமபுரி",
+        "hogenakkal",
+        "ஒகேனக்கல்"
+      ]
+    },
+    {
+      "slug": "dindigul",
+      "name_en": "Dindigul",
+      "name_ta": "திண்டுக்கல்",
+      "tagline_en": "Kodaikanal princess of hills & impregnable Rock Fort",
+      "tagline_ta": "மலைகளின் இளவரசி கொடைக்கானல் & மலைக்கோட்டை",
+      "hero_image": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=80",
+      "thumb_image": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80",
+      "photographer": "Bailey Zindel",
+      "photographer_url": "https://unsplash.com",
+      "source": "Unsplash",
+      "license": "Unsplash License",
+      "coords": [
+        10.3673,
+        77.9803
+      ],
+      "aliases": [
+        "dindigul",
+        "திண்டுக்கல்",
+        "kodaikanal",
+        "கொடைக்கானல்",
+        "sirumalai"
+      ]
+    },
+    {
+      "slug": "erode",
+      "name_en": "Erode",
+      "name_ta": "ஈரோடு",
+      "tagline_en": "Bhavani Sangameshwarar, textile looms & turmeric fields",
+      "tagline_ta": "பவானி கூடுதுறை, மஞ்சள் நகரம் & கைத்தறி நெசவு",
+      "hero_image": "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1600&q=80",
+      "thumb_image": "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=400&q=80",
+      "photographer": "Karthi R",
+      "photographer_url": "https://unsplash.com",
+      "source": "Unsplash",
+      "license": "Unsplash License",
+      "coords": [
+        11.341,
+        77.7172
+      ],
+      "aliases": [
+        "erode",
+        "ஈரோடு",
+        "bhavani",
+        "பவானி",
+        "perundurai"
+      ]
+    },
+    {
+      "slug": "kallakurichi",
+      "name_en": "Kallakurichi",
+      "name_ta": "கள்ளக்குறிச்சி",
+      "tagline_en": "Kalvarayan hill streams, tribal culture & Megam falls",
+      "tagline_ta": "கல்வராயன் மலைச்சாரல் & மேகம் நீர்வீழ்ச்சி",
+      "hero_image": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=80",
+      "thumb_image": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80",
+      "photographer": "Manoj K",
+      "photographer_url": "https://unsplash.com",
+      "source": "Unsplash",
+      "license": "Unsplash License",
+      "coords": [
+        11.7384,
+        78.9639
+      ],
+      "aliases": [
+        "kallakurichi",
+        "கள்ளக்குறிச்சி",
+        "kalvarayan",
+        "கல்வராயன்"
+      ]
+    },
+    {
+      "slug": "kancheepuram",
+      "name_en": "Kancheepuram",
+      "name_ta": "காஞ்சிபுரம்",
+      "tagline_en": "City of thousand temples & exquisite pure silk weaves",
+      "tagline_ta": "ஆயிரம் கோயில்களின் நகரம் & காஞ்சி பட்டு பாரம்பரியம்",
+      "hero_image": "https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?auto=format&fit=crop&w=1600&q=80",
+      "thumb_image": "https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?auto=format&fit=crop&w=400&q=80",
+      "photographer": "Ramesh S",
+      "photographer_url": "https://unsplash.com",
+      "source": "Unsplash",
+      "license": "Unsplash License",
+      "coords": [
+        12.8342,
+        79.7036
+      ],
+      "aliases": [
+        "kancheepuram",
+        "kanchipuram",
+        "காஞ்சிபுரம்",
+        "காஞ்சி",
+        "ekambareswarar"
+      ]
+    },
+    {
+      "slug": "kanniyakumari",
+      "name_en": "Kanniyakumari",
+      "name_ta": "கன்னியாகுமரி",
+      "tagline_en": "Land's end, tri-sea confluence & Vivekananda Rock",
+      "tagline_ta": "முக்கடல் சங்கமம் & விவேகானந்தர் பாறை நினைவு மண்டபம்",
+      "hero_image": "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1600&q=80",
+      "thumb_image": "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=400&q=80",
+      "photographer": "Siddhesh Mangela",
+      "photographer_url": "https://unsplash.com",
+      "source": "Unsplash",
+      "license": "Unsplash License",
+      "coords": [
+        8.0883,
+        77.5385
+      ],
+      "aliases": [
+        "kanniyakumari",
+        "kanyakumari",
+        "கன்னியாகுமரி",
+        "cape comorin",
+        "குமரி"
+      ]
+    },
+    {
+      "slug": "karur",
+      "name_en": "Karur",
+      "name_ta": "கரூர்",
+      "tagline_en": "Ancient Pasupateeswarar temple & Amaravathi river craft",
+      "tagline_ta": "பசுபதீஸ்வரர் திருக்கோயில் & வீட்டு ஜவுளி கைவினை",
+      "hero_image": "https://images.unsplash.com/photo-1609137144822-42c26359f5b6?auto=format&fit=crop&w=1600&q=80",
+      "thumb_image": "https://images.unsplash.com/photo-1609137144822-42c26359f5b6?auto=format&fit=crop&w=400&q=80",
+      "photographer": "Nithya S",
+      "photographer_url": "https://unsplash.com",
+      "source": "Unsplash",
+      "license": "Unsplash License",
+      "coords": [
+        10.9601,
+        78.0766
+      ],
+      "aliases": [
+        "karur",
+        "கரூர்",
+        "pasupatheeswarar",
+        "அமராவதி"
+      ]
+    },
+    {
+      "slug": "krishnagiri",
+      "name_en": "Krishnagiri",
+      "name_ta": "கிருஷ்ணகிரி",
+      "tagline_en": "Krishnagiri dam, mango groves & Sayyid Basha hill fort",
+      "tagline_ta": "கிருஷ்ணகிரி அணை, மாங்கனி நகரம் & வரலாற்று மலைக்கோட்டை",
+      "hero_image": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=80",
+      "thumb_image": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80",
+      "photographer": "Praveen V",
+      "photographer_url": "https://unsplash.com",
+      "source": "Unsplash",
+      "license": "Unsplash License",
+      "coords": [
+        12.5186,
+        78.2137
+      ],
+      "aliases": [
+        "krishnagiri",
+        "கிருஷ்ணகிரி",
+        "hosur",
+        "ஓசூர்"
+      ]
+    },
+    {
+      "slug": "madurai",
+      "name_en": "Madurai",
+      "name_ta": "மதுரை",
+      "tagline_en": "Meenakshi Amman temple, Thirumalai Nayak palace & Jigarthanda",
+      "tagline_ta": "மீனாட்சி அம்மன் ஆலயம், திருமலை நாயக்கர் மஹால் & ஜிகர்தண்டா",
+      "hero_image": "https://images.unsplash.com/photo-1609137144822-42c26359f5b6?auto=format&fit=crop&w=1600&q=80",
+      "thumb_image": "https://images.unsplash.com/photo-1609137144822-42c26359f5b6?auto=format&fit=crop&w=400&q=80",
+      "photographer": "Kiran CK",
+      "photographer_url": "https://unsplash.com",
+      "source": "Unsplash",
+      "license": "Unsplash License",
+      "coords": [
+        9.9252,
+        78.1198
+      ],
+      "aliases": [
+        "madurai",
+        "மதுரை",
+        "meenakshi",
+        "மீனாட்சி",
+        "thirumalai",
+        "தூங்கா நகரம்"
+      ]
+    },
+    {
+      "slug": "mayiladuthurai",
+      "name_en": "Mayiladuthurai",
+      "name_ta": "மயிலாடுதுறை",
+      "tagline_en": "Cauvery riverfront shrines & sacred Navagraha temples",
+      "tagline_ta": "காவிரி துலாக்கட்டம் & புகழ்பெற்ற நவகிரக திருத்தலங்கள்",
+      "hero_image": "https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?auto=format&fit=crop&w=1600&q=80",
+      "thumb_image": "https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?auto=format&fit=crop&w=400&q=80",
+      "photographer": "Karthik R",
+      "photographer_url": "https://unsplash.com",
+      "source": "Unsplash",
+      "license": "Unsplash License",
+      "coords": [
+        11.1075,
+        79.6524
+      ],
+      "aliases": [
+        "mayiladuthurai",
+        "மயிலாடுதுறை",
+        "mayuram",
+        "பூம்புகார்",
+        "poompuhar"
+      ]
+    },
+    {
+      "slug": "nagapattinam",
+      "name_en": "Nagapattinam",
+      "name_ta": "நாகப்பட்டினம்",
+      "tagline_en": "Velankanni basilica, historic sea routes & Nagore Dargah",
+      "tagline_ta": "வேளாங்கண்ணி பேராலயம், நாகூர் தர்கா & கடற்கரை துறைமுகம்",
+      "hero_image": "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1600&q=80",
+      "thumb_image": "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=400&q=80",
+      "photographer": "Selva K",
+      "photographer_url": "https://unsplash.com",
+      "source": "Unsplash",
+      "license": "Unsplash License",
+      "coords": [
+        10.7672,
+        79.8449
+      ],
+      "aliases": [
+        "nagapattinam",
+        "நாகப்பட்டினம்",
+        "velankanni",
+        "வேளாங்கண்ணி",
+        "nagore"
+      ]
+    },
+    {
+      "slug": "namakkal",
+      "name_en": "Namakkal",
+      "name_ta": "நாமக்கல்",
+      "tagline_en": "Giant monolithic Anjaneyar statue & Kolli Hills 70 hairpin bends",
+      "tagline_ta": "ஒற்றைக்கல் ஆஞ்சநேயர் & கொல்லிமலை 70 கொண்டை ஊசி வளைவுகள்",
+      "hero_image": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=80",
+      "thumb_image": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80",
+      "photographer": "Prabhu M",
+      "photographer_url": "https://unsplash.com",
+      "source": "Unsplash",
+      "license": "Unsplash License",
+      "coords": [
+        11.2189,
+        78.1674
+      ],
+      "aliases": [
+        "namakkal",
+        "நாமக்கல்",
+        "kolli hills",
+        "கொல்லிமலை",
+        "anjaneyar"
+      ]
+    },
+    {
+      "slug": "nilgiris",
+      "name_en": "Nilgiris",
+      "name_ta": "நீலகிரி",
+      "tagline_en": "Queen of hill stations, mountain toy train & rolling tea gardens",
+      "tagline_ta": "மலைகளின் அரசி ஊட்டி, மலை ரயில் & பசுமைத் தேயிலைத் தோட்டங்கள்",
+      "hero_image": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=80",
+      "thumb_image": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80",
+      "photographer": "Ganesh H",
+      "photographer_url": "https://unsplash.com",
+      "source": "Unsplash",
+      "license": "Unsplash License",
+      "coords": [
+        11.4102,
+        76.695
+      ],
+      "aliases": [
+        "nilgiris",
+        "நீலகிரி",
+        "ooty",
+        "ஊட்டி",
+        "coonoor",
+        "குன்னூர்",
+        "udhagamandalam"
+      ]
+    },
+    {
+      "slug": "perambalur",
+      "name_en": "Perambalur",
+      "name_ta": "பெரம்பலூர்",
+      "tagline_en": "Ranjankudi historic stone fort & ancient ammonite fossil park",
+      "tagline_ta": "இரஞ்சன்குடி கோட்டை & தொல்லியல் படிமப் பூங்கா",
+      "hero_image": "https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?auto=format&fit=crop&w=1600&q=80",
+      "thumb_image": "https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?auto=format&fit=crop&w=400&q=80",
+      "photographer": "Vijay R",
+      "photographer_url": "https://unsplash.com",
+      "source": "Unsplash",
+      "license": "Unsplash License",
+      "coords": [
+        11.2335,
+        78.8824
+      ],
+      "aliases": [
+        "perambalur",
+        "பெரம்பலூர்",
+        "ranjankudi",
+        "இரஞ்சன்குடி"
+      ]
+    },
+    {
+      "slug": "pudukkottai",
+      "name_en": "Pudukkottai",
+      "name_ta": "புதுக்கோட்டை",
+      "tagline_en": "Sittannavasal 7th-century fresco caves & royal palace fortresses",
+      "tagline_ta": "சித்தன்னவாசல் ஓவியங்கள் & சமண குடைவரை குகைகள்",
+      "hero_image": "https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?auto=format&fit=crop&w=1600&q=80",
+      "thumb_image": "https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?auto=format&fit=crop&w=400&q=80",
+      "photographer": "Thirumalai K",
+      "photographer_url": "https://unsplash.com",
+      "source": "Unsplash",
+      "license": "Unsplash License",
+      "coords": [
+        10.3833,
+        78.8001
+      ],
+      "aliases": [
+        "pudukkottai",
+        "புதுக்கோட்டை",
+        "sittannavasal",
+        "சித்தன்னவாசல்"
+      ]
+    },
+    {
+      "slug": "ramanathapuram",
+      "name_en": "Ramanathapuram",
+      "name_ta": "இராமநாதபுரம்",
+      "tagline_en": "Rameswaram sacred corridors, Pamban bridge & Dhanushkodi ghost town",
+      "tagline_ta": "இராமேஸ்வரம் ராமநாதசுவாமி, பாம்பன் பாலம் & தனுஷ்கோடி",
+      "hero_image": "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=1600&q=80",
+      "thumb_image": "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=400&q=80",
+      "photographer": "Rohan M",
+      "photographer_url": "https://unsplash.com",
+      "source": "Unsplash",
+      "license": "Unsplash License",
+      "coords": [
+        9.3639,
+        78.8395
+      ],
+      "aliases": [
+        "ramanathapuram",
+        "இராமநாதபுரம்",
+        "rameswaram",
+        "ராமேஸ்வரம்",
+        "pamban",
+        "dhanushkodi"
+      ]
+    },
+    {
+      "slug": "ranipet",
+      "name_en": "Ranipet",
+      "name_ta": "ராணிப்பேட்டை",
+      "tagline_en": "Palar riverbank gateway, Delhi Gate & Arcot Nawab heritage",
+      "tagline_ta": "டெல்லி கேட், ஆற்காடு நவாப் வரலாறு & பாலாற்றங்கரை",
+      "hero_image": "https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?auto=format&fit=crop&w=1600&q=80",
+      "thumb_image": "https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?auto=format&fit=crop&w=400&q=80",
+      "photographer": "Hariharan S",
+      "photographer_url": "https://unsplash.com",
+      "source": "Unsplash",
+      "license": "Unsplash License",
+      "coords": [
+        12.9272,
+        79.333
+      ],
+      "aliases": [
+        "ranipet",
+        "ராணிப்பேட்டை",
+        "arcot",
+        "ஆற்காடு",
+        "walajapet"
+      ]
+    },
+    {
+      "slug": "salem",
+      "name_en": "Salem",
+      "name_ta": "சேலம்",
+      "tagline_en": "Yercaud jewel of Shevaroys, sweet mangoes & Mettur reservoir",
+      "tagline_ta": "ஏற்காடு ஏழைகளின் ஊட்டி, சேலம் மாம்பழம் & மேட்டூர் அணை",
+      "hero_image": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=80",
+      "thumb_image": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80",
+      "photographer": "Senthil Kumar",
+      "photographer_url": "https://unsplash.com",
+      "source": "Unsplash",
+      "license": "Unsplash License",
+      "coords": [
+        11.6643,
+        78.146
+      ],
+      "aliases": [
+        "salem",
+        "சேலம்",
+        "yercaud",
+        "ஏற்காடு",
+        "mettur",
+        "மேட்டூர்"
+      ]
+    },
+    {
+      "slug": "sivaganga",
+      "name_en": "Sivaganga",
+      "name_ta": "சிவகங்கை",
+      "tagline_en": "Chettinad thousand-window mansions, spicy flavors & Karaikudi tiles",
+      "tagline_ta": "செட்டிநாடு அரண்மனை வீடுகள், காரைக்குடி ஆத்தங்குடி & பாரம்பரிய சமையல்",
+      "hero_image": "https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?auto=format&fit=crop&w=1600&q=80",
+      "thumb_image": "https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?auto=format&fit=crop&w=400&q=80",
+      "photographer": "Natarajan S",
+      "photographer_url": "https://unsplash.com",
+      "source": "Unsplash",
+      "license": "Unsplash License",
+      "coords": [
+        9.8433,
+        78.4809
+      ],
+      "aliases": [
+        "sivaganga",
+        "சிவகங்கை",
+        "chettinad",
+        "செட்டிநாடு",
+        "karaikudi",
+        "காரைக்குடி"
+      ]
+    },
+    {
+      "slug": "tenkasi",
+      "name_en": "Tenkasi",
+      "name_ta": "தென்காசி",
+      "tagline_en": "Courtallam herbal spa waterfalls & Kasi Viswanathar gopuram",
+      "tagline_ta": "குற்றாலம் மூலிகை அருவிகள் & தென்காசி காசி விஸ்வநாதர்",
+      "hero_image": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=80",
+      "thumb_image": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80",
+      "photographer": "Anand M",
+      "photographer_url": "https://unsplash.com",
+      "source": "Unsplash",
+      "license": "Unsplash License",
+      "coords": [
+        8.9594,
+        77.3161
+      ],
+      "aliases": [
+        "tenkasi",
+        "தென்காசி",
+        "courtallam",
+        "குற்றாலம்"
+      ]
+    },
+    {
+      "slug": "thanjavur",
+      "name_en": "Thanjavur",
+      "name_ta": "தஞ்சாவூர்",
+      "tagline_en": "Brihadisvara UNESCO Great Living Chola temple & bronze arts",
+      "tagline_ta": "தஞ்சை பெரிய கோவில், சோழர் சிற்பக்கலை & தஞ்சாவூர் ஓவியங்கள்",
+      "hero_image": "https://images.unsplash.com/photo-1609137144822-42c26359f5b6?auto=format&fit=crop&w=1600&q=80",
+      "thumb_image": "https://images.unsplash.com/photo-1609137144822-42c26359f5b6?auto=format&fit=crop&w=400&q=80",
+      "photographer": "Rajesh K",
+      "photographer_url": "https://unsplash.com",
+      "source": "Unsplash",
+      "license": "Unsplash License",
+      "coords": [
+        10.787,
+        79.1378
+      ],
+      "aliases": [
+        "thanjavur",
+        "tanjore",
+        "தஞ்சாவூர்",
+        "தஞ்சை",
+        "brihadeeswarar",
+        "பெரிய கோவில்"
+      ]
+    },
+    {
+      "slug": "theni",
+      "name_en": "Theni",
+      "name_ta": "தேனி",
+      "tagline_en": "Megamalai cloud kingdoms, Suruli cascades & cardamom hills",
+      "tagline_ta": "மேகமலை சாரல், சுருளி அருவி & ஏலக்காய் மணக்கும் மேற்கு தொடர்ச்சி",
+      "hero_image": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=80",
+      "thumb_image": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80",
+      "photographer": "Kannan G",
+      "photographer_url": "https://unsplash.com",
+      "source": "Unsplash",
+      "license": "Unsplash License",
+      "coords": [
+        10.0104,
+        77.4768
+      ],
+      "aliases": [
+        "theni",
+        "தேனி",
+        "megamalai",
+        "மேகமலை",
+        "bodinayakanur",
+        "suruli"
+      ]
+    },
+    {
+      "slug": "thoothukudi",
+      "name_en": "Thoothukudi",
+      "name_ta": "தூத்துக்குடி",
+      "tagline_en": "Pearl harbor coast, salt pans & Tiruchendur seashore Murugan",
+      "tagline_ta": "முத்துநகரம், திருச்செந்தூர் சுப்பிரமணிய சுவாமி & உப்பளங்கள்",
+      "hero_image": "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=1600&q=80",
+      "thumb_image": "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=400&q=80",
+      "photographer": "Muthuraj S",
+      "photographer_url": "https://unsplash.com",
+      "source": "Unsplash",
+      "license": "Unsplash License",
+      "coords": [
+        8.7642,
+        78.1348
+      ],
+      "aliases": [
+        "thoothukudi",
+        "tuticorin",
+        "தூத்துக்குடி",
+        "tiruchendur",
+        "திருச்செந்தூர்"
+      ]
+    },
+    {
+      "slug": "tiruchirappalli",
+      "name_en": "Tiruchirappalli",
+      "name_ta": "திருச்சிராப்பள்ளி",
+      "tagline_en": "Historic Rockfort temple, Cauvery delta & Srirangam Ranganatha",
+      "tagline_ta": "மலைக்கோட்டை உச்சிப்பிள்ளையார் & ஸ்ரீரங்கம் ரங்கநாதர் ஆலயம்",
+      "hero_image": "https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?auto=format&fit=crop&w=1600&q=80",
+      "thumb_image": "https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?auto=format&fit=crop&w=400&q=80",
+      "photographer": "Murali B",
+      "photographer_url": "https://unsplash.com",
+      "source": "Unsplash",
+      "license": "Unsplash License",
+      "coords": [
+        10.7905,
+        78.7047
+      ],
+      "aliases": [
+        "tiruchirappalli",
+        "trichy",
+        "திருச்சிராப்பள்ளி",
+        "திருச்சி",
+        "srirangam",
+        "ஸ்ரீரங்கம்"
+      ]
+    },
+    {
+      "slug": "tirunelveli",
+      "name_en": "Tirunelveli",
+      "name_ta": "திருநெல்வேலி",
+      "tagline_en": "Nellaiappar musical pillars, Tamirabarani river & melting Halwa",
+      "tagline_ta": "நெல்லையப்பர் இசைத்தூண்கள், தாமிரபரணி & அல்வா",
+      "hero_image": "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=1600&q=80",
+      "thumb_image": "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=400&q=80",
+      "photographer": "Sankar N",
+      "photographer_url": "https://unsplash.com",
+      "source": "Unsplash",
+      "license": "Unsplash License",
+      "coords": [
+        8.7139,
+        77.7567
+      ],
+      "aliases": [
+        "tirunelveli",
+        "nellai",
+        "திருநெல்வேலி",
+        "நெல்லை",
+        "nellaiappar"
+      ]
+    },
+    {
+      "slug": "tirupathur",
+      "name_en": "Tirupathur",
+      "name_ta": "திருப்பத்தூர்",
+      "tagline_en": "Yelagiri hill station, Jalagamparai falls & nature orchards",
+      "tagline_ta": "ஏலகிரி மலைவாசஸ்தலம் & ஜலகாம்பாறை நீர்வீழ்ச்சி",
+      "hero_image": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=80",
+      "thumb_image": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80",
+      "photographer": "Kishore K",
+      "photographer_url": "https://unsplash.com",
+      "source": "Unsplash",
+      "license": "Unsplash License",
+      "coords": [
+        12.4925,
+        78.5678
+      ],
+      "aliases": [
+        "tirupathur",
+        "திருப்பத்தூர்",
+        "yelagiri",
+        "ஏலகிரி",
+        "vaniyambadi"
+      ]
+    },
+    {
+      "slug": "tiruppur",
+      "name_en": "Tiruppur",
+      "name_ta": "திருப்பூர்",
+      "tagline_en": "Textile powerhouse, Noyyal river & historic Avinashilingeswarar",
+      "tagline_ta": "பின்னலாடை தலைநகர் & வரலாற்று சிறப்புமிக்க அவினாசி லிங்கேஸ்வரர்",
+      "hero_image": "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1600&q=80",
+      "thumb_image": "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=400&q=80",
+      "photographer": "Dinesh V",
+      "photographer_url": "https://unsplash.com",
+      "source": "Unsplash",
+      "license": "Unsplash License",
+      "coords": [
+        11.1085,
+        77.3411
+      ],
+      "aliases": [
+        "tiruppur",
+        "tirupur",
+        "திருப்பூர்",
+        "avinashi",
+        "அவினாசி"
+      ]
+    },
+    {
+      "slug": "tiruvallur",
+      "name_en": "Tiruvallur",
+      "name_ta": "திருவள்ளூர்",
+      "tagline_en": "Veeraraghava Perumal temple & Poondi scenic reservoir lake",
+      "tagline_ta": "வீரராகவ பெருமாள் திருக்கோயில் & பூண்டி நீர்த்தேக்கம்",
+      "hero_image": "https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?auto=format&fit=crop&w=1600&q=80",
+      "thumb_image": "https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?auto=format&fit=crop&w=400&q=80",
+      "photographer": "Prasanna S",
+      "photographer_url": "https://unsplash.com",
+      "source": "Unsplash",
+      "license": "Unsplash License",
+      "coords": [
+        13.1432,
+        79.9083
+      ],
+      "aliases": [
+        "tiruvallur",
+        "திருவள்ளூர்",
+        "poondi",
+        "veeraraghava"
+      ]
+    },
+    {
+      "slug": "tiruvannamalai",
+      "name_en": "Tiruvannamalai",
+      "name_ta": "திருவண்ணாமலை",
+      "tagline_en": "Annamalaiyar fire lingam, sacred Arunachala & full moon Girivalam",
+      "tagline_ta": "அண்ணாமலையார் அக்னி தலம், அருணாசல மலை & பௌர்ணமி கிரிவலம்",
+      "hero_image": "https://images.unsplash.com/photo-1609137144822-42c26359f5b6?auto=format&fit=crop&w=1600&q=80",
+      "thumb_image": "https://images.unsplash.com/photo-1609137144822-42c26359f5b6?auto=format&fit=crop&w=400&q=80",
+      "photographer": "Sanjay R",
+      "photographer_url": "https://unsplash.com",
+      "source": "Unsplash",
+      "license": "Unsplash License",
+      "coords": [
+        12.2253,
+        79.0747
+      ],
+      "aliases": [
+        "tiruvannamalai",
+        "திருவண்ணாமலை",
+        "arunachala",
+        "அருணாச்சலம்",
+        "girivalam"
+      ]
+    },
+    {
+      "slug": "tiruvarur",
+      "name_en": "Tiruvarur",
+      "name_ta": "திருவாரூர்",
+      "tagline_en": "Colossal Thyagaraja temple chariot & Carnatic music trinity cradle",
+      "tagline_ta": "ஆழித்தேர் தியாகராஜர் கோயில் & கர்நாடக இச மும்மூர்த்திகள் பூமி",
+      "hero_image": "https://images.unsplash.com/photo-1609137144822-42c26359f5b6?auto=format&fit=crop&w=1600&q=80",
+      "thumb_image": "https://images.unsplash.com/photo-1609137144822-42c26359f5b6?auto=format&fit=crop&w=400&q=80",
+      "photographer": "Kalyan C",
+      "photographer_url": "https://unsplash.com",
+      "source": "Unsplash",
+      "license": "Unsplash License",
+      "coords": [
+        10.7725,
+        79.6366
+      ],
+      "aliases": [
+        "tiruvarur",
+        "thiruvarur",
+        "திருவாரூர்",
+        "thyagaraja",
+        "ஆழித்தேர்"
+      ]
+    },
+    {
+      "slug": "vellore",
+      "name_en": "Vellore",
+      "name_ta": "வேலூர்",
+      "tagline_en": "16th-century moat fortress, Jalakandeswarar & Sripuram Golden Temple",
+      "tagline_ta": "அகழியுடன் கூடிய வேலூர் கோட்டை & ஸ்ரீபுரம் தங்கக் கோயில்",
+      "hero_image": "https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?auto=format&fit=crop&w=1600&q=80",
+      "thumb_image": "https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?auto=format&fit=crop&w=400&q=80",
+      "photographer": "Deepak S",
+      "photographer_url": "https://unsplash.com",
+      "source": "Unsplash",
+      "license": "Unsplash License",
+      "coords": [
+        12.9165,
+        79.1325
+      ],
+      "aliases": [
+        "vellore",
+        "வேலூர்",
+        "sripuram",
+        "golden temple",
+        "தங்கக்கோயில்"
+      ]
+    },
+    {
+      "slug": "viluppuram",
+      "name_en": "Viluppuram",
+      "name_ta": "விழுப்புரம்",
+      "tagline_en": "Impregnable Troy of the East Gingee Fort & monolithic citadel",
+      "tagline_ta": "கிழக்கின் ட்ராய் செஞ்சிக் கோட்டை & பல்லவர் குடைவரை",
+      "hero_image": "https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?auto=format&fit=crop&w=1600&q=80",
+      "thumb_image": "https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?auto=format&fit=crop&w=400&q=80",
+      "photographer": "Anbarasan M",
+      "photographer_url": "https://unsplash.com",
+      "source": "Unsplash",
+      "license": "Unsplash License",
+      "coords": [
+        11.9401,
+        79.4861
+      ],
+      "aliases": [
+        "viluppuram",
+        "villupuram",
+        "விழுப்புரம்",
+        "gingee",
+        "செஞ்சி"
+      ]
+    },
+    {
+      "slug": "virudhunagar",
+      "name_en": "Virudhunagar",
+      "name_ta": "விருதுநகர்",
+      "tagline_en": "Kamarajar birthplace memorial, cotton looms & savory cuisine",
+      "tagline_ta": "கர்மவீரர் காமராஜர் இல்லம் & விருதுநகர் பரோட்டா பாரம்பரியம்",
+      "hero_image": "https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=1600&q=80",
+      "thumb_image": "https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=400&q=80",
+      "photographer": "Raju V",
+      "photographer_url": "https://unsplash.com",
+      "source": "Unsplash",
+      "license": "Unsplash License",
+      "coords": [
+        9.568,
+        77.9624
+      ],
+      "aliases": [
+        "virudhunagar",
+        "விருதுநகர்",
+        "sivakasi",
+        "சிவகாசி",
+        "srivilliputhur",
+        "ஸ்ரீவில்லிபுத்தூர்"
+      ]
+    }
+  ]
+}

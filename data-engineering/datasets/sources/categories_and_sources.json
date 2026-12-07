@@ -1,0 +1,97 @@
+{
+  "categories": [
+    {
+      "slug": "historical-monuments",
+      "name": "Historical Monuments",
+      "description": "Forts, palaces, stepwells, UNESCO World Heritage sites, and archaeological complexes.",
+      "icon_name": "landmark",
+      "display_order": 1
+    },
+    {
+      "slug": "temples-religious",
+      "name": "Temples & Religious Destinations",
+      "description": "Living temples, mosques, churches, monasteries, gurudwaras, and sacred pilgrimage circuits.",
+      "icon_name": "sparkles",
+      "display_order": 2
+    },
+    {
+      "slug": "beaches-islands",
+      "name": "Beaches & Islands",
+      "description": "Coastal shorelines, coral lagoons, islands, and maritime heritage hubs.",
+      "icon_name": "waves",
+      "display_order": 3
+    },
+    {
+      "slug": "waterfalls-hills",
+      "name": "Waterfalls & Hill Stations",
+      "description": "Mountain retreats, misty plateaus, tea and coffee valleys, and cascading waterfalls.",
+      "icon_name": "mountain",
+      "display_order": 4
+    },
+    {
+      "slug": "wildlife-sanctuaries",
+      "name": "Wildlife & National Parks",
+      "description": "Tiger reserves, biosphere parks, bird sanctuaries, and wetland ecosystems.",
+      "icon_name": "trees",
+      "display_order": 5
+    },
+    {
+      "slug": "adventure",
+      "name": "Adventure Destinations",
+      "description": "High-altitude passes, trekking trails, river rafting hubs, and desert expeditions.",
+      "icon_name": "compass",
+      "display_order": 6
+    },
+    {
+      "slug": "cultural-heritage",
+      "name": "Cultural & Heritage Locations",
+      "description": "Living craft villages, classical arts centers, museums, and colonial quarters.",
+      "icon_name": "palette",
+      "display_order": 7
+    },
+    {
+      "slug": "food-experiences",
+      "name": "Food & Local Experiences",
+      "description": "Regional culinary trails, traditional bazaars, spice markets, and heritage eateries.",
+      "icon_name": "utensils",
+      "display_order": 8
+    }
+  ],
+  "sources": [
+    {
+      "name": "Incredible India — Ministry of Tourism",
+      "source_type": "govt_portal",
+      "base_url": "https://www.incredibleindia.gov.in/",
+      "license_info": "Government Open Reference Data",
+      "attribution_text": "Ministry of Tourism, Government of India"
+    },
+    {
+      "name": "Archaeological Survey of India (ASI)",
+      "source_type": "govt_portal",
+      "base_url": "https://asi.nic.in/",
+      "license_info": "Public Official Monument Registry",
+      "attribution_text": "Archaeological Survey of India"
+    },
+    {
+      "name": "State & UT Tourism Portals Registry",
+      "source_type": "state_tourism",
+      "base_url": "https://tourism.gov.in/",
+      "license_info": "Official State Tourism Reference",
+      "attribution_text": "Respective State & UT Tourism Departments (TTDC, KTDC, RTDC, etc.)"
+    },
+    {
+      "name": "OpenStreetMap & Wikidata Geographic Gazetteer",
+      "source_type": "open_dataset",
+      "base_url": "https://www.openstreetmap.org/",
+      "license_info": "ODbL / CC0",
+      "attribution_text": "OpenStreetMap contributors & Wikidata"
+    },
+    {
+      "name": "Namma TN Guide Legacy Curated Dataset",
+      "source_type": "admin_verified",
+      "base_url": "https://tourist-family-i6za.vercel.app/",
+      "license_info": "Curated Open Attribution",
+      "attribution_text": "Migrated from Namma TN Guide verified district catalog"
+    }
+  ]
+}
