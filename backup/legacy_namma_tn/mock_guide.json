@@ -1,0 +1,230 @@
+{
+  "guide_id": "tn-mdu-2026-001",
+  "status": "SUCCESS",
+  "district": "madurai",
+  "district_name_en": "Madurai",
+  "district_name_ta": "மதுரை",
+  "starting_location": "Madurai Junction Railway Station",
+  "travel_date": "2026-10-15",
+  "duration_days": 2,
+  "available_hours_per_day": 8,
+  "adults": 2,
+  "children": 0,
+  "transport_mode": "cab",
+  "budget_tier": "moderate",
+  "verified_date": "2026-09-21",
+  "why_this_route": "Curated to experience Madurai's 2,500-year living heritage, majestic Nayakar architecture, world-famous temple ceremonies, and legendary street food culinary traditions without rush or backtracking.",
+  "schedule_summary": {
+    "fits_schedule": true,
+    "total_activity_minutes": 780,
+    "message": "✓ Fits your schedule comfortably (Avg. 6.5 hours active per day)"
+  },
+  "warnings": [
+    "Meenakshi Amman Temple sanctum closes between 12:30 PM and 4:00 PM; plan visits during morning or evening darshan.",
+    "Strict dress code enforced at temples (traditional attire; no shorts or sleeveless tops). Mobile phones and cameras are prohibited inside the temple premises."
+  ],
+  "estimated_budget": {
+    "currency": "INR",
+    "transport_estimate": 2400,
+    "entry_fees_estimate": 450,
+    "food_estimate": 1800,
+    "total_estimate": 4650,
+    "disclaimer": "Estimates only. Actual costs may vary based on seasonal taxi rates and dining choices.",
+    "unpriced_items_note": "Price not available — verify before visiting"
+  },
+  "days": [
+    {
+      "day_number": 1,
+      "theme": "The Sacred Core & Nayak Royalty",
+      "stops": [
+        {
+          "id": "stop-101",
+          "name": "Meenakshi Sundareswarar Temple",
+          "tamil_name": "மீனாட்சி சுந்தரேசுவரர் திருக்கோயில்",
+          "category": "Heritage / Temple",
+          "description": "Historic Dravidian masterpiece with 14 towering gopurams, the Thousand Pillar Hall, and vibrant spiritual atmosphere.",
+          "image_url": "https://images.unsplash.com/photo-1609137144822-42c26359f5b6?auto=format&fit=crop&w=800&q=80",
+          "duration_minutes": 150,
+          "opening_hours": "5:00 AM – 12:30 PM, 4:00 PM – 9:30 PM",
+          "travel_from_prev": {
+            "distance_km": 1.8,
+            "time_minutes": 10,
+            "mode": "cab"
+          },
+          "coordinates": {
+            "lat": 9.9195,
+            "lng": 78.1193
+          },
+          "is_verified_coords": true,
+          "entry_fee": "Free entry; ₹50 for Art Museum / 1000 Pillar Hall",
+          "tips": "Leave footwear at North or West tower stalls. Visit the Golden Lotus Pond for quiet reflection."
+        },
+        {
+          "id": "stop-102",
+          "name": "Thirumalai Nayakkar Mahal",
+          "tamil_name": "திருமலை நாயக்கர் அரண்மனை",
+          "category": "Historical Palace",
+          "description": "17th-century Indo-Saracenic palace renowned for gigantic stucco pillars, grand courtyard, and regal celestial pavilion.",
+          "image_url": "https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?auto=format&fit=crop&w=800&q=80",
+          "duration_minutes": 90,
+          "opening_hours": "9:00 AM – 5:00 PM (Sound & Light show 6:45 PM)",
+          "travel_from_prev": {
+            "distance_km": 2.2,
+            "time_minutes": 12,
+            "mode": "cab"
+          },
+          "coordinates": {
+            "lat": 9.9157,
+            "lng": 78.1235
+          },
+          "is_verified_coords": true,
+          "entry_fee": "₹15 per adult; camera fee ₹30",
+          "tips": "Look up at the painted ceilings depicting scenes from the Ramayana."
+        },
+        {
+          "id": "stop-103",
+          "name": "Famous Jigarthanda & Madurai Street Food Trail",
+          "tamil_name": "புகழ்பெற்ற ஜிகர்தண்டா & தெரு உணவுகள்",
+          "category": "Culinary Experience",
+          "description": "Savor authentic Madurai Jigarthanda made with almond gum, nannari syrup, and caramelized basundi milk, followed by Kari Dosa.",
+          "image_url": "https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=800&q=80",
+          "duration_minutes": 60,
+          "opening_hours": "11:00 AM – 11:00 PM",
+          "travel_from_prev": {
+            "distance_km": 1.1,
+            "time_minutes": 8,
+            "mode": "cab"
+          },
+          "coordinates": {
+            "lat": 9.9178,
+            "lng": 78.1214
+          },
+          "is_verified_coords": true,
+          "entry_fee": null,
+          "tips": "Visit the original outlet on East Marret Street for the authentic Special Jigarthanda."
+        }
+      ]
+    },
+    {
+      "day_number": 2,
+      "theme": "Freedom Struggles, Sacred Hill & Rural Craftsmanship",
+      "stops": [
+        {
+          "id": "stop-201",
+          "name": "Gandhi Memorial Museum",
+          "tamil_name": "காந்தி நினைவு அருங்காட்சியகம்",
+          "category": "Museum & History",
+          "description": "Housed in the 17th-century Tamukkam Palace, this museum preserves the blood-stained garment worn by Mahatma Gandhi and chronicles the freedom movement.",
+          "image_url": "https://images.unsplash.com/photo-1596402184320-417e7178b2cd?auto=format&fit=crop&w=800&q=80",
+          "duration_minutes": 75,
+          "opening_hours": "10:00 AM – 1:00 PM, 2:00 PM – 5:30 PM",
+          "travel_from_prev": {
+            "distance_km": 4.5,
+            "time_minutes": 18,
+            "mode": "cab"
+          },
+          "coordinates": {
+            "lat": 9.9329,
+            "lng": 78.1402
+          },
+          "is_verified_coords": true,
+          "entry_fee": "Free entry; optional donation",
+          "tips": "Take time to read the well-curated photo gallery of the Indian Independence struggle."
+        },
+        {
+          "id": "stop-202",
+          "name": "Thiruparankundram Murugan Temple",
+          "tamil_name": "திருப்பரங்குன்றம் முருகன் கோயில்",
+          "category": "Cave Temple & Pilgrimage",
+          "description": "First among the Arupadai Veedu (six abodes of Lord Murugan), featuring rock-cut architecture carved into the northern face of the hill.",
+          "image_url": "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=800&q=80",
+          "duration_minutes": 120,
+          "opening_hours": "5:30 AM – 1:00 PM, 4:00 PM – 9:00 PM",
+          "travel_from_prev": {
+            "distance_km": 10.2,
+            "time_minutes": 25,
+            "mode": "cab"
+          },
+          "coordinates": {
+            "lat": 9.8767,
+            "lng": 78.0734
+          },
+          "is_verified_coords": true,
+          "entry_fee": "Free entry; special darshan ₹20",
+          "tips": "Climb up to the stone carved sanctum where deities are carved directly from the living rock."
+        },
+        {
+          "id": "stop-203",
+          "name": "Vilachery Pottery & Terracotta Village",
+          "tamil_name": "விளாச்சேரி மண்பாண்ட & சுடுமண் கிராமம்",
+          "category": "Culture & Handicrafts",
+          "description": "Artisan hamlet where generations of potters craft intricate clay idols, Navarathri Golu dolls, and terracotta sculptures.",
+          "image_url": "https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=800&q=80",
+          "duration_minutes": 60,
+          "opening_hours": "9:00 AM – 6:30 PM",
+          "travel_from_prev": {
+            "distance_km": 3.8,
+            "time_minutes": 12,
+            "mode": "cab"
+          },
+          "coordinates": {
+            "lat": 9.8921,
+            "lng": 78.0709
+          },
+          "is_verified_coords": true,
+          "entry_fee": null,
+          "tips": "You can purchase directly from master artisans and support local craft communities."
+        },
+        {
+          "id": "stop-204",
+          "name": "Vandiyur Mariamman Teppakulam",
+          "tamil_name": "வண்டியூர் மாரியம்மன் தெப்பக்குளம்",
+          "category": "Heritage Water Tank",
+          "description": "Massive 16-acre temple tank built by King Thirumalai Nayak with a picturesque Maiya Mandapam in the center.",
+          "image_url": "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=800&q=80",
+          "duration_minutes": 45,
+          "opening_hours": "Open 24 hours (Lighting visible 6:00 PM – 9:00 PM)",
+          "travel_from_prev": {
+            "distance_km": 7.5,
+            "time_minutes": 20,
+            "mode": "cab"
+          },
+          "coordinates": null,
+          "is_verified_coords": false,
+          "entry_fee": "Free",
+          "tips": "Evening stroll along the perimeter illuminated by lights is tranquil."
+        }
+      ]
+    }
+  ],
+  "local_guides": [
+    {
+      "id": "guide-01",
+      "name": "R. Soundararajan",
+      "tamil_name": "ரா. சௌந்தரராஜன்",
+      "role": "Govt. Certified Heritage Specialist",
+      "experience_years": 16,
+      "languages": ["Tamil", "English", "French"],
+      "rating": 4.9,
+      "phone": "+91 94431 82910",
+      "contact_link": "https://wa.me/919443182910?text=Vanakkam%20Soundararajan,%20I%20found%20you%20via%20Namma%20TN%20Guide%20for%20Madurai%20tour.",
+      "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&h=200&q=80",
+      "badge": "TN Tourism Certified",
+      "specialty": "Temple Architecture & Sangam History"
+    },
+    {
+      "id": "guide-02",
+      "name": "Meena Chandran",
+      "tamil_name": "மீனா சந்திரன்",
+      "role": "Culinary & Cultural Explorer",
+      "experience_years": 9,
+      "languages": ["Tamil", "English", "Hindi"],
+      "rating": 4.8,
+      "phone": "+91 98421 55670",
+      "contact_link": "https://wa.me/919842155670?text=Vanakkam%20Meena,%20I'd%20love%20to%20book%20a%20Madurai%20food%20and%20craft%20trail.",
+      "avatar": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=200&h=200&q=80",
+      "badge": "Local Resident Host",
+      "specialty": "Chettinad & Madurai Food Trails, Artisan Pottery"
+    }
+  ]
+}

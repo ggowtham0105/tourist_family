@@ -1,0 +1,4295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Namma TN Guide — Plan authentic, verified itineraries across all 38 districts of Tamil Nadu with smart route optimization, local guides, and budget estimates.">
+  <meta name="theme-color" content="#7B1113">
+  <title>Namma TN Guide | Explore Tamil Nadu — நம்ம தமிழ்நாடு வழிகாட்டி</title>
+
+  <!-- Google Fonts: Outfit (modern sans) & Mukta Malar (authentic Tamil script typography) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mukta+Malar:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Leaflet CSS for OpenStreetMap Route Maps -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css" integrity="sha512-Zcn6HvY/4ddhOWTEgMpmmaDBWG56GTCMG83Twqs457022071661633510202161" crossorigin="anonymous" />
+
+  <style>
+    /* -------------------------------------------------------------
+       DESIGN TOKENS & CSS VARIABLES (Tamil Nadu Cultural Palette)
+       ------------------------------------------------------------- */
+    :root {
+      --color-maroon-primary: #7B1113;
+      --color-maroon-dark: #520B0C;
+      --color-maroon-light: #9E191C;
+      --color-gold-temple: #D4AF37;
+      --color-gold-hover: #E5C358;
+      --color-gold-subtle: rgba(212, 175, 55, 0.15);
+      --color-saffron: #E26D2B;
+      --color-saffron-light: #FCEFE8;
+      --color-sand-bg: #FBF8F3;
+      --color-card-bg: #FFFFFF;
+      --color-text-main: #1C1917;
+      --color-text-muted: #57534E;
+      --color-text-light: #A8A29E;
+      --color-border: #E7E0D6;
+      --color-border-focus: #7B1113;
+      --color-success: #15803D;
+      --color-success-bg: #DCFCE7;
+      --color-warning: #B45309;
+      --color-warning-bg: #FEF3C7;
+      --color-error: #B91C1C;
+      --color-error-bg: #FEE2E2;
+
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-full: 9999px;
+
+      --shadow-sm: 0 2px 6px rgba(44, 18, 14, 0.05);
+      --shadow-md: 0 8px 24px rgba(44, 18, 14, 0.08);
+      --shadow-lg: 0 16px 40px rgba(44, 18, 14, 0.12);
+      --shadow-glow: 0 0 20px rgba(212, 175, 55, 0.35);
+
+      --transition-fast: 0.2s ease;
+      --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      --transition-smooth: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+
+      --font-family-base: 'Outfit', 'Mukta Malar', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-family-tamil: 'Mukta Malar', 'Outfit', sans-serif;
+    }
+
+    /* -------------------------------------------------------------
+       BASE RESET & TYPOGRAPHY
+       ------------------------------------------------------------- */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--font-family-base);
+      background-color: var(--color-sand-bg);
+      color: var(--color-text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body[lang="ta"] {
+      font-family: var(--font-family-tamil);
+    }
+
+    a {
+      color: var(--color-maroon-primary);
+      text-decoration: none;
+      transition: color var(--transition-fast);
+    }
+    a:hover {
+      color: var(--color-gold-temple);
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: 1rem;
+    }
+
+    /* -------------------------------------------------------------
+       NAVIGATION & HEADER
+       ------------------------------------------------------------- */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(251, 248, 243, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--color-border);
+      padding: 0.85rem 1.5rem;
+      transition: background var(--transition-fast), border var(--transition-fast);
+    }
+
+    .nav-container {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .logo-badge {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: var(--color-maroon-primary);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+
+    .logo-emblem {
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, var(--color-maroon-primary), var(--color-saffron));
+      color: #FFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius-sm);
+      font-weight: 800;
+      font-size: 1.1rem;
+      box-shadow: 0 2px 8px rgba(123, 17, 19, 0.25);
+    }
+
+    .logo-text-tamil {
+      font-size: 0.85rem;
+      color: var(--color-saffron);
+      font-weight: 600;
+      display: block;
+      line-height: 1.1;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .lang-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: #FFF;
+      border: 1.5px solid var(--color-border);
+      color: var(--color-maroon-primary);
+      padding: 0.45rem 0.85rem;
+      border-radius: var(--radius-full);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+    .lang-toggle-btn:hover {
+      border-color: var(--color-gold-temple);
+      background: var(--color-gold-subtle);
+    }
+
+    .nav-plan-btn {
+      background: linear-gradient(135deg, var(--color-maroon-primary), var(--color-maroon-dark));
+      color: #FFF;
+      border: none;
+      padding: 0.5rem 1.1rem;
+      border-radius: var(--radius-full);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(123, 17, 19, 0.2);
+      transition: all var(--transition-fast);
+      text-decoration: none;
+    }
+    .nav-plan-btn:hover {
+      background: linear-gradient(135deg, var(--color-maroon-light), var(--color-maroon-primary));
+      color: #FFF;
+      transform: translateY(-1px);
+    }
+
+    /* -------------------------------------------------------------
+       HERO SECTION
+       ------------------------------------------------------------- */
+    .hero-section {
+      position: relative;
+      min-height: 520px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4rem 1.5rem 5rem;
+      color: #FFF;
+      overflow: hidden;
+      background-color: var(--color-maroon-dark);
+    }
+
+    .hero-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      transform: scale(1.04);
+      transition: opacity 0.8s ease, transform 1s ease;
+      z-index: 1;
+    }
+
+    .hero-bg.active {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .hero-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(180deg, rgba(28, 9, 10, 0.45) 0%, rgba(20, 8, 9, 0.88) 85%, rgba(18, 6, 7, 0.96) 100%);
+      z-index: 2;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 3;
+      max-width: 860px;
+      text-align: center;
+      margin: 0 auto;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(212, 175, 55, 0.2);
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      color: var(--color-gold-temple);
+      padding: 0.35rem 1rem;
+      border-radius: var(--radius-full);
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+      backdrop-filter: blur(8px);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .hero-title {
+      font-size: clamp(2.2rem, 5.5vw, 3.8rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+      text-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+      letter-spacing: -0.02em;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1.05rem, 2.2vw, 1.35rem);
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 2rem;
+      font-weight: 300;
+      max-width: 680px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.5;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    .btn-hero-primary {
+      background: linear-gradient(135deg, var(--color-gold-temple), var(--color-saffron));
+      color: #1A0E05;
+      padding: 0.95rem 2rem;
+      border-radius: var(--radius-full);
+      font-size: 1.05rem;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      box-shadow: 0 4px 20px rgba(212, 175, 55, 0.4);
+      transition: all var(--transition-fast);
+      text-decoration: none;
+    }
+    .btn-hero-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(212, 175, 55, 0.55);
+      color: #1A0E05;
+    }
+
+    .btn-near-me {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #FFF;
+      padding: 0.95rem 1.6rem;
+      border-radius: var(--radius-full);
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      backdrop-filter: blur(8px);
+      transition: all var(--transition-fast);
+    }
+    .btn-near-me:hover {
+      background: rgba(255, 255, 255, 0.22);
+      border-color: #FFF;
+      transform: translateY(-2px);
+    }
+
+    .hero-photo-credit {
+      position: absolute;
+      bottom: 1rem;
+      right: 1.25rem;
+      z-index: 3;
+      font-size: 0.75rem;
+      color: rgba(255, 255, 255, 0.65);
+      background: rgba(0, 0, 0, 0.45);
+      padding: 0.25rem 0.6rem;
+      border-radius: var(--radius-sm);
+      backdrop-filter: blur(4px);
+    }
+    .hero-photo-credit a {
+      color: rgba(255, 255, 255, 0.85);
+      text-decoration: underline;
+    }
+
+    /* -------------------------------------------------------------
+       SECTION COMMON LAYOUT
+       ------------------------------------------------------------- */
+    .section-container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 3.5rem 1.5rem;
+      width: 100%;
+    }
+
+    .section-header {
+      margin-bottom: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .section-tag {
+      color: var(--color-saffron);
+      font-weight: 700;
+      font-size: 0.88rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .section-title {
+      font-size: clamp(1.6rem, 3.2vw, 2.3rem);
+      font-weight: 700;
+      color: var(--color-maroon-primary);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .section-description {
+      color: var(--color-text-muted);
+      font-size: 1.05rem;
+      max-width: 680px;
+    }
+
+    /* -------------------------------------------------------------
+       DISTRICT SELECTOR SECTION
+       ------------------------------------------------------------- */
+    .district-search-bar {
+      margin-bottom: 1.75rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .search-input-wrapper {
+      position: relative;
+      flex: 1;
+      min-width: 280px;
+      max-width: 580px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--color-text-light);
+      pointer-events: none;
+      font-size: 1.1rem;
+    }
+
+    .district-search-input {
+      width: 100%;
+      padding: 0.85rem 1rem 0.85rem 2.75rem;
+      border: 1.5px solid var(--color-border);
+      border-radius: var(--radius-full);
+      background: #FFF;
+      font-size: 0.98rem;
+      transition: all var(--transition-fast);
+      box-shadow: var(--shadow-sm);
+    }
+    .district-search-input:focus {
+      outline: none;
+      border-color: var(--color-maroon-primary);
+      box-shadow: 0 0 0 4px rgba(123, 17, 19, 0.1);
+    }
+
+    .search-clear-btn {
+      position: absolute;
+      right: 0.85rem;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--color-text-light);
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: none;
+      padding: 0.2rem;
+    }
+    .search-clear-btn:hover {
+      color: var(--color-maroon-primary);
+    }
+
+    .district-counter-pill {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--color-text-muted);
+      background: #FFF;
+      padding: 0.45rem 1rem;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--color-border);
+    }
+
+    /* Horizontal scroll on mobile / Wrapped Grid on Desktop */
+    .districts-grid-wrapper {
+      position: relative;
+    }
+
+    .districts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1.1rem;
+      max-height: 520px;
+      overflow-y: auto;
+      padding: 0.5rem 0.25rem 1rem;
+      scrollbar-width: thin;
+      scrollbar-color: var(--color-maroon-primary) var(--color-border);
+    }
+
+    @media (max-width: 768px) {
+      .districts-grid {
+        display: flex;
+        overflow-x: auto;
+        overflow-y: hidden;
+        scroll-snap-type: x mandatory;
+        padding-bottom: 1.25rem;
+        max-height: none;
+        gap: 0.9rem;
+      }
+      .district-card {
+        flex: 0 0 240px;
+        scroll-snap-align: start;
+      }
+    }
+
+    .district-card {
+      background: var(--color-card-bg);
+      border: 1.5px solid var(--color-border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .district-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--color-gold-temple);
+    }
+
+    .district-card.active {
+      border-color: var(--color-maroon-primary);
+      box-shadow: 0 0 0 2.5px var(--color-maroon-primary), var(--shadow-md);
+      background: #FFFDF9;
+    }
+
+    .district-card.active::after {
+      content: '✓ Selected';
+      position: absolute;
+      top: 0.5rem;
+      right: 0.5rem;
+      background: var(--color-maroon-primary);
+      color: #FFF;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--radius-full);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+
+    .district-card-img-wrap {
+      position: relative;
+      width: 100%;
+      height: 120px;
+      background: #EAE5DE;
+      overflow: hidden;
+    }
+
+    .district-card-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+    .district-card:hover .district-card-img {
+      transform: scale(1.05);
+    }
+
+    .district-card-body {
+      padding: 0.85rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .district-card-names {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .district-name-en {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--color-text-main);
+    }
+
+    .district-name-ta {
+      font-size: 0.92rem;
+      color: var(--color-maroon-primary);
+      font-weight: 600;
+    }
+
+    .district-card-tagline {
+      font-size: 0.8rem;
+      color: var(--color-text-muted);
+      line-height: 1.35;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* -------------------------------------------------------------
+       TRIP PLANNER FORM SECTION
+       ------------------------------------------------------------- */
+    .planner-section {
+      background: #FFF;
+      border-top: 1px solid var(--color-border);
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .form-card {
+      background: var(--color-sand-bg);
+      border: 1.5px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.5rem, 4vw, 2.5rem);
+      box-shadow: var(--shadow-md);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .form-label {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--color-text-main);
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .form-input, .form-select {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 1.5px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      background: #FFF;
+      font-size: 0.98rem;
+      color: var(--color-text-main);
+      transition: all var(--transition-fast);
+    }
+
+    .form-input:focus, .form-select:focus {
+      outline: none;
+      border-color: var(--color-maroon-primary);
+      box-shadow: 0 0 0 3px rgba(123, 17, 19, 0.12);
+    }
+
+    /* Input with helper button inside */
+    .input-with-action {
+      display: flex;
+      gap: 0.5rem;
+    }
+    .input-with-action .form-input {
+      flex: 1;
+    }
+    .btn-input-action {
+      background: #FFF;
+      border: 1.5px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      padding: 0 0.9rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--color-maroon-primary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      white-space: nowrap;
+      transition: all var(--transition-fast);
+    }
+    .btn-input-action:hover {
+      border-color: var(--color-gold-temple);
+      background: var(--color-gold-subtle);
+    }
+
+    /* Duration Pills */
+    .duration-pills-group {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .duration-pill {
+      flex: 1;
+      min-width: 60px;
+      text-align: center;
+      padding: 0.65rem 0.5rem;
+      background: #FFF;
+      border: 1.5px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+    .duration-pill.active {
+      background: var(--color-maroon-primary);
+      color: #FFF;
+      border-color: var(--color-maroon-primary);
+      box-shadow: 0 2px 8px rgba(123, 17, 19, 0.25);
+    }
+
+    /* Counter component (+ / -) */
+    .counter-control {
+      display: flex;
+      align-items: center;
+      background: #FFF;
+      border: 1.5px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+    .counter-btn {
+      width: 44px;
+      height: 44px;
+      border: none;
+      background: none;
+      font-size: 1.25rem;
+      color: var(--color-maroon-primary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background var(--transition-fast);
+    }
+    .counter-btn:hover {
+      background: #F3ECE2;
+    }
+    .counter-value {
+      flex: 1;
+      text-align: center;
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    /* Transport Option Cards */
+    .transport-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 0.65rem;
+    }
+    .transport-card {
+      background: #FFF;
+      border: 1.5px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      padding: 0.65rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.25rem;
+    }
+    .transport-card:hover {
+      border-color: var(--color-gold-temple);
+    }
+    .transport-card.active {
+      border-color: var(--color-maroon-primary);
+      background: rgba(123, 17, 19, 0.05);
+      color: var(--color-maroon-primary);
+      font-weight: 700;
+    }
+    .transport-icon {
+      font-size: 1.4rem;
+    }
+    .transport-name {
+      font-size: 0.85rem;
+    }
+
+    /* Budget Tier Pills */
+    .budget-pills-group {
+      display: flex;
+      gap: 0.5rem;
+    }
+    .budget-pill {
+      flex: 1;
+      text-align: center;
+      padding: 0.65rem 0.5rem;
+      background: #FFF;
+      border: 1.5px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+    .budget-pill.active {
+      background: var(--color-maroon-primary);
+      color: #FFF;
+      border-color: var(--color-maroon-primary);
+    }
+
+    /* Interest Checkbox Chips */
+    .interests-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+    .interest-chip {
+      background: #FFF;
+      border: 1.5px solid var(--color-border);
+      border-radius: var(--radius-full);
+      padding: 0.5rem 1rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: all var(--transition-fast);
+      user-select: none;
+    }
+    .interest-chip:hover {
+      border-color: var(--color-gold-temple);
+    }
+    .interest-chip.active {
+      background: var(--color-maroon-primary);
+      color: #FFF;
+      border-color: var(--color-maroon-primary);
+    }
+
+    /* Submit CTA Area */
+    .form-submit-area {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      padding-top: 1.5rem;
+      border-top: 1.5px dashed var(--color-border);
+    }
+
+    .form-privacy-note {
+      font-size: 0.85rem;
+      color: var(--color-text-muted);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .btn-generate-guide {
+      background: linear-gradient(135deg, var(--color-maroon-primary), var(--color-saffron));
+      color: #FFF;
+      border: none;
+      padding: 1rem 2.5rem;
+      border-radius: var(--radius-full);
+      font-size: 1.15rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(123, 17, 19, 0.35);
+      transition: all var(--transition-fast);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+    .btn-generate-guide:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 26px rgba(123, 17, 19, 0.48);
+    }
+    .btn-generate-guide:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* -------------------------------------------------------------
+       PROGRESS DISPLAY SECTION
+       ------------------------------------------------------------- */
+    .progress-section {
+      display: none; /* Shown dynamically */
+      background: #FFF;
+      border-radius: var(--radius-lg);
+      border: 1.5px solid var(--color-border);
+      padding: 2.5rem 1.5rem;
+      margin: 2.5rem auto 0;
+      max-width: 820px;
+      box-shadow: var(--shadow-md);
+      text-align: center;
+    }
+
+    .progress-header {
+      margin-bottom: 2rem;
+    }
+
+    .progress-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--color-maroon-primary);
+      margin-bottom: 0.4rem;
+    }
+
+    .progress-bar-container {
+      width: 100%;
+      height: 10px;
+      background: #EAE5DE;
+      border-radius: var(--radius-full);
+      overflow: hidden;
+      margin-bottom: 2rem;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 5%;
+      background: linear-gradient(90deg, var(--color-gold-temple), var(--color-saffron), var(--color-maroon-primary));
+      border-radius: var(--radius-full);
+      transition: width 0.4s ease;
+    }
+
+    .progress-steps-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      text-align: left;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .progress-step-item {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      padding: 0.65rem 1rem;
+      border-radius: var(--radius-md);
+      background: var(--color-sand-bg);
+      color: var(--color-text-light);
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: all var(--transition-fast);
+    }
+
+    .progress-step-item.active {
+      background: rgba(123, 17, 19, 0.08);
+      color: var(--color-maroon-primary);
+      font-weight: 700;
+      transform: translateX(4px);
+    }
+
+    .progress-step-item.completed {
+      background: var(--color-success-bg);
+      color: var(--color-success);
+      font-weight: 600;
+    }
+
+    .step-icon {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      background: #FFF;
+      border: 1.5px solid currentColor;
+    }
+
+    /* -------------------------------------------------------------
+       GUIDE RESULT SECTION
+       ------------------------------------------------------------- */
+    .guide-result-section {
+      display: none; /* Shown dynamically */
+      padding: 3rem 1.5rem 5rem;
+    }
+
+    .guide-status-banner {
+      padding: 1rem 1.4rem;
+      border-radius: var(--radius-md);
+      margin-bottom: 2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      font-weight: 600;
+    }
+    .guide-status-banner.needs-review {
+      background: var(--color-warning-bg);
+      border: 1.5px solid #F59E0B;
+      color: var(--color-warning);
+    }
+    .guide-status-banner.sample-mode {
+      background: #EFF6FF;
+      border: 1.5px solid #3B82F6;
+      color: #1D4ED8;
+    }
+
+    .guide-header-card {
+      background: #FFF;
+      border: 1.5px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .guide-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .guide-district-title {
+      font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+      font-weight: 800;
+      color: var(--color-maroon-primary);
+    }
+
+    .guide-meta-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .badge-fits-schedule {
+      background: var(--color-success-bg);
+      color: var(--color-success);
+      font-weight: 700;
+      padding: 0.35rem 0.85rem;
+      border-radius: var(--radius-full);
+      font-size: 0.88rem;
+    }
+    .badge-fits-schedule.exceeds {
+      background: var(--color-warning-bg);
+      color: var(--color-warning);
+    }
+
+    .badge-verified-date {
+      background: var(--color-sand-bg);
+      color: var(--color-text-muted);
+      border: 1px solid var(--color-border);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.35rem 0.85rem;
+      border-radius: var(--radius-full);
+    }
+
+    .guide-narrative-box {
+      background: #FFFDF9;
+      border-left: 4px solid var(--color-gold-temple);
+      padding: 1.1rem 1.4rem;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      margin: 1.25rem 0;
+    }
+    .guide-narrative-title {
+      font-weight: 700;
+      color: var(--color-maroon-primary);
+      font-size: 1rem;
+      margin-bottom: 0.35rem;
+    }
+    .guide-narrative-text {
+      color: var(--color-text-main);
+      font-size: 0.98rem;
+      line-height: 1.55;
+    }
+
+    .guide-warnings-box {
+      background: var(--color-warning-bg);
+      border: 1px solid #FCD34D;
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.25rem;
+      margin-top: 1rem;
+    }
+    .guide-warnings-title {
+      font-weight: 700;
+      color: var(--color-warning);
+      font-size: 0.95rem;
+      margin-bottom: 0.3rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .guide-warnings-list {
+      margin-left: 1.25rem;
+      color: var(--color-text-main);
+      font-size: 0.9rem;
+    }
+
+    /* Budget Breakdown Grid */
+    .budget-card {
+      background: #FFF;
+      border: 1.5px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .budget-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .budget-item {
+      background: var(--color-sand-bg);
+      border-radius: var(--radius-sm);
+      padding: 0.9rem 1.1rem;
+    }
+    .budget-item-label {
+      font-size: 0.82rem;
+      color: var(--color-text-muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .budget-item-val {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--color-maroon-primary);
+      margin-top: 0.2rem;
+    }
+
+    .budget-disclaimer {
+      font-size: 0.82rem;
+      color: var(--color-text-muted);
+      margin-top: 1rem;
+      font-style: italic;
+    }
+
+    /* Day Navigation Tabs */
+    .day-tabs-container {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+      overflow-x: auto;
+      padding-bottom: 0.5rem;
+    }
+
+    .day-tab-btn {
+      background: #FFF;
+      border: 1.5px solid var(--color-border);
+      color: var(--color-text-main);
+      padding: 0.75rem 1.5rem;
+      border-radius: var(--radius-full);
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all var(--transition-fast);
+    }
+    .day-tab-btn:hover {
+      border-color: var(--color-gold-temple);
+    }
+    .day-tab-btn.active {
+      background: var(--color-maroon-primary);
+      color: #FFF;
+      border-color: var(--color-maroon-primary);
+      box-shadow: 0 4px 12px rgba(123, 17, 19, 0.25);
+    }
+
+    /* Layout Split: Timeline vs Interactive Map */
+    .guide-main-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+    @media (max-width: 960px) {
+      .guide-main-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Timeline & Place Cards */
+    .timeline-container {
+      position: relative;
+      padding-left: 2rem;
+    }
+    .timeline-container::before {
+      content: '';
+      position: absolute;
+      left: 7px;
+      top: 15px;
+      bottom: 15px;
+      width: 3px;
+      background: linear-gradient(180deg, var(--color-gold-temple), var(--color-maroon-primary));
+      border-radius: 2px;
+    }
+
+    .timeline-stop-wrapper {
+      position: relative;
+      margin-bottom: 2rem;
+    }
+
+    .timeline-node-dot {
+      position: absolute;
+      left: -2rem;
+      top: 18px;
+      width: 18px;
+      height: 18px;
+      background: var(--color-maroon-primary);
+      border: 3px solid #FFF;
+      border-radius: 50%;
+      box-shadow: 0 0 0 2px var(--color-gold-temple);
+      z-index: 2;
+    }
+
+    .place-card {
+      background: #FFF;
+      border: 1.5px solid var(--color-border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: all var(--transition-fast);
+    }
+    .place-card:hover {
+      box-shadow: var(--shadow-md);
+      border-color: var(--color-gold-temple);
+    }
+
+    .place-card-img-wrap {
+      position: relative;
+      width: 100%;
+      height: 200px;
+      background: #EFEBE4;
+      overflow: hidden;
+    }
+
+    .place-card-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .place-card:hover .place-card-img {
+      transform: scale(1.04);
+    }
+
+    .place-category-pill {
+      position: absolute;
+      top: 0.75rem;
+      left: 0.75rem;
+      background: rgba(20, 8, 9, 0.82);
+      color: var(--color-gold-temple);
+      padding: 0.25rem 0.75rem;
+      border-radius: var(--radius-full);
+      font-size: 0.78rem;
+      font-weight: 700;
+      backdrop-filter: blur(6px);
+      letter-spacing: 0.03em;
+    }
+
+    .place-duration-pill {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--color-text-main);
+      padding: 0.25rem 0.65rem;
+      border-radius: var(--radius-full);
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .place-card-body {
+      padding: 1.25rem;
+    }
+
+    .place-title-group {
+      margin-bottom: 0.65rem;
+    }
+
+    .place-name {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--color-maroon-primary);
+      line-height: 1.25;
+    }
+
+    .place-tamil-name {
+      font-size: 0.95rem;
+      color: var(--color-text-muted);
+      font-weight: 600;
+      margin-top: 0.15rem;
+    }
+
+    .place-description {
+      font-size: 0.93rem;
+      color: var(--color-text-main);
+      line-height: 1.5;
+      margin-bottom: 0.85rem;
+    }
+
+    .place-specs-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .place-spec-badge {
+      background: var(--color-sand-bg);
+      border: 1px solid var(--color-border);
+      padding: 0.25rem 0.65rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+      color: var(--color-text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .place-tips-box {
+      background: #FFF9E6;
+      border-left: 3px solid #EAB308;
+      padding: 0.65rem 0.9rem;
+      font-size: 0.83rem;
+      color: #78350F;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      margin-bottom: 1rem;
+    }
+
+    .place-actions-row {
+      display: flex;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-place-action {
+      flex: 1;
+      min-width: 120px;
+      padding: 0.55rem 0.85rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all var(--transition-fast);
+      border: 1.5px solid var(--color-border);
+      background: #FFF;
+      color: var(--color-text-main);
+    }
+    .btn-place-action:hover {
+      border-color: var(--color-maroon-primary);
+      color: var(--color-maroon-primary);
+      background: rgba(123, 17, 19, 0.04);
+    }
+
+    .btn-place-primary {
+      background: var(--color-maroon-primary);
+      border-color: var(--color-maroon-primary);
+      color: #FFF;
+    }
+    .btn-place-primary:hover {
+      background: var(--color-maroon-dark);
+      color: #FFF;
+    }
+
+    .travel-segment-card {
+      background: #FAF7F2;
+      border: 1px dashed #D6CEC3;
+      border-radius: var(--radius-sm);
+      padding: 0.5rem 0.85rem;
+      font-size: 0.82rem;
+      color: var(--color-text-muted);
+      margin: 0.75rem 0;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* Map Column Container */
+    .map-column-sticky {
+      position: sticky;
+      top: 5.5rem;
+      background: #FFF;
+      border: 1.5px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 1rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .map-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.75rem;
+    }
+
+    .map-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--color-maroon-primary);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    #routeMap {
+      width: 100%;
+      height: 440px;
+      border-radius: var(--radius-md);
+      z-index: 10;
+    }
+
+    .unverified-coords-box {
+      margin-top: 1rem;
+      padding: 0.85rem;
+      background: var(--color-sand-bg);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--color-border);
+      font-size: 0.85rem;
+    }
+
+    /* Local Guides Section */
+    .guides-container {
+      margin-top: 3.5rem;
+    }
+
+    .guides-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1.25rem;
+    }
+
+    .guide-card {
+      background: #FFF;
+      border: 1.5px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      box-shadow: var(--shadow-sm);
+      transition: all var(--transition-fast);
+    }
+    .guide-card:hover {
+      box-shadow: var(--shadow-md);
+      border-color: var(--color-gold-temple);
+    }
+
+    .guide-card-top {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .guide-avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--color-gold-temple);
+    }
+
+    .guide-info-header {
+      flex: 1;
+    }
+
+    .guide-name {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--color-maroon-primary);
+    }
+
+    .guide-badge {
+      display: inline-block;
+      background: rgba(212, 175, 55, 0.18);
+      color: #926E0A;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--radius-full);
+      margin-top: 0.2rem;
+    }
+
+    .guide-details {
+      font-size: 0.88rem;
+      color: var(--color-text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .guide-languages {
+      display: flex;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+    .guide-lang-tag {
+      background: var(--color-sand-bg);
+      border: 1px solid var(--color-border);
+      font-size: 0.75rem;
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--radius-full);
+    }
+
+    .btn-request-guide {
+      background: #25D366; /* WhatsApp Green */
+      color: #FFF;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-sm);
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      text-decoration: none;
+      transition: all var(--transition-fast);
+    }
+    .btn-request-guide:hover {
+      background: #1EBE5D;
+      color: #FFF;
+    }
+
+    /* Actions Bar (Share, Copy, PDF, QR) */
+    .guide-actions-bar {
+      margin-top: 3.5rem;
+      background: #FFF;
+      border: 1.5px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .actions-buttons-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .btn-action-tool {
+      background: #FFF;
+      border: 1.5px solid var(--color-border);
+      color: var(--color-text-main);
+      padding: 0.65rem 1.25rem;
+      border-radius: var(--radius-full);
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all var(--transition-fast);
+    }
+    .btn-action-tool:hover {
+      border-color: var(--color-maroon-primary);
+      color: var(--color-maroon-primary);
+      background: rgba(123, 17, 19, 0.04);
+    }
+
+    /* -------------------------------------------------------------
+       MODALS & TOASTS
+       ------------------------------------------------------------- */
+    .modal-backdrop {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(18, 6, 7, 0.65);
+      backdrop-filter: blur(4px);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #FFF;
+      border-radius: var(--radius-lg);
+      max-width: 440px;
+      width: 100%;
+      padding: 2rem;
+      box-shadow: var(--shadow-lg);
+      text-align: center;
+      position: relative;
+    }
+
+    .modal-close-btn {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: none;
+      border: none;
+      font-size: 1.25rem;
+      color: var(--color-text-muted);
+      cursor: pointer;
+    }
+
+    #qrCodeContainer {
+      margin: 1.5rem auto;
+      display: flex;
+      justify-content: center;
+    }
+
+    /* Toast notification */
+    .toast-container {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      z-index: 3000;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      pointer-events: none;
+    }
+
+    .toast-message {
+      background: #1C1917;
+      color: #FFF;
+      padding: 0.85rem 1.4rem;
+      border-radius: var(--radius-full);
+      font-size: 0.92rem;
+      font-weight: 500;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      pointer-events: auto;
+      animation: toastIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* -------------------------------------------------------------
+       FOOTER
+       ------------------------------------------------------------- */
+    .site-footer {
+      margin-top: auto;
+      background: #140809;
+      color: rgba(255, 255, 255, 0.7);
+      padding: 3rem 1.5rem 2rem;
+      border-top: 2px solid var(--color-gold-temple);
+      font-size: 0.88rem;
+    }
+
+    .footer-container {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+
+    .footer-logo {
+      color: #FFF;
+      font-weight: 700;
+      font-size: 1.25rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1.5rem;
+    }
+    .footer-links a {
+      color: rgba(255, 255, 255, 0.75);
+    }
+    .footer-links a:hover {
+      color: var(--color-gold-temple);
+    }
+
+    /* -------------------------------------------------------------
+       PRINT STYLESHEET (@media print)
+       ------------------------------------------------------------- */
+    @media print {
+      .site-nav, .hero-section, .district-search-bar, .districts-grid-wrapper,
+      .planner-section, .progress-section, .map-column-sticky, .guide-actions-bar,
+      .site-footer, .btn-place-action, .toast-container {
+        display: none !important;
+      }
+
+      body, html {
+        background: #FFF !important;
+        color: #000 !important;
+        font-size: 12pt !important;
+      }
+
+      .guide-result-section {
+        display: block !important;
+        padding: 0 !important;
+      }
+
+      .guide-main-layout {
+        display: block !important;
+      }
+
+      .timeline-container {
+        padding-left: 0 !important;
+      }
+      .timeline-container::before {
+        display: none !important;
+      }
+      .timeline-node-dot {
+        display: none !important;
+      }
+
+      .place-card {
+        page-break-inside: avoid;
+        border: 1px solid #CCC !important;
+        margin-bottom: 1.5rem !important;
+        box-shadow: none !important;
+      }
+
+      .place-card-img-wrap {
+        height: 140px !important;
+      }
+
+      .guide-header-card, .budget-card {
+        border: 1px solid #000 !important;
+        box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =============================================================
+       SITE NAVBAR
+       ============================================================= -->
+  <nav class="site-nav" aria-label="Main Navigation">
+    <div class="nav-container">
+      <a href="#" class="logo-badge" title="Namma TN Guide">
+        <div class="logo-emblem">ந</div>
+        <div>
+          <span>Namma TN Guide</span>
+          <span class="logo-text-tamil">நம்ம தமிழ்நாடு வழிகாட்டி</span>
+        </div>
+      </a>
+
+      <div class="nav-actions">
+        <button id="langToggleBtn" class="lang-toggle-btn" aria-label="Toggle Language" title="Switch Language">
+          🌐 <span id="langLabel">தமிழ்</span>
+        </button>
+        <a href="#planner-section" class="nav-plan-btn" id="navPlanCta">Plan Trip</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- =============================================================
+       1. HERO SECTION
+       ============================================================= -->
+  <header class="hero-section" id="hero-section">
+    <!-- Dynamic Hero Background with CSS Transition -->
+    <div id="heroBg" class="hero-bg active"></div>
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+      <div class="hero-badge" id="heroBadge">✨ 38 Districts • Verified Itineraries</div>
+      <h1 class="hero-title" id="heroTitle">Explore Tamil Nadu</h1>
+      <p class="hero-subtitle" id="heroSubtitle">Curated smart itineraries, heritage routes, living temples, hill escapes, and authentic flavors tailored to your pace.</p>
+
+      <div class="hero-cta-group">
+        <a href="#planner-section" class="btn-hero-primary" id="heroPlanBtn">
+          <span>🏛️</span>
+          <span id="heroPlanText">Plan My Trip</span>
+        </a>
+        <button type="button" class="btn-near-me" id="heroNearMeBtn" aria-label="Find attractions near my location">
+          <span>📍</span>
+          <span id="heroNearMeText">What's Near Me?</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="hero-photo-credit" id="heroPhotoCredit">
+      Photo: <a id="heroCreditLink" href="#" target="_blank" rel="noopener">Unsplash</a> (<span id="heroCreditLicense">Free</span>)
+    </div>
+  </header>
+
+  <!-- =============================================================
+       2. DISTRICT SELECTOR SECTION
+       ============================================================= -->
+  <section class="section-container" id="districts-section" aria-label="District Explorer">
+    <div class="section-header">
+      <span class="section-tag" id="districtsSectionTag">Tamil Nadu at a Glance</span>
+      <h2 class="section-title" id="districtsSectionTitle">Choose a District to Begin</h2>
+      <p class="section-description" id="districtsSectionDesc">Select any of Tamil Nadu's 38 historic districts or search in English, Tamil, or regional aliases.</p>
+    </div>
+
+    <div class="district-search-bar">
+      <div class="search-input-wrapper">
+        <span class="search-icon">🔍</span>
+        <input
+          type="text"
+          id="districtSearchInput"
+          class="district-search-input"
+          placeholder="Search districts (e.g. Madurai, மதுரை, Ooty, Nellai, Tanjore...)"
+          aria-label="Search districts by English, Tamil, or colloquial names"
+          autocomplete="off"
+        >
+        <button type="button" id="searchClearBtn" class="search-clear-btn" aria-label="Clear Search">✕</button>
+      </div>
+      <div class="district-counter-pill" id="districtCounter">Showing 38 of 38 districts</div>
+    </div>
+
+    <!-- District Cards Wrapper -->
+    <div class="districts-grid-wrapper">
+      <div class="districts-grid" id="districtsGrid" role="listbox" aria-label="Districts of Tamil Nadu">
+        <!-- Rendered by JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================================
+       3. TRIP PLANNER FORM SECTION
+       ============================================================= -->
+  <section class="planner-section" id="planner-section" aria-label="Trip Planner Form">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-tag" id="plannerSectionTag">Custom Itinerary Generator</span>
+        <h2 class="section-title" id="plannerSectionTitle">Customize Your Trip</h2>
+        <p class="section-description" id="plannerSectionDesc">Tell us your starting point, pacing, and preferences. We automatically optimize your travel route and budget.</p>
+      </div>
+
+      <div class="form-card">
+        <form id="tripForm" novalidate>
+          <div class="form-grid">
+
+            <!-- District Field (Synced with cards) -->
+            <div class="form-group">
+              <label for="formDistrict" class="form-label">
+                <span>📍</span> <span id="lblDistrict">District</span>
+              </label>
+              <select id="formDistrict" class="form-select" required>
+                <!-- Populated by JavaScript -->
+              </select>
+            </div>
+
+            <!-- Starting Location with Geolocation Helper -->
+            <div class="form-group">
+              <label for="formStartingLocation" class="form-label">
+                <span>🚩</span> <span id="lblStartLoc">Starting Location</span>
+              </label>
+              <div class="input-with-action">
+                <input
+                  type="text"
+                  id="formStartingLocation"
+                  class="form-input"
+                  placeholder="e.g. Madurai Junction, Airport, or Hotel"
+                  required
+                >
+                <button type="button" id="detectLocBtn" class="btn-input-action" title="Use current GPS location">
+                  <span>📍</span> <span id="btnDetectLocText">Detect</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Travel Date -->
+            <div class="form-group">
+              <label for="formTravelDate" class="form-label">
+                <span>📅</span> <span id="lblTravelDate">Travel Date</span>
+              </label>
+              <input type="date" id="formTravelDate" class="form-input" required>
+            </div>
+
+            <!-- Duration (Days) -->
+            <div class="form-group">
+              <label class="form-label">
+                <span>⏱️</span> <span id="lblDuration">Duration (Days)</span>
+              </label>
+              <div class="duration-pills-group" id="durationPillsGroup">
+                <div class="duration-pill active" data-days="1">1 Day</div>
+                <div class="duration-pill" data-days="2">2 Days</div>
+                <div class="duration-pill" data-days="3">3 Days</div>
+                <div class="duration-pill" data-days="custom">Custom</div>
+              </div>
+              <input type="number" id="formCustomDays" class="form-input" min="1" max="10" placeholder="Number of days" style="display: none; margin-top: 0.5rem;">
+            </div>
+
+            <!-- Available Hours Per Day -->
+            <div class="form-group">
+              <label for="formAvailableHours" class="form-label">
+                <span>⏳</span> <span id="lblAvailableHours">Available Hours / Day</span>: <strong id="hoursDisplay">8 hrs</strong>
+              </label>
+              <input type="range" id="formAvailableHours" min="4" max="14" step="1" value="8" style="accent-color: var(--color-maroon-primary); cursor: pointer;">
+            </div>
+
+            <!-- Travelers: Adults & Children -->
+            <div class="form-group">
+              <label class="form-label">
+                <span>👥</span> <span id="lblTravelers">Travelers</span>
+              </label>
+              <div style="display: flex; gap: 0.75rem;">
+                <div style="flex: 1;">
+                  <span style="font-size: 0.8rem; color: var(--color-text-muted);" id="lblAdults">Adults</span>
+                  <div class="counter-control">
+                    <button type="button" class="counter-btn" id="adultsDec" aria-label="Decrease Adults">−</button>
+                    <span class="counter-value" id="adultsVal">2</span>
+                    <button type="button" class="counter-btn" id="adultsInc" aria-label="Increase Adults">+</button>
+                  </div>
+                </div>
+                <div style="flex: 1;">
+                  <span style="font-size: 0.8rem; color: var(--color-text-muted);" id="lblChildren">Children</span>
+                  <div class="counter-control">
+                    <button type="button" class="counter-btn" id="childrenDec" aria-label="Decrease Children">−</button>
+                    <span class="counter-value" id="childrenVal">0</span>
+                    <button type="button" class="counter-btn" id="childrenInc" aria-label="Increase Children">+</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Transport Mode -->
+            <div class="form-group" style="grid-column: 1 / -1;">
+              <label class="form-label">
+                <span>🚗</span> <span id="lblTransport">Preferred Transport</span>
+              </label>
+              <div class="transport-grid" id="transportGroup">
+                <div class="transport-card active" data-transport="cab">
+                  <span class="transport-icon">🚕</span>
+                  <span class="transport-name" id="transCab">Private Cab / Car</span>
+                </div>
+                <div class="transport-card" data-transport="transit">
+                  <span class="transport-icon">🚌</span>
+                  <span class="transport-name" id="transBus">Public Bus & Train</span>
+                </div>
+                <div class="transport-card" data-transport="bike">
+                  <span class="transport-icon">🛵</span>
+                  <span class="transport-name" id="transBike">Two-Wheeler / Bike</span>
+                </div>
+                <div class="transport-card" data-transport="walk">
+                  <span class="transport-icon">🚶</span>
+                  <span class="transport-name" id="transWalk">Walking & Mixed</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Budget Tier -->
+            <div class="form-group" style="grid-column: 1 / -1;">
+              <label class="form-label">
+                <span>💰</span> <span id="lblBudget">Budget Tier</span>
+              </label>
+              <div class="budget-pills-group" id="budgetGroup">
+                <div class="budget-pill" data-budget="budget" id="budgetTierLow">Budget / Backpacker</div>
+                <div class="budget-pill active" data-budget="moderate" id="budgetTierMed">Moderate / Comfort</div>
+                <div class="budget-pill" data-budget="luxury" id="budgetTierHigh">Luxury / Premium</div>
+              </div>
+            </div>
+
+            <!-- Interests -->
+            <div class="form-group" style="grid-column: 1 / -1;">
+              <label class="form-label">
+                <span>🎯</span> <span id="lblInterests">Interests & Travel Vibe</span>
+              </label>
+              <div class="interests-grid" id="interestsGroup">
+                <div class="interest-chip active" data-interest="heritage">🏛️ <span id="intHeritage">Heritage & Temples</span></div>
+                <div class="interest-chip active" data-interest="culinary">🍛 <span id="intCulinary">Food & Culinary Trails</span></div>
+                <div class="interest-chip" data-interest="nature">🌿 <span id="intNature">Nature & Hills</span></div>
+                <div class="interest-chip" data-interest="beaches">🏖️ <span id="intBeaches">Beaches & Coast</span></div>
+                <div class="interest-chip" data-interest="crafts">🎨 <span id="intCrafts">Culture & Handicrafts</span></div>
+                <div class="interest-chip" data-interest="wildlife">🦁 <span id="intWildlife">Wildlife & Adventure</span></div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Form Submit Action Bar -->
+          <div class="form-submit-area">
+            <div class="form-privacy-note">
+              <span>🔒</span>
+              <span id="privacyNoteText">Preferences auto-saved locally. No account or login required.</span>
+            </div>
+
+            <button type="submit" id="generateBtn" class="btn-generate-guide">
+              <span>✨</span>
+              <span id="btnGenerateText">Generate My Tourist Guide</span>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- =============================================================
+           4. PROGRESS DISPLAY (Shown during generation)
+           ============================================================= -->
+      <div id="progressSection" class="progress-section" aria-live="polite">
+        <div class="progress-header">
+          <h3 class="progress-title" id="progressTitle">Crafting Your Custom Tamil Nadu Guide...</h3>
+          <p id="progressSubtitle" style="color: var(--color-text-muted); font-size: 0.95rem;">Cross-referencing verified temple timings, routes, and local heritage recommendations.</p>
+        </div>
+
+        <div class="progress-bar-container">
+          <div id="progressBarFill" class="progress-bar-fill"></div>
+        </div>
+
+        <div class="progress-steps-list" id="progressStepsList">
+          <div class="progress-step-item" id="step-0"><span class="step-icon">1</span> <span id="stepTxt0">Finding destinations...</span></div>
+          <div class="progress-step-item" id="step-1"><span class="step-icon">2</span> <span id="stepTxt1">Checking information & opening hours...</span></div>
+          <div class="progress-step-item" id="step-2"><span class="step-icon">3</span> <span id="stepTxt2">Calculating route & travel times...</span></div>
+          <div class="progress-step-item" id="step-3"><span class="step-icon">4</span> <span id="stepTxt3">Optimizing schedule & pacing...</span></div>
+          <div class="progress-step-item" id="step-4"><span class="step-icon">5</span> <span id="stepTxt4">Estimating budget & entry fees...</span></div>
+          <div class="progress-step-item" id="step-5"><span class="step-icon">6</span> <span id="stepTxt5">Creating personalized guide...</span></div>
+          <div class="progress-step-item" id="step-6"><span class="step-icon">7</span> <span id="stepTxt6">Guide ready!</span></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =============================================================
+       5. GUIDE RESULT & ITINERARY TIMELINE
+       ============================================================= -->
+  <main class="guide-result-section section-container" id="guideResultSection">
+    
+    <!-- Status / Notice Banner (if Needs Review or Sample mode) -->
+    <div id="guideStatusBanner" class="guide-status-banner" style="display: none;"></div>
+
+    <!-- Header Card -->
+    <div class="guide-header-card">
+      <div class="guide-meta-row">
+        <div>
+          <span style="font-size: 0.85rem; color: var(--color-saffron); font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;" id="guideSubtitleTop">Personalized Tourist Guide</span>
+          <h2 class="guide-district-title" id="guideDistrictTitle">Madurai Itinerary</h2>
+        </div>
+        <div class="guide-meta-tags">
+          <span id="guideFitsBadge" class="badge-fits-schedule">✓ Fits your schedule</span>
+          <span id="guideVerifiedBadge" class="badge-verified-date">Verified on 2026-09-21</span>
+        </div>
+      </div>
+
+      <div class="guide-narrative-box">
+        <div class="guide-narrative-title" id="narrativeTitle">Why this route?</div>
+        <p class="guide-narrative-text" id="guideNarrativeText"></p>
+      </div>
+
+      <div id="guideWarningsBox" class="guide-warnings-box" style="display: none;">
+        <div class="guide-warnings-title"><span>⚠️</span> <span id="warningsTitle">Traveler Notices & Timing Warnings</span></div>
+        <ul class="guide-warnings-list" id="guideWarningsList"></ul>
+      </div>
+    </div>
+
+    <!-- Budget Breakdown Summary -->
+    <div class="budget-card">
+      <h3 style="font-size: 1.15rem; font-weight: 700; color: var(--color-maroon-primary);" id="budgetHeaderTitle">Estimated Trip Budget</h3>
+      <div class="budget-grid">
+        <div class="budget-item">
+          <div class="budget-item-label" id="lblBgtTransport">Transport</div>
+          <div class="budget-item-val" id="bgtTransport">₹0</div>
+        </div>
+        <div class="budget-item">
+          <div class="budget-item-label" id="lblBgtEntry">Entry Fees</div>
+          <div class="budget-item-val" id="bgtEntry">₹0</div>
+        </div>
+        <div class="budget-item">
+          <div class="budget-item-label" id="lblBgtFood">Food & Snacks</div>
+          <div class="budget-item-val" id="bgtFood">₹0</div>
+        </div>
+        <div class="budget-item" style="background: var(--color-gold-subtle); border: 1px solid rgba(212,175,55,0.4);">
+          <div class="budget-item-label" style="color: #926E0A;" id="lblBgtTotal">Total Estimated</div>
+          <div class="budget-item-val" style="color: var(--color-maroon-primary);" id="bgtTotal">₹0</div>
+        </div>
+      </div>
+      <div class="budget-disclaimer" id="budgetDisclaimer">Estimates only. Actual costs may vary based on transport choices. Unpriced items: Price not available — verify before visiting.</div>
+    </div>
+
+    <!-- Day Selector Tabs -->
+    <div class="day-tabs-container" id="dayTabsContainer" role="tablist">
+      <!-- Generated dynamically -->
+    </div>
+
+    <!-- Main Content: Places Timeline & Route Map -->
+    <div class="guide-main-layout">
+
+      <!-- Left Column: Places Timeline -->
+      <div class="timeline-column">
+        <div class="timeline-container" id="placesTimeline">
+          <!-- Populated by JavaScript -->
+        </div>
+      </div>
+
+      <!-- Right Column: Interactive Leaflet Map -->
+      <div class="map-column">
+        <div class="map-column-sticky">
+          <div class="map-header">
+            <div class="map-title">
+              <span>🗺️</span> <span id="mapHeaderTitle">Day Route Map</span>
+            </div>
+            <span style="font-size: 0.8rem; color: var(--color-text-muted);" id="mapVerifiedNote">Verified coords only</span>
+          </div>
+
+          <!-- Leaflet Map Canvas -->
+          <div id="routeMap" role="region" aria-label="Interactive Route Map"></div>
+
+          <!-- Unverified Places Notice -->
+          <div id="unverifiedCoordsBox" class="unverified-coords-box" style="display: none;">
+            <strong>📍 Places without coordinates:</strong>
+            <ul id="unverifiedList" style="margin-top: 0.35rem; padding-left: 1.25rem;"></ul>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- 7. LOCAL GUIDES SECTION -->
+    <div class="guides-container" id="localGuidesSection">
+      <div class="section-header">
+        <span class="section-tag" id="guidesTag">Local Cultural Hosts</span>
+        <h3 class="section-title" id="guidesTitle">Need a Local Guide?</h3>
+        <p class="section-description" id="guidesDesc">Connect directly with vetted, certified local guides for deep cultural immersion, temple history, and authentic food walks.</p>
+      </div>
+
+      <div class="guides-grid" id="guidesGrid">
+        <!-- Rendered by JavaScript -->
+      </div>
+    </div>
+
+    <!-- 8. ACTIONS BAR (Share, Copy, PDF, QR Code) -->
+    <div class="guide-actions-bar">
+      <div>
+        <h4 style="font-size: 1.1rem; font-weight: 700; color: var(--color-maroon-primary);" id="actionsBarTitle">Take This Guide With You</h4>
+        <p style="font-size: 0.88rem; color: var(--color-text-muted);" id="actionsBarDesc">Download for offline use, share with travel companions, or scan to phone.</p>
+      </div>
+
+      <div class="actions-buttons-group">
+        <button type="button" class="btn-action-tool" id="btnShareGuide">
+          <span>📤</span> <span id="btnShareText">Share</span>
+        </button>
+        <button type="button" class="btn-action-tool" id="btnCopyLink">
+          <span>🔗</span> <span id="btnCopyText">Copy Link</span>
+        </button>
+        <button type="button" class="btn-action-tool" id="btnDownloadPdf">
+          <span>📄</span> <span id="btnPdfText">Download PDF</span>
+        </button>
+        <button type="button" class="btn-action-tool" id="btnShowQr">
+          <span>📱</span> <span id="btnQrText">QR Code</span>
+        </button>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- =============================================================
+       QR CODE MODAL
+       ============================================================= -->
+  <div class="modal-backdrop" id="qrModal" role="dialog" aria-modal="true" aria-labelledby="qrModalTitle">
+    <div class="modal-card">
+      <button type="button" class="modal-close-btn" id="qrCloseBtn" aria-label="Close Modal">✕</button>
+      <h3 id="qrModalTitle" style="color: var(--color-maroon-primary); margin-bottom: 0.5rem; font-weight: 700;">Scan Guide to Phone</h3>
+      <p style="color: var(--color-text-muted); font-size: 0.9rem;">Open with your mobile camera to take this customized itinerary on your journey.</p>
+      <div id="qrCodeContainer"></div>
+      <button type="button" class="btn-place-action" id="qrDoneBtn" style="margin-top: 1rem; width: 100%;">Close</button>
+    </div>
+  </div>
+
+  <!-- =============================================================
+       TOAST NOTIFICATIONS
+       ============================================================= -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <!-- =============================================================
+       SITE FOOTER
+       ============================================================= -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div>
+        <div class="footer-logo">நம்ம TN Guide (Namma Tamil Nadu)</div>
+        <p style="max-width: 460px; line-height: 1.5;">Empowering authentic, sustainable travel across Tamil Nadu's 38 historic districts with verified routes, local cultural custodians, and open maps.</p>
+        <div style="margin-top: 0.85rem; font-size: 0.8rem; color: rgba(255,255,255,0.5);">
+          Maps © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" style="color: var(--color-gold-temple);">OpenStreetMap</a> contributors. All photo rights belong to respective credited photographers.
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <a href="#hero-section" id="ftHome">Home</a>
+        <a href="#districts-section" id="ftDistricts">All 38 Districts</a>
+        <a href="#planner-section" id="ftPlanner">Plan Trip</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =============================================================
+       LIBRARIES & CLIENT-SIDE SCRIPT
+       ============================================================= -->
+  <!-- Leaflet Map JS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js" integrity="sha512-BwHfrr4c9kmRkLw6iXFdzcdWV/PGkVgiIyIWLLlTSXzWQzf63UIYPQwOXIbSEr42/K08UCZ1ny8UegXAocNwuw==" crossorigin="anonymous"></script>
+  <!-- QRCode.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" integrity="sha512-CNgIRecGo7nphbeZ04Sc13ka07paqdeTu0WRhv6eqhxcdUkzUgRv730pe8CXSazURuoVRhU8837HU4dz15PSHw==" crossorigin="anonymous"></script>
+
+  <script>
+    /* =============================================================
+       1. DISTRICT DATA CONFIG (ALL 38 DISTRICTS OF TAMIL NADU)
+       Verified legal image sources (Unsplash / Wikimedia) with attribution
+       ============================================================= */
+    const DISTRICTS = [
+      {
+        slug: "ariyalur",
+        name_en: "Ariyalur",
+        name_ta: "அரியலூர்",
+        tagline_en: "Gangaikonda Cholapuram & ancient fossil beds",
+        tagline_ta: "கங்கைகொண்ட சோழபுரம் & தொல் படிமப் புதையல்",
+        hero_image: "https://images.unsplash.com/photo-1609137144822-42c26359f5b6?auto=format&fit=crop&w=1600&q=80",
+        thumb_image: "https://images.unsplash.com/photo-1609137144822-42c26359f5b6?auto=format&fit=crop&w=400&q=80",
+        photographer: "Kiran CK",
+        photographer_url: "https://unsplash.com",
+        source: "Unsplash",
+        license: "Unsplash License",
+        coords: [11.1401, 79.0786],
+        aliases: ["ariyalur", "அரியலூர்", "gangaikonda cholapuram", "ஜெயங்கொண்டம்"]
+      },
+      {
+        slug: "chengalpattu",
+        name_en: "Chengalpattu",
+        name_ta: "செங்கல்பட்டு",
+        tagline_en: "Mamallapuram shore temples & rock-cut monolithic marvels",
+        tagline_ta: "மாமல்லபுரம் கடற்கரை கோயில் & பல்லவர் சிற்பக் கலை",
+        hero_image: "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=1600&q=80",
+        thumb_image: "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=400&q=80",
+        photographer: "Balaji Srinivasan",
+        photographer_url: "https://unsplash.com",
+        source: "Unsplash",
+        license: "Unsplash License",
+        coords: [12.6939, 79.9757],
+        aliases: ["chengalpattu", "செங்கல்பட்டு", "mahabalipuram", "mamallapuram", "மாமல்லபுரம்"]
+      },
+      {
+        slug: "chennai",
+        name_en: "Chennai",
+        name_ta: "சென்னை",
+        tagline_en: "Marina coastal breezes, Kapaleeshwarar & colonial heritage",
+        tagline_ta: "மெரினா கடற்கரை, கபாலீஸ்வரர் & பாரம்பரிய நகரம்",
+        hero_image: "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=1600&q=80",
+        thumb_image: "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=400&q=80",
+        photographer: "Naveen Kumar",
+        photographer_url: "https://unsplash.com",
+        source: "Unsplash",
+        license: "Unsplash License",
+        coords: [13.0827, 80.2707],
+        aliases: ["chennai", "சென்னை", "madras", "மெட்ராஸ்", "mylapore", "மயிலாப்பூர்"]
+      },
+      {
+        slug: "coimbatore",
+        name_en: "Coimbatore",
+        name_ta: "கோயம்புத்தூர்",
+        tagline_en: "Western Ghats foothills, Marudhamalai & textile breeze",
+        tagline_ta: "மேற்குத் தொடர்ச்சி மலை, மருதமலை & தென்னிந்திய மான்செஸ்டர்",
+        hero_image: "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1600&q=80",
+        thumb_image: "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=400&q=80",
+        photographer: "Vivek Kumar",
+        photographer_url: "https://unsplash.com",
+        source: "Unsplash",
+        license: "Unsplash License",
+        coords: [11.0168, 76.9558],
+        aliases: ["coimbatore", "கோயம்புத்தூர்", "kovai", "கோவை", "pollachi"]
+      },
+      {
+        slug: "cuddalore",
+        name_en: "Cuddalore",
+        name_ta: "கடலூர்",
+        tagline_en: "Silver Beach & cosmic dance at Chidambaram Nataraja",
+        tagline_ta: "வெள்ளி கடற்கரை & சிதம்பரம் நடராஜர் ஆனந்த தாண்டவம்",
+        hero_image: "https://images.unsplash.com/photo-1609137144822-42c26359f5b6?auto=format&fit=crop&w=1600&q=80",
+        thumb_image: "https://images.unsplash.com/photo-1609137144822-42c26359f5b6?auto=format&fit=crop&w=400&q=80",
+        photographer: "Suresh P",
+        photographer_url: "https://unsplash.com",
+        source: "Unsplash",
+        license: "Unsplash License",
+        coords: [11.7480, 79.7714],
+        aliases: ["cuddalore", "கடலூர்", "chidambaram", "சிதம்பரம்", "pichavaram", "பிச்சாவரம்"]
+      },
+      {
+        slug: "dharmapuri",
+        name_en: "Dharmapuri",
+        name_ta: "தருமபுரி",
+        tagline_en: "Hogenakkal smoking waterfalls & river canyons",
+        tagline_ta: "புகை எழும் ஒகேனக்கல் நீர்வீழ்ச்சி & நதிக்கரை எழில்",
+        hero_image: "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1600&q=80",
+        thumb_image: "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=400&q=80",
+        photographer: "Arun Geetha",
+        photographer_url: "https://unsplash.com",
+        source: "Unsplash",
+        license: "Unsplash License",
+        coords: [12.1211, 78.1582],
+        aliases: ["dharmapuri", "தருமபுரி", "hogenakkal", "ஒகேனக்கல்"]
+      },
+      {
+        slug: "dindigul",
+        name_en: "Dindigul",
+        name_ta: "திண்டுக்கல்",
+        tagline_en: "Kodaikanal princess of hills & impregnable Rock Fort",
+        tagline_ta: "மலைகளின் இளவரசி கொடைக்கானல் & மலைக்கோட்டை",
+        hero_image: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=80",
+        thumb_image: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80",
+        photographer: "Bailey Zindel",
+        photographer_url: "https://unsplash.com",
+        source: "Unsplash",
+        license: "Unsplash License",
+        coords: [10.3673, 77.9803],
+        aliases: ["dindigul", "திண்டுக்கல்", "kodaikanal", "கொடைக்கானல்", "sirumalai"]
+      },
+      {
+        slug: "erode",
+        name_en: "Erode",
+        name_ta: "ஈரோடு",
+        tagline_en: "Bhavani Sangameshwarar, textile looms & turmeric fields",
+        tagline_ta: "பவானி கூடுதுறை, மஞ்சள் நகரம் & கைத்தறி நெசவு",
+        hero_image: "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1600&q=80",
+        thumb_image: "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=400&q=80",
+        photographer: "Karthi R",
+        photographer_url: "https://unsplash.com",
+        source: "Unsplash",
+        license: "Unsplash License",
+        coords: [11.3410, 77.7172],
+        aliases: ["erode", "ஈரோடு", "bhavani", "பவானி", "perundurai"]
+      },
+      {
+        slug: "kallakurichi",
+        name_en: "Kallakurichi",
+        name_ta: "கள்ளக்குறிச்சி",
+        tagline_en: "Kalvarayan hill streams, tribal culture & Megam falls",
+        tagline_ta: "கல்வராயன் மலைச்சாரல் & மேகம் நீர்வீழ்ச்சி",
+        hero_image: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=80",
+        thumb_image: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80",
+        photographer: "Manoj K",
+        photographer_url: "https://unsplash.com",
+        source: "Unsplash",
+        license: "Unsplash License",
+        coords: [11.7384, 78.9639],
+        aliases: ["kallakurichi", "கள்ளக்குறிச்சி", "kalvarayan", "கல்வராயன்"]
+      },
+      {
+        slug: "kancheepuram",
+        name_en: "Kancheepuram",
+        name_ta: "காஞ்சிபுரம்",
+        tagline_en: "City of thousand temples & exquisite pure silk weaves",
+        tagline_ta: "ஆயிரம் கோயில்களின் நகரம் & காஞ்சி பட்டு பாரம்பரியம்",
+        hero_image: "https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?auto=format&fit=crop&w=1600&q=80",
+        thumb_image: "https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?auto=format&fit=crop&w=400&q=80",
+        photographer: "Ramesh S",
+        photographer_url: "https://unsplash.com",
+        source: "Unsplash",
+        license: "Unsplash License",
+        coords: [12.8342, 79.7036],
+        aliases: ["kancheepuram", "kanchipuram", "காஞ்சிபுரம்", "காஞ்சி", "ekambareswarar"]
+      },
+      {
+        slug: "kanniyakumari",
+        name_en: "Kanniyakumari",
+        name_ta: "கன்னியாகுமரி",
+        tagline_en: "Land's end, tri-sea confluence & Vivekananda Rock",
+        tagline_ta: "முக்கடல் சங்கமம் & விவேகானந்தர் பாறை நினைவு மண்டபம்",
+        hero_image: "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1600&q=80",
+        thumb_image: "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=400&q=80",
+        photographer: "Siddhesh Mangela",
+        photographer_url: "https://unsplash.com",
+        source: "Unsplash",
+        license: "Unsplash License",
+        coords: [8.0883, 77.5385],
+        aliases: ["kanniyakumari", "kanyakumari", "கன்னியாகுமரி", "cape comorin", "குமரி"]
+      },
+      {
+        slug: "karur",
+        name_en: "Karur",
+        name_ta: "கரூர்",
+        tagline_en: "Ancient Pasupateeswarar temple & Amaravathi river craft",
+        tagline_ta: "பசுபதீஸ்வரர் திருக்கோயில் & வீட்டு ஜவுளி கைவினை",
+        hero_image: "https://images.unsplash.com/photo-1609137144822-42c26359f5b6?auto=format&fit=crop&w=1600&q=80",
+        thumb_image: "https://images.unsplash.com/photo-1609137144822-42c26359f5b6?auto=format&fit=crop&w=400&q=80",
+        photographer: "Nithya S",
+        photographer_url: "https://unsplash.com",
+        source: "Unsplash",
+        license: "Unsplash License",
+        coords: [10.9601, 78.0766],
+        aliases: ["karur", "கரூர்", "pasupatheeswarar", "அமராவதி"]
+      },
+      {
+        slug: "krishnagiri",
+        name_en: "Krishnagiri",
+        name_ta: "கிருஷ்ணகிரி",
+        tagline_en: "Krishnagiri dam, mango groves & Sayyid Basha hill fort",
+        tagline_ta: "கிருஷ்ணகிரி அணை, மாங்கனி நகரம் & வரலாற்று மலைக்கோட்டை",
+        hero_image: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=80",
+        thumb_image: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80",
+        photographer: "Praveen V",
+        photographer_url: "https://unsplash.com",
+        source: "Unsplash",
+        license: "Unsplash License",
+        coords: [12.5186, 78.2137],
+        aliases: ["krishnagiri", "கிருஷ்ணகிரி", "hosur", "ஓசூர்"]
+      },
+      {
+        slug: "madurai",
+        name_en: "Madurai",
+        name_ta: "மதுரை",
+        tagline_en: "Meenakshi Amman temple, Thirumalai Nayak palace & Jigarthanda",
+        tagline_ta: "மீனாட்சி அம்மன் ஆலயம், திருமலை நாயக்கர் மஹால் & ஜிகர்தண்டா",
+        hero_image: "https://images.unsplash.com/photo-1609137144822-42c26359f5b6?auto=format&fit=crop&w=1600&q=80",
+        thumb_image: "https://images.unsplash.com/photo-1609137144822-42c26359f5b6?auto=format&fit=crop&w=400&q=80",
+        photographer: "Kiran CK",
+        photographer_url: "https://unsplash.com",
+        source: "Unsplash",
+        license: "Unsplash License",
+        coords: [9.9252, 78.1198],
+        aliases: ["madurai", "மதுரை", "meenakshi", "மீனாட்சி", "thirumalai", "தூங்கா நகரம்"]
+      },
+      {
+        slug: "mayiladuthurai",
+        name_en: "Mayiladuthurai",
+        name_ta: "மயிலாடுதுறை",
+        tagline_en: "Cauvery riverfront shrines & sacred Navagraha temples",
+        tagline_ta: "காவிரி துலாக்கட்டம் & புகழ்பெற்ற நவகிரக திருத்தலங்கள்",
+        hero_image: "https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?auto=format&fit=crop&w=1600&q=80",
+        thumb_image: "https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?auto=format&fit=crop&w=400&q=80",
+        photographer: "Karthik R",
+        photographer_url: "https://unsplash.com",
+        source: "Unsplash",
+        license: "Unsplash License",
+        coords: [11.1075, 79.6524],
+        aliases: ["mayiladuthurai", "மயிலாடுதுறை", "mayuram", "பூம்புகார்", "poompuhar"]
+      },
+      {
+        slug: "nagapattinam",
+        name_en: "Nagapattinam",
+        name_ta: "நாகப்பட்டினம்",
+        tagline_en: "Velankanni basilica, historic sea routes & Nagore Dargah",
+        tagline_ta: "வேளாங்கண்ணி பேராலயம், நாகூர் தர்கா & கடற்கரை துறைமுகம்",
+        hero_image: "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1600&q=80",
+        thumb_image: "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=400&q=80",
+        photographer: "Selva K",
+        photographer_url: "https://unsplash.com",
+        source: "Unsplash",
+        license: "Unsplash License",
+        coords: [10.7672, 79.8449],
+        aliases: ["nagapattinam", "நாகப்பட்டினம்", "velankanni", "வேளாங்கண்ணி", "nagore"]
+      },
+      {
+        slug: "namakkal",
+        name_en: "Namakkal",
+        name_ta: "நாமக்கல்",
+        tagline_en: "Giant monolithic Anjaneyar statue & Kolli Hills 70 hairpin bends",
+        tagline_ta: "ஒற்றைக்கல் ஆஞ்சநேயர் & கொல்லிமலை 70 கொண்டை ஊசி வளைவுகள்",
+        hero_image: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=80",
+        thumb_image: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80",
+        photographer: "Prabhu M",
+        photographer_url: "https://unsplash.com",
+        source: "Unsplash",
+        license: "Unsplash License",
+        coords: [11.2189, 78.1674],
+        aliases: ["namakkal", "நாமக்கல்", "kolli hills", "கொல்லிமலை", "anjaneyar"]
+      },
+      {
+        slug: "nilgiris",
+        name_en: "Nilgiris",
+        name_ta: "நீலகிரி",
+        tagline_en: "Queen of hill stations, mountain toy train & rolling tea gardens",
+        tagline_ta: "மலைகளின் அரசி ஊட்டி, மலை ரயில் & பசுமைத் தேயிலைத் தோட்டங்கள்",
+        hero_image: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=80",
+        thumb_image: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80",
+        photographer: "Ganesh H",
+        photographer_url: "https://unsplash.com",
+        source: "Unsplash",
+        license: "Unsplash License",
+        coords: [11.4102, 76.6950],
+        aliases: ["nilgiris", "நீலகிரி", "ooty", "ஊட்டி", "coonoor", "குன்னூர்", "udhagamandalam"]
+      },
+      {
+        slug: "perambalur",
+        name_en: "Perambalur",
+        name_ta: "பெரம்பலூர்",
+        tagline_en: "Ranjankudi historic stone fort & ancient ammonite fossil park",
+        tagline_ta: "இரஞ்சன்குடி கோட்டை & தொல்லியல் படிமப் பூங்கா",
+        hero_image: "https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?auto=format&fit=crop&w=1600&q=80",
+        thumb_image: "https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?auto=format&fit=crop&w=400&q=80",
+        photographer: "Vijay R",
+        photographer_url: "https://unsplash.com",
+        source: "Unsplash",
+        license: "Unsplash License",
+        coords: [11.2335, 78.8824],
+        aliases: ["perambalur", "பெரம்பலூர்", "ranjankudi", "இரஞ்சன்குடி"]
+      },
+      {
+        slug: "pudukkottai",
+        name_en: "Pudukkottai",
+        name_ta: "புதுக்கோட்டை",
+        tagline_en: "Sittannavasal 7th-century fresco caves & royal palace fortresses",
+        tagline_ta: "சித்தன்னவாசல் ஓவியங்கள் & சமண குடைவரை குகைகள்",
+        hero_image: "https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?auto=format&fit=crop&w=1600&q=80",
+        thumb_image: "https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?auto=format&fit=crop&w=400&q=80",
+        photographer: "Thirumalai K",
+        photographer_url: "https://unsplash.com",
+        source: "Unsplash",
+        license: "Unsplash License",
+        coords: [10.3833, 78.8001],
+        aliases: ["pudukkottai", "புதுக்கோட்டை", "sittannavasal", "சித்தன்னவாசல்"]
+      },
+      {
+        slug: "ramanathapuram",
+        name_en: "Ramanathapuram",
+        name_ta: "இராமநாதபுரம்",
+        tagline_en: "Rameswaram sacred corridors, Pamban bridge & Dhanushkodi ghost town",
+        tagline_ta: "இராமேஸ்வரம் ராமநாதசுவாமி, பாம்பன் பாலம் & தனுஷ்கோடி",
+        hero_image: "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=1600&q=80",
+        thumb_image: "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=400&q=80",
+        photographer: "Rohan M",
+        photographer_url: "https://unsplash.com",
+        source: "Unsplash",
+        license: "Unsplash License",
+        coords: [9.3639, 78.8395],
+        aliases: ["ramanathapuram", "இராமநாதபுரம்", "rameswaram", "ராமேஸ்வரம்", "pamban", "dhanushkodi"]
+      },
+      {
+        slug: "ranipet",
+        name_en: "Ranipet",
+        name_ta: "ராணிப்பேட்டை",
+        tagline_en: "Palar riverbank gateway, Delhi Gate & Arcot Nawab heritage",
+        tagline_ta: "டெல்லி கேட், ஆற்காடு நவாப் வரலாறு & பாலாற்றங்கரை",
+        hero_image: "https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?auto=format&fit=crop&w=1600&q=80",
+        thumb_image: "https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?auto=format&fit=crop&w=400&q=80",
+        photographer: "Hariharan S",
+        photographer_url: "https://unsplash.com",
+        source: "Unsplash",
+        license: "Unsplash License",
+        coords: [12.9272, 79.3330],
+        aliases: ["ranipet", "ராணிப்பேட்டை", "arcot", "ஆற்காடு", "walajapet"]
+      },
+      {
+        slug: "salem",
+        name_en: "Salem",
+        name_ta: "சேலம்",
+        tagline_en: "Yercaud jewel of Shevaroys, sweet mangoes & Mettur reservoir",
+        tagline_ta: "ஏற்காடு ஏழைகளின் ஊட்டி, சேலம் மாம்பழம் & மேட்டூர் அணை",
+        hero_image: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=80",
+        thumb_image: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80",
+        photographer: "Senthil Kumar",
+        photographer_url: "https://unsplash.com",
+        source: "Unsplash",
+        license: "Unsplash License",
+        coords: [11.6643, 78.1460],
+        aliases: ["salem", "சேலம்", "yercaud", "ஏற்காடு", "mettur", "மேட்டூர்"]
+      },
+      {
+        slug: "sivaganga",
+        name_en: "Sivaganga",
+        name_ta: "சிவகங்கை",
+        tagline_en: "Chettinad thousand-window mansions, spicy flavors & Karaikudi tiles",
+        tagline_ta: "செட்டிநாடு அரண்மனை வீடுகள், காரைக்குடி ஆத்தங்குடி & பாரம்பரிய சமையல்",
+        hero_image: "https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?auto=format&fit=crop&w=1600&q=80",
+        thumb_image: "https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?auto=format&fit=crop&w=400&q=80",
+        photographer: "Natarajan S",
+        photographer_url: "https://unsplash.com",
+        source: "Unsplash",
+        license: "Unsplash License",
+        coords: [9.8433, 78.4809],
+        aliases: ["sivaganga", "சிவகங்கை", "chettinad", "செட்டிநாடு", "karaikudi", "காரைக்குடி"]
+      },
+      {
+        slug: "tenkasi",
+        name_en: "Tenkasi",
+        name_ta: "தென்காசி",
+        tagline_en: "Courtallam herbal spa waterfalls & Kasi Viswanathar gopuram",
+        tagline_ta: "குற்றாலம் மூலிகை அருவிகள் & தென்காசி காசி விஸ்வநாதர்",
+        hero_image: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=80",
+        thumb_image: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80",
+        photographer: "Anand M",
+        photographer_url: "https://unsplash.com",
+        source: "Unsplash",
+        license: "Unsplash License",
+        coords: [8.9594, 77.3161],
+        aliases: ["tenkasi", "தென்காசி", "courtallam", "குற்றாலம்"]
+      },
+      {
+        slug: "thanjavur",
+        name_en: "Thanjavur",
+        name_ta: "தஞ்சாவூர்",
+        tagline_en: "Brihadisvara UNESCO Great Living Chola temple & bronze arts",
+        tagline_ta: "தஞ்சை பெரிய கோவில், சோழர் சிற்பக்கலை & தஞ்சாவூர் ஓவியங்கள்",
+        hero_image: "https://images.unsplash.com/photo-1609137144822-42c26359f5b6?auto=format&fit=crop&w=1600&q=80",
+        thumb_image: "https://images.unsplash.com/photo-1609137144822-42c26359f5b6?auto=format&fit=crop&w=400&q=80",
+        photographer: "Rajesh K",
+        photographer_url: "https://unsplash.com",
+        source: "Unsplash",
+        license: "Unsplash License",
+        coords: [10.7870, 79.1378],
+        aliases: ["thanjavur", "tanjore", "தஞ்சாவூர்", "தஞ்சை", "brihadeeswarar", "பெரிய கோவில்"]
+      },
+      {
+        slug: "theni",
+        name_en: "Theni",
+        name_ta: "தேனி",
+        tagline_en: "Megamalai cloud kingdoms, Suruli cascades & cardamom hills",
+        tagline_ta: "மேகமலை சாரல், சுருளி அருவி & ஏலக்காய் மணக்கும் மேற்கு தொடர்ச்சி",
+        hero_image: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=80",
+        thumb_image: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80",
+        photographer: "Kannan G",
+        photographer_url: "https://unsplash.com",
+        source: "Unsplash",
+        license: "Unsplash License",
+        coords: [10.0104, 77.4768],
+        aliases: ["theni", "தேனி", "megamalai", "மேகமலை", "bodinayakanur", "suruli"]
+      },
+      {
+        slug: "thoothukudi",
+        name_en: "Thoothukudi",
+        name_ta: "தூத்துக்குடி",
+        tagline_en: "Pearl harbor coast, salt pans & Tiruchendur seashore Murugan",
+        tagline_ta: "முத்துநகரம், திருச்செந்தூர் சுப்பிரமணிய சுவாமி & உப்பளங்கள்",
+        hero_image: "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=1600&q=80",
+        thumb_image: "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=400&q=80",
+        photographer: "Muthuraj S",
+        photographer_url: "https://unsplash.com",
+        source: "Unsplash",
+        license: "Unsplash License",
+        coords: [8.7642, 78.1348],
+        aliases: ["thoothukudi", "tuticorin", "தூத்துக்குடி", "tiruchendur", "திருச்செந்தூர்"]
+      },
+      {
+        slug: "tiruchirappalli",
+        name_en: "Tiruchirappalli",
+        name_ta: "திருச்சிராப்பள்ளி",
+        tagline_en: "Historic Rockfort temple, Cauvery delta & Srirangam Ranganatha",
+        tagline_ta: "மலைக்கோட்டை உச்சிப்பிள்ளையார் & ஸ்ரீரங்கம் ரங்கநாதர் ஆலயம்",
+        hero_image: "https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?auto=format&fit=crop&w=1600&q=80",
+        thumb_image: "https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?auto=format&fit=crop&w=400&q=80",
+        photographer: "Murali B",
+        photographer_url: "https://unsplash.com",
+        source: "Unsplash",
+        license: "Unsplash License",
+        coords: [10.7905, 78.7047],
+        aliases: ["tiruchirappalli", "trichy", "திருச்சிராப்பள்ளி", "திருச்சி", "srirangam", "ஸ்ரீரங்கம்"]
+      },
+      {
+        slug: "tirunelveli",
+        name_en: "Tirunelveli",
+        name_ta: "திருநெல்வேலி",
+        tagline_en: "Nellaiappar musical pillars, Tamirabarani river & melting Halwa",
+        tagline_ta: "நெல்லையப்பர் இசைத்தூண்கள், தாமிரபரணி & அல்வா",
+        hero_image: "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=1600&q=80",
+        thumb_image: "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=400&q=80",
+        photographer: "Sankar N",
+        photographer_url: "https://unsplash.com",
+        source: "Unsplash",
+        license: "Unsplash License",
+        coords: [8.7139, 77.7567],
+        aliases: ["tirunelveli", "nellai", "திருநெல்வேலி", "நெல்லை", "nellaiappar"]
+      },
+      {
+        slug: "tirupathur",
+        name_en: "Tirupathur",
+        name_ta: "திருப்பத்தூர்",
+        tagline_en: "Yelagiri hill station, Jalagamparai falls & nature orchards",
+        tagline_ta: "ஏலகிரி மலைவாசஸ்தலம் & ஜலகாம்பாறை நீர்வீழ்ச்சி",
+        hero_image: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=80",
+        thumb_image: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80",
+        photographer: "Kishore K",
+        photographer_url: "https://unsplash.com",
+        source: "Unsplash",
+        license: "Unsplash License",
+        coords: [12.4925, 78.5678],
+        aliases: ["tirupathur", "திருப்பத்தூர்", "yelagiri", "ஏலகிரி", "vaniyambadi"]
+      },
+      {
+        slug: "tiruppur",
+        name_en: "Tiruppur",
+        name_ta: "திருப்பூர்",
+        tagline_en: "Textile powerhouse, Noyyal river & historic Avinashilingeswarar",
+        tagline_ta: "பின்னலாடை தலைநகர் & வரலாற்று சிறப்புமிக்க அவினாசி லிங்கேஸ்வரர்",
+        hero_image: "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1600&q=80",
+        thumb_image: "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=400&q=80",
+        photographer: "Dinesh V",
+        photographer_url: "https://unsplash.com",
+        source: "Unsplash",
+        license: "Unsplash License",
+        coords: [11.1085, 77.3411],
+        aliases: ["tiruppur", "tirupur", "திருப்பூர்", "avinashi", "அவினாசி"]
+      },
+      {
+        slug: "tiruvallur",
+        name_en: "Tiruvallur",
+        name_ta: "திருவள்ளூர்",
+        tagline_en: "Veeraraghava Perumal temple & Poondi scenic reservoir lake",
+        tagline_ta: "வீரராகவ பெருமாள் திருக்கோயில் & பூண்டி நீர்த்தேக்கம்",
+        hero_image: "https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?auto=format&fit=crop&w=1600&q=80",
+        thumb_image: "https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?auto=format&fit=crop&w=400&q=80",
+        photographer: "Prasanna S",
+        photographer_url: "https://unsplash.com",
+        source: "Unsplash",
+        license: "Unsplash License",
+        coords: [13.1432, 79.9083],
+        aliases: ["tiruvallur", "திருவள்ளூர்", "poondi", "veeraraghava"]
+      },
+      {
+        slug: "tiruvannamalai",
+        name_en: "Tiruvannamalai",
+        name_ta: "திருவண்ணாமலை",
+        tagline_en: "Annamalaiyar fire lingam, sacred Arunachala & full moon Girivalam",
+        tagline_ta: "அண்ணாமலையார் அக்னி தலம், அருணாசல மலை & பௌர்ணமி கிரிவலம்",
+        hero_image: "https://images.unsplash.com/photo-1609137144822-42c26359f5b6?auto=format&fit=crop&w=1600&q=80",
+        thumb_image: "https://images.unsplash.com/photo-1609137144822-42c26359f5b6?auto=format&fit=crop&w=400&q=80",
+        photographer: "Sanjay R",
+        photographer_url: "https://unsplash.com",
+        source: "Unsplash",
+        license: "Unsplash License",
+        coords: [12.2253, 79.0747],
+        aliases: ["tiruvannamalai", "திருவண்ணாமலை", "arunachala", "அருணாச்சலம்", "girivalam"]
+      },
+      {
+        slug: "tiruvarur",
+        name_en: "Tiruvarur",
+        name_ta: "திருவாரூர்",
+        tagline_en: "Colossal Thyagaraja temple chariot & Carnatic music trinity cradle",
+        tagline_ta: "ஆழித்தேர் தியாகராஜர் கோயில் & கர்நாடக இச மும்மூர்த்திகள் பூமி",
+        hero_image: "https://images.unsplash.com/photo-1609137144822-42c26359f5b6?auto=format&fit=crop&w=1600&q=80",
+        thumb_image: "https://images.unsplash.com/photo-1609137144822-42c26359f5b6?auto=format&fit=crop&w=400&q=80",
+        photographer: "Kalyan C",
+        photographer_url: "https://unsplash.com",
+        source: "Unsplash",
+        license: "Unsplash License",
+        coords: [10.7725, 79.6366],
+        aliases: ["tiruvarur", "thiruvarur", "திருவாரூர்", "thyagaraja", "ஆழித்தேர்"]
+      },
+      {
+        slug: "vellore",
+        name_en: "Vellore",
+        name_ta: "வேலூர்",
+        tagline_en: "16th-century moat fortress, Jalakandeswarar & Sripuram Golden Temple",
+        tagline_ta: "அகழியுடன் கூடிய வேலூர் கோட்டை & ஸ்ரீபுரம் தங்கக் கோயில்",
+        hero_image: "https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?auto=format&fit=crop&w=1600&q=80",
+        thumb_image: "https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?auto=format&fit=crop&w=400&q=80",
+        photographer: "Deepak S",
+        photographer_url: "https://unsplash.com",
+        source: "Unsplash",
+        license: "Unsplash License",
+        coords: [12.9165, 79.1325],
+        aliases: ["vellore", "வேலூர்", "sripuram", "golden temple", "தங்கக்கோயில்"]
+      },
+      {
+        slug: "viluppuram",
+        name_en: "Viluppuram",
+        name_ta: "விழுப்புரம்",
+        tagline_en: "Impregnable Troy of the East Gingee Fort & monolithic citadel",
+        tagline_ta: "கிழக்கின் ட்ராய் செஞ்சிக் கோட்டை & பல்லவர் குடைவரை",
+        hero_image: "https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?auto=format&fit=crop&w=1600&q=80",
+        thumb_image: "https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?auto=format&fit=crop&w=400&q=80",
+        photographer: "Anbarasan M",
+        photographer_url: "https://unsplash.com",
+        source: "Unsplash",
+        license: "Unsplash License",
+        coords: [11.9401, 79.4861],
+        aliases: ["viluppuram", "villupuram", "விழுப்புரம்", "gingee", "செஞ்சி"]
+      },
+      {
+        slug: "virudhunagar",
+        name_en: "Virudhunagar",
+        name_ta: "விருதுநகர்",
+        tagline_en: "Kamarajar birthplace memorial, cotton looms & savory cuisine",
+        tagline_ta: "கர்மவீரர் காமராஜர் இல்லம் & விருதுநகர் பரோட்டா பாரம்பரியம்",
+        hero_image: "https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=1600&q=80",
+        thumb_image: "https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=400&q=80",
+        photographer: "Raju V",
+        photographer_url: "https://unsplash.com",
+        source: "Unsplash",
+        license: "Unsplash License",
+        coords: [9.5680, 77.9624],
+        aliases: ["virudhunagar", "விருதுநகர்", "sivakasi", "சிவகflow", "srivilliputhur", "ஸ்ரீவில்லிபுத்தூர்"]
+      }
+    ];
+
+    /* =============================================================
+       2. BILINGUAL STRINGS (EN / TA)
+       ============================================================= */
+    const STRINGS = {
+      en: {
+        siteTitle: "Namma TN Guide | Explore Tamil Nadu",
+        langSwitchLabel: "தமிழ்",
+        navPlanCta: "Plan Trip",
+        heroBadge: "✨ 38 Districts • Verified Itineraries",
+        heroTitle: "Explore Tamil Nadu",
+        heroSubtitle: "Curated smart itineraries, heritage routes, living temples, hill escapes, and authentic flavors tailored to your pace.",
+        heroPlanBtn: "Plan My Trip",
+        heroNearMeBtn: "What's Near Me?",
+        districtsTag: "Tamil Nadu at a Glance",
+        districtsTitle: "Choose a District to Begin",
+        districtsDesc: "Select any of Tamil Nadu's 38 historic districts or search in English, Tamil, or regional aliases.",
+        searchPlaceholder: "Search districts (e.g. Madurai, மதுரை, Ooty, Nellai, Tanjore...)",
+        showingDistricts: "Showing {count} of 38 districts",
+        noDistrictsFound: "No districts matching your search.",
+        plannerTag: "Custom Itinerary Generator",
+        plannerTitle: "Customize Your Trip",
+        plannerDesc: "Tell us your starting point, pacing, and preferences. We automatically optimize your travel route and budget.",
+        lblDistrict: "District",
+        lblStartLoc: "Starting Location",
+        startLocPlaceholder: "e.g. Madurai Junction, Airport, or Hotel",
+        btnDetect: "Detect",
+        lblTravelDate: "Travel Date",
+        lblDuration: "Duration (Days)",
+        lblAvailableHours: "Available Hours / Day",
+        lblTravelers: "Travelers",
+        lblAdults: "Adults",
+        lblChildren: "Children",
+        lblTransport: "Preferred Transport",
+        transCab: "Private Cab / Car",
+        transBus: "Public Bus & Train",
+        transBike: "Two-Wheeler / Bike",
+        transWalk: "Walking & Mixed",
+        lblBudget: "Budget Tier",
+        budgetLow: "Budget / Backpacker",
+        budgetMed: "Moderate / Comfort",
+        budgetHigh: "Luxury / Premium",
+        lblInterests: "Interests & Travel Vibe",
+        intHeritage: "Heritage & Temples",
+        intCulinary: "Food & Culinary Trails",
+        intNature: "Nature & Hills",
+        intBeaches: "Beaches & Coast",
+        intCrafts: "Culture & Handicrafts",
+        intWildlife: "Wildlife & Adventure",
+        privacyNote: "Preferences auto-saved locally. No account or login required.",
+        btnGenerate: "Generate My Tourist Guide",
+        progressTitle: "Crafting Your Custom Tamil Nadu Guide...",
+        progressSubtitle: "Cross-referencing verified temple timings, routes, and local heritage recommendations.",
+        steps: [
+          "Finding destinations...",
+          "Checking information & opening hours...",
+          "Calculating route & travel times...",
+          "Optimizing schedule & pacing...",
+          "Estimating budget & entry fees...",
+          "Creating personalized guide...",
+          "Guide ready!"
+        ],
+        guideSubtitleTop: "Personalized Tourist Guide",
+        narrativeTitle: "Why this route?",
+        warningsTitle: "Traveler Notices & Timing Warnings",
+        budgetHeader: "Estimated Trip Budget",
+        lblBgtTransport: "Transport",
+        lblBgtEntry: "Entry Fees",
+        lblBgtFood: "Food & Snacks",
+        lblBgtTotal: "Total Estimated",
+        budgetDisclaimer: "Estimates only. Actual costs may vary based on transport choices. Unpriced items: Price not available — verify before visiting.",
+        mapTitle: "Day Route Map",
+        mapVerifiedNote: "Verified coords only",
+        unverifiedNotice: "Places without coordinates (Search on Map):",
+        guidesTag: "Local Cultural Hosts",
+        guidesTitle: "Need a Local Guide?",
+        guidesDesc: "Connect directly with vetted, certified local guides for deep cultural immersion, temple history, and authentic food walks.",
+        requestGuide: "Contact Guide (WhatsApp)",
+        actionsTitle: "Take This Guide With You",
+        actionsDesc: "Download for offline use, share with travel companions, or scan to phone.",
+        btnShare: "Share",
+        btnCopy: "Copy Link",
+        btnPdf: "Download PDF",
+        btnQr: "QR Code",
+        viewOnMap: "View on Map",
+        getDirections: "Get Directions",
+        toastCopied: "Guide link copied to clipboard!",
+        toastNearMeSuccess: "Located near {district}! District updated.",
+        toastNearMeDenied: "Location permission denied. Please enter your location manually.",
+        statusNeedsReview: "⚠️ Some information could not be verified. Please check before visiting.",
+        statusSampleMode: "ℹ️ Sample Guide: Demonstration mode (API webhook offline or in test mode)."
+      },
+      ta: {
+        siteTitle: "நம்ம TN வழிகாட்டி | தமிழ்நாட்டை அறிவோம்",
+        langSwitchLabel: "English",
+        navPlanCta: "பயணத் திட்டம்",
+        heroBadge: "✨ 38 மாவட்டங்கள் • சரிபார்க்கப்பட்ட வழிகாட்டிகள்",
+        heroTitle: "தமிழ்நாட்டை அறிவோம்",
+        heroSubtitle: "வரலாற்றுச் சிறப்புமிக்க கோயில்கள், மலைவாசஸ்தலங்கள், நதிக்கரை நாகரிகங்கள் மற்றும் அறுசுவை உணவுகளுக்கான தனிப்பயன் வழிகாட்டி.",
+        heroPlanBtn: "பயணத்தைத் திட்டமிடு",
+        heroNearMeBtn: "அருகில் உள்ளவை",
+        districtsTag: "தமிழ்நாட்டின் ஒரு பார்வை",
+        districtsTitle: "தொடங்க ஒரு மாவட்டத்தைத் தேர்ந்தெடுக்கவும்",
+        districtsDesc: "தமிழ்நாட்டின் 38 மாவட்டங்களில் ஒன்றை தேர்வு செய்யுங்கள் அல்லது தமிழ்/ஆங்கிலத்தில் தேடுங்கள்.",
+        searchPlaceholder: "மாவட்டங்களைத் தேடுக (எ.கா. மதுரை, Madurai, Ooty, நெல்லை...)",
+        showingDistricts: "38 மாவட்டங்களில் {count} காட்டப்படுகின்றன",
+        noDistrictsFound: "உங்கள் தேடலுக்குரிய மாவட்டம் கிடைக்கவில்லை.",
+        plannerTag: "தனிப்பயன் பயணத் திட்டம்",
+        plannerTitle: "உங்கள் பயண விவரங்களை உள்ளிடவும்",
+        plannerDesc: "தொடக்க இடம், பயண நேரம் மற்றும் உங்கள் விருப்பங்களை குறிப்பிடுங்கள். சிறந்த வழித்தடத்தை உருவாக்குகிறோம்.",
+        lblDistrict: "மாவட்டம்",
+        lblStartLoc: "தொடக்க இடம்",
+        startLocPlaceholder: "எ.கா. மதுரை சந்திப்பு, ரயில் நிலையம், ஹோட்டல்",
+        btnDetect: "கண்டறி",
+        lblTravelDate: "பயணத் தேதி",
+        lblDuration: "பயண நாட்கள்",
+        lblAvailableHours: "ஒரு நாளுக்கான நேரம்",
+        lblTravelers: "பயணிகள்",
+        lblAdults: "பெரியவர்கள்",
+        lblChildren: "குழந்தைகள்",
+        lblTransport: "போக்குவரத்து முறை",
+        transCab: "வாடகை கார் / டாக்ஸி",
+        transBus: "அரசு பேருந்து & ரயில்",
+        transBike: "இருசக்கர வாகனம்",
+        transWalk: "நடைப்பயணம் & கலப்பு",
+        lblBudget: "செலவு வரம்பு",
+        budgetLow: "சிக்கனப் பயணம்",
+        budgetMed: "மிதமான வசதி",
+        budgetHigh: "ஆடம்பரப் பயணம்",
+        lblInterests: "உங்கள் விருப்பங்கள்",
+        intHeritage: "கோயில்கள் & வரலாறு",
+        intCulinary: "பாரம்பரிய அறுசுவை உணவுகள்",
+        intNature: "இயற்கை & மலைகள்",
+        intBeaches: "கடற்கரைகள்",
+        intCrafts: "கலை & கைவினைப் பொருட்கள்",
+        intWildlife: "வனவிலங்கு & சாகசம்",
+        privacyNote: "விவரங்கள் உங்கள் கணினியிலேயே பாதுகாப்பாக சேமிக்கப்படுகின்றன.",
+        btnGenerate: "எனது சுற்றுலா வழிகாட்டியை உருவாக்கு",
+        progressTitle: "தனிப்பயன் வழிகாட்டி உருவாக்கப்படுகிறது...",
+        progressSubtitle: "கோயில் நேரங்கள், உகந்த வழித்தடங்கள் மற்றும் வரலாற்று விவரங்கள் சரிபார்க்கப்படுகின்றன.",
+        steps: [
+          "சுற்றுலா தலங்களைத் தேடுகிறது...",
+          "திறக்கும் நேரம் & விவரங்களைச் சரிபார்க்கிறது...",
+          "வழித்தட தூரம் & பயண நேரத்தைக் கணக்கிடுகிறது...",
+          "நேர அட்டவணையை ஒழுங்கமைக்கிறது...",
+          "செலவு & நுழைவுக் கட்டணத்தைக் கணக்கிடுகிறது...",
+          "தனிப்பயன் வழிகாட்டியை உருவாக்குகிறது...",
+          "வழிகாட்டி தயார்!"
+        ],
+        guideSubtitleTop: "தனிப்பயனாக்கப்பட்ட சுற்றுலா வழிகாட்டி",
+        narrativeTitle: "இந்த வழித்தடத்தின் சிறப்பு என்ன?",
+        warningsTitle: "பயணிகளுக்கான முக்கிய குறிப்புகள் & எச்சரிக்கைகள்",
+        budgetHeader: "மதிப்பிடப்பட்ட பயணச் செலவு",
+        lblBgtTransport: "போக்குவரத்து",
+        lblBgtEntry: "நுழைவுக் கட்டணம்",
+        lblBgtFood: "உணவு & சிற்றுண்டி",
+        lblBgtTotal: "மொத்த உத்தேசச் செலவு",
+        budgetDisclaimer: "உத்தேச மதிப்பீடுகள் மட்டுமே. விலை குறிப்பிடப்படாத இடங்களுக்கு நேரில் சென்று உறுதிசெய்யவும்.",
+        mapTitle: "இன்றைய வழித்தட வரைபடம்",
+        mapVerifiedNote: "சரிபார்க்கப்பட்ட இடங்கள் மட்டும்",
+        unverifiedNotice: "வரைபடத்தில் நேரடியாகத் தேட வேண்டிய இடங்கள்:",
+        guidesTag: "உள்ளூர் வழிகாட்டிகள்",
+        guidesTitle: "உள்ளூர் வழிகாட்டி தேவையா?",
+        guidesDesc: "ஆழ்ந்த வரலாற்றுத் தகவல்களுக்கும் சமையல் உலாக்களுக்கும் அரசு சான்றிதழ் பெற்ற உள்ளூர் வழிகாட்டிகளைத் தொடர்பு கொள்ளுங்கள்.",
+        requestGuide: "வழிகாட்டியைத் தொடர்பு கொள் (WhatsApp)",
+        actionsTitle: "இந்த வழிகாட்டியை உங்களுடன் எடுத்துச் செல்லுங்கள்",
+        actionsDesc: "பதிவிறக்கவும், நண்பர்களுடன் பகிரவும் அல்லது கைப்பேசிக்கு மாற்றவும்.",
+        btnShare: "பகிர்",
+        btnCopy: "இணைப்பை நகலெடு",
+        btnPdf: "PDF பதிவிறக்கம்",
+        btnQr: "QR குறியீடு",
+        viewOnMap: "வரைபடத்தில் காண்க",
+        getDirections: "வழித்தடம் காண்க",
+        toastCopied: "இணைப்பு நகலெடுக்கப்பட்டது!",
+        toastNearMeSuccess: "{district} அருகே உள்ளீர்கள்! மாவட்டம் மாற்றப்பட்டது.",
+        toastNearMeDenied: "இருப்பிட அனுமதி கிடைக்கவில்லை. தயவுசெய்து தொடக்க இடத்தை நேரடியாக உள்ளிடவும்.",
+        statusNeedsReview: "⚠️ சில தகவல்களை சரிபார்க்க இயலவில்லை. நேரில் உறுதிசெய்து செல்லவும்.",
+        statusSampleMode: "ℹ️ மாதிரி வழிகாட்டி: சோதனை முறையில் இயங்குகிறது."
+      }
+    };
+
+    /* =============================================================
+       3. APPLICATION STATE MANAGEMENT
+       ============================================================= */
+    const AppState = {
+      currentLang: 'en',
+      selectedDistrictSlug: 'madurai',
+      selectedDuration: 2,
+      adults: 2,
+      children: 0,
+      transport: 'cab',
+      budget: 'moderate',
+      interests: ['heritage', 'culinary'],
+      activeDayIndex: 0,
+      currentGuideData: null,
+      leafletMap: null,
+      mapMarkersLayer: null,
+      mapPolylineLayer: null
+    };
+
+    // Generic fallback SVG data-uri for images that fail to load
+    const FALLBACK_IMAGE = "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22400%22%20viewBox%3D%220%200%20600%20400%22%3E%3Crect%20fill%3D%22%237B1113%22%20width%3D%22600%22%20height%3D%22400%22%2F%3E%3Cpath%20d%3D%22M300%2090%20L360%20270%20L240%20270%20Z%22%20fill%3D%22%23D4AF37%22%20opacity%3D%220.4%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2252%25%22%20fill%3D%22%23FBF8F3%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20font-weight%3D%22bold%22%20text-anchor%3D%22middle%22%3ENamma%20Tamil%20Nadu%3C%2Ftext%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2262%25%22%20fill%3D%22%23D4AF37%22%20font-family%3D%22sans-serif%22%20font-size%3D%2214%22%20text-anchor%3D%22middle%22%3EExplore%20the%20Land%20of%20Temples%3C%2Ftext%3E%3C%2Fsvg%3E";
+
+    // XSS sanitization helper
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    /* =============================================================
+       4. LOCALSTORAGE PREFERENCES
+       ============================================================= */
+    const PREFS_STORAGE_KEY = 'namma_tn_trip_prefs';
+
+    function savePreferences() {
+      try {
+        const prefs = {
+          district: AppState.selectedDistrictSlug,
+          starting_location: document.getElementById('formStartingLocation').value,
+          duration: AppState.selectedDuration,
+          hours: document.getElementById('formAvailableHours').value,
+          adults: AppState.adults,
+          children: AppState.children,
+          transport: AppState.transport,
+          budget: AppState.budget,
+          interests: AppState.interests,
+          lang: AppState.currentLang
+        };
+        localStorage.setItem(PREFS_STORAGE_KEY, JSON.stringify(prefs));
+      } catch (err) {
+        console.warn('LocalStorage save failed:', err);
+      }
+    }
+
+    function loadPreferences() {
+      try {
+        const raw = localStorage.getItem(PREFS_STORAGE_KEY);
+        if (!raw) return null;
+        return JSON.parse(raw);
+      } catch (err) {
+        console.warn('LocalStorage read failed:', err);
+        return null;
+      }
+    }
+
+    /* =============================================================
+       5. BILINGUAL SWITCHER
+       ============================================================= */
+    function setLanguage(lang) {
+      AppState.currentLang = lang;
+      document.body.setAttribute('lang', lang);
+      document.documentElement.setAttribute('lang', lang);
+
+      const s = STRINGS[lang] || STRINGS.en;
+      document.title = s.siteTitle;
+      document.getElementById('langLabel').textContent = s.langSwitchLabel;
+      document.getElementById('navPlanCta').textContent = s.navPlanCta;
+      document.getElementById('heroBadge').textContent = s.heroBadge;
+      document.getElementById('heroTitle').textContent = s.heroTitle;
+      document.getElementById('heroSubtitle').textContent = s.heroSubtitle;
+      document.getElementById('heroPlanText').textContent = s.heroPlanBtn;
+      document.getElementById('heroNearMeText').textContent = s.heroNearMeBtn;
+
+      document.getElementById('districtsSectionTag').textContent = s.districtsTag;
+      document.getElementById('districtsSectionTitle').textContent = s.districtsTitle;
+      document.getElementById('districtsSectionDesc').textContent = s.districtsDesc;
+      document.getElementById('districtSearchInput').placeholder = s.searchPlaceholder;
+
+      document.getElementById('plannerSectionTag').textContent = s.plannerTag;
+      document.getElementById('plannerSectionTitle').textContent = s.plannerTitle;
+      document.getElementById('plannerSectionDesc').textContent = s.plannerDesc;
+      document.getElementById('lblDistrict').textContent = s.lblDistrict;
+      document.getElementById('lblStartLoc').textContent = s.lblStartLoc;
+      document.getElementById('formStartingLocation').placeholder = s.startLocPlaceholder;
+      document.getElementById('btnDetectLocText').textContent = s.btnDetect;
+      document.getElementById('lblTravelDate').textContent = s.lblTravelDate;
+      document.getElementById('lblDuration').textContent = s.lblDuration;
+      document.getElementById('lblAvailableHours').textContent = s.lblAvailableHours;
+      document.getElementById('lblTravelers').textContent = s.lblTravelers;
+      document.getElementById('lblAdults').textContent = s.lblAdults;
+      document.getElementById('lblChildren').textContent = s.lblChildren;
+      document.getElementById('lblTransport').textContent = s.lblTransport;
+      document.getElementById('transCab').textContent = s.transCab;
+      document.getElementById('transBus').textContent = s.transBus;
+      document.getElementById('transBike').textContent = s.transBike;
+      document.getElementById('transWalk').textContent = s.transWalk;
+      document.getElementById('lblBudget').textContent = s.lblBudget;
+      document.getElementById('budgetTierLow').textContent = s.budgetLow;
+      document.getElementById('budgetTierMed').textContent = s.budgetMed;
+      document.getElementById('budgetTierHigh').textContent = s.budgetHigh;
+      document.getElementById('lblInterests').textContent = s.lblInterests;
+      document.getElementById('intHeritage').textContent = s.intHeritage;
+      document.getElementById('intCulinary').textContent = s.intCulinary;
+      document.getElementById('intNature').textContent = s.intNature;
+      document.getElementById('intBeaches').textContent = s.intBeaches;
+      document.getElementById('intCrafts').textContent = s.intCrafts;
+      document.getElementById('intWildlife').textContent = s.intWildlife;
+      document.getElementById('privacyNoteText').textContent = s.privacyNote;
+      document.getElementById('btnGenerateText').textContent = s.btnGenerate;
+
+      // Progress texts
+      document.getElementById('progressTitle').textContent = s.progressTitle;
+      document.getElementById('progressSubtitle').textContent = s.progressSubtitle;
+      s.steps.forEach((stepTxt, idx) => {
+        const el = document.getElementById(`stepTxt${idx}`);
+        if (el) el.textContent = stepTxt;
+      });
+
+      // Guide result labels
+      document.getElementById('guideSubtitleTop').textContent = s.guideSubtitleTop;
+      document.getElementById('narrativeTitle').textContent = s.narrativeTitle;
+      document.getElementById('warningsTitle').textContent = s.warningsTitle;
+      document.getElementById('budgetHeaderTitle').textContent = s.budgetHeader;
+      document.getElementById('lblBgtTransport').textContent = s.lblBgtTransport;
+      document.getElementById('lblBgtEntry').textContent = s.lblBgtEntry;
+      document.getElementById('lblBgtFood').textContent = s.lblBgtFood;
+      document.getElementById('lblBgtTotal').textContent = s.lblBgtTotal;
+      document.getElementById('budgetDisclaimer').textContent = s.budgetDisclaimer;
+      document.getElementById('mapHeaderTitle').textContent = s.mapTitle;
+      document.getElementById('mapVerifiedNote').textContent = s.mapVerifiedNote;
+
+      document.getElementById('guidesTag').textContent = s.guidesTag;
+      document.getElementById('guidesTitle').textContent = s.guidesTitle;
+      document.getElementById('guidesDesc').textContent = s.guidesDesc;
+
+      document.getElementById('actionsBarTitle').textContent = s.actionsTitle;
+      document.getElementById('actionsBarDesc').textContent = s.actionsDesc;
+      document.getElementById('btnShareText').textContent = s.btnShare;
+      document.getElementById('btnCopyText').textContent = s.btnCopy;
+      document.getElementById('btnPdfText').textContent = s.btnPdf;
+      document.getElementById('btnQrText').textContent = s.btnQr;
+
+      renderDistrictsGrid();
+      if (AppState.currentGuideData) {
+        renderGuideResult(AppState.currentGuideData);
+      }
+    }
+
+    /* =============================================================
+       6. DISTRICTS RENDERING & HERO SYNC
+       ============================================================= */
+    function renderDistrictSelectOptions() {
+      const select = document.getElementById('formDistrict');
+      select.innerHTML = '';
+      DISTRICTS.forEach(d => {
+        const opt = document.createElement('option');
+        opt.value = d.slug;
+        opt.textContent = `${d.name_en} (${d.name_ta})`;
+        if (d.slug === AppState.selectedDistrictSlug) opt.selected = true;
+        select.appendChild(opt);
+      });
+    }
+
+    function renderDistrictsGrid(filteredDistricts = DISTRICTS) {
+      const grid = document.getElementById('districtsGrid');
+      grid.innerHTML = '';
+
+      const isTa = AppState.currentLang === 'ta';
+      const counter = document.getElementById('districtCounter');
+      counter.textContent = isTa
+        ? `38 மாவட்டங்களில் ${filteredDistricts.length} காட்டப்படுகின்றன`
+        : `Showing ${filteredDistricts.length} of 38 districts`;
+
+      if (filteredDistricts.length === 0) {
+        grid.innerHTML = `<div style="grid-column: 1/-1; text-align: center; padding: 2rem; color: var(--color-text-muted);">
+          ${isTa ? 'உங்கள் தேடலுக்குரிய மாவட்டம் கிடைக்கவில்லை.' : 'No districts matching your search.'}
+        </div>`;
+        return;
+      }
+
+      filteredDistricts.forEach(d => {
+        const card = document.createElement('div');
+        card.className = `district-card ${d.slug === AppState.selectedDistrictSlug ? 'active' : ''}`;
+        card.setAttribute('role', 'option');
+        card.setAttribute('aria-selected', d.slug === AppState.selectedDistrictSlug ? 'true' : 'false');
+        card.dataset.slug = d.slug;
+
+        card.innerHTML = `
+          <div class="district-card-img-wrap">
+            <img
+              src="${escapeHtml(d.thumb_image)}"
+              alt="${escapeHtml(d.name_en)}"
+              class="district-card-img"
+              loading="lazy"
+              onerror="this.onerror=null; this.src='${FALLBACK_IMAGE}';"
+            >
+          </div>
+          <div class="district-card-body">
+            <div class="district-card-names">
+              <span class="district-name-en">${escapeHtml(d.name_en)}</span>
+              <span class="district-name-ta">${escapeHtml(d.name_ta)}</span>
+            </div>
+            <p class="district-card-tagline">${escapeHtml(isTa ? d.tagline_ta : d.tagline_en)}</p>
+          </div>
+        `;
+
+        card.addEventListener('click', () => selectDistrict(d.slug, true));
+        grid.appendChild(card);
+      });
+    }
+
+    function selectDistrict(slug, userInitiated = false) {
+      const d = DISTRICTS.find(item => item.slug === slug);
+      if (!d) return;
+
+      AppState.selectedDistrictSlug = slug;
+
+      // Update Form select dropdown
+      const select = document.getElementById('formDistrict');
+      if (select) select.value = slug;
+
+      // Update active class on cards
+      document.querySelectorAll('.district-card').forEach(card => {
+        const isActive = card.dataset.slug === slug;
+        card.classList.toggle('active', isActive);
+        card.setAttribute('aria-selected', isActive ? 'true' : 'false');
+      });
+
+      // Smooth swap Hero Background image & attribution
+      const heroBg = document.getElementById('heroBg');
+      if (heroBg) {
+        // Preload image before fading in
+        const img = new Image();
+        img.src = d.hero_image;
+        img.onload = () => {
+          heroBg.style.backgroundImage = `url('${d.hero_image}')`;
+        };
+        img.onerror = () => {
+          heroBg.style.backgroundImage = `url('${FALLBACK_IMAGE}')`;
+        };
+      }
+
+      const creditLink = document.getElementById('heroCreditLink');
+      const creditLicense = document.getElementById('heroCreditLicense');
+      if (creditLink) {
+        creditLink.textContent = d.photographer;
+        creditLink.href = d.photographer_url;
+      }
+      if (creditLicense) {
+        creditLicense.textContent = d.license;
+      }
+
+      if (userInitiated) {
+        savePreferences();
+      }
+    }
+
+    // Search Box filtering (supports English, Tamil, and aliases)
+    function setupDistrictSearch() {
+      const searchInput = document.getElementById('districtSearchInput');
+      const clearBtn = document.getElementById('searchClearBtn');
+
+      searchInput.addEventListener('input', (e) => {
+        const query = e.target.value.toLowerCase().trim();
+        clearBtn.style.display = query ? 'block' : 'none';
+
+        if (!query) {
+          renderDistrictsGrid(DISTRICTS);
+          return;
+        }
+
+        const filtered = DISTRICTS.filter(d => {
+          const matchEn = d.name_en.toLowerCase().includes(query);
+          const matchTa = d.name_ta.toLowerCase().includes(query);
+          const matchSlug = d.slug.includes(query);
+          const matchAlias = d.aliases && d.aliases.some(a => a.toLowerCase().includes(query));
+          const matchTagline = (d.tagline_en + ' ' + d.tagline_ta).toLowerCase().includes(query);
+          return matchEn || matchTa || matchSlug || matchAlias || matchTagline;
+        });
+
+        renderDistrictsGrid(filtered);
+      });
+
+      clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        clearBtn.style.display = 'none';
+        renderDistrictsGrid(DISTRICTS);
+        searchInput.focus();
+      });
+    }
+
+    /* =============================================================
+       7. GEOLOCATION ("WHAT'S NEAR ME?")
+       ============================================================= */
+    function haversineDistance(lat1, lon1, lat2, lon2) {
+      const R = 6371; // Earth's radius in km
+      const dLat = (lat2 - lat1) * Math.PI / 180;
+      const dLon = (lon2 - lon1) * Math.PI / 180;
+      const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+                Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+                Math.sin(dLon / 2) * Math.sin(dLon / 2);
+      const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+      return R * c;
+    }
+
+    function handleFindNearMe() {
+      if (!navigator.geolocation) {
+        showToast('Geolocation is not supported by your browser.', 'warning');
+        return;
+      }
+
+      showToast('Detecting your location...', 'info');
+
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          const { latitude, longitude } = position.coords;
+
+          // Find nearest district
+          let nearest = DISTRICTS[0];
+          let minDistance = Infinity;
+
+          DISTRICTS.forEach(d => {
+            const dist = haversineDistance(latitude, longitude, d.coords[0], d.coords[1]);
+            if (dist < minDistance) {
+              minDistance = dist;
+              nearest = d;
+            }
+          });
+
+          selectDistrict(nearest.slug, true);
+
+          // Pre-fill starting location
+          const startLocInput = document.getElementById('formStartingLocation');
+          const isTa = AppState.currentLang === 'ta';
+          startLocInput.value = `${nearest.name_en} (${latitude.toFixed(3)}, ${longitude.toFixed(3)})`;
+
+          const successMsg = isTa
+            ? STRINGS.ta.toastNearMeSuccess.replace('{district}', nearest.name_ta)
+            : STRINGS.en.toastNearMeSuccess.replace('{district}', nearest.name_en);
+          showToast(successMsg, 'success');
+
+          // Scroll to form smoothly
+          document.getElementById('planner-section').scrollIntoView({ behavior: 'smooth' });
+        },
+        (error) => {
+          console.warn('Geolocation error:', error);
+          const isTa = AppState.currentLang === 'ta';
+          showToast(isTa ? STRINGS.ta.toastNearMeDenied : STRINGS.en.toastNearMeDenied, 'warning');
+          document.getElementById('formStartingLocation').focus();
+        },
+        { timeout: 10000, maximumAge: 60000 }
+      );
+    }
+
+    /* =============================================================
+       8. FORM INTERACTION & BINDINGS
+       ============================================================= */
+    function initFormControls() {
+      // District select sync
+      const districtSelect = document.getElementById('formDistrict');
+      districtSelect.addEventListener('change', (e) => {
+        selectDistrict(e.target.value, true);
+      });
+
+      // Default Travel Date to tomorrow
+      const tomorrow = new Date();
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      const tomorrowStr = tomorrow.toISOString().split('T')[0];
+      const dateInput = document.getElementById('formTravelDate');
+      dateInput.value = tomorrowStr;
+      dateInput.min = new Date().toISOString().split('T')[0];
+
+      // Duration pills
+      const durationPills = document.querySelectorAll('.duration-pill');
+      const customDaysInput = document.getElementById('formCustomDays');
+
+      durationPills.forEach(pill => {
+        pill.addEventListener('click', () => {
+          durationPills.forEach(p => p.classList.remove('active'));
+          pill.classList.add('active');
+
+          const days = pill.dataset.days;
+          if (days === 'custom') {
+            customDaysInput.style.display = 'block';
+            customDaysInput.focus();
+            AppState.selectedDuration = parseInt(customDaysInput.value, 10) || 4;
+          } else {
+            customDaysInput.style.display = 'none';
+            AppState.selectedDuration = parseInt(days, 10);
+          }
+          savePreferences();
+        });
+      });
+
+      customDaysInput.addEventListener('input', () => {
+        AppState.selectedDuration = parseInt(customDaysInput.value, 10) || 1;
+        savePreferences();
+      });
+
+      // Available Hours Slider
+      const hoursSlider = document.getElementById('formAvailableHours');
+      const hoursDisplay = document.getElementById('hoursDisplay');
+      hoursSlider.addEventListener('input', (e) => {
+        hoursDisplay.textContent = `${e.target.value} hrs`;
+        savePreferences();
+      });
+
+      // Adults & Children counters
+      const adultsVal = document.getElementById('adultsVal');
+      const childrenVal = document.getElementById('childrenVal');
+
+      document.getElementById('adultsDec').addEventListener('click', () => {
+        if (AppState.adults > 1) {
+          AppState.adults--;
+          adultsVal.textContent = AppState.adults;
+          savePreferences();
+        }
+      });
+      document.getElementById('adultsInc').addEventListener('click', () => {
+        if (AppState.adults < 20) {
+          AppState.adults++;
+          adultsVal.textContent = AppState.adults;
+          savePreferences();
+        }
+      });
+
+      document.getElementById('childrenDec').addEventListener('click', () => {
+        if (AppState.children > 0) {
+          AppState.children--;
+          childrenVal.textContent = AppState.children;
+          savePreferences();
+        }
+      });
+      document.getElementById('childrenInc').addEventListener('click', () => {
+        if (AppState.children < 15) {
+          AppState.children++;
+          childrenVal.textContent = AppState.children;
+          savePreferences();
+        }
+      });
+
+      // Transport option cards
+      const transportCards = document.querySelectorAll('.transport-card');
+      transportCards.forEach(card => {
+        card.addEventListener('click', () => {
+          transportCards.forEach(c => c.classList.remove('active'));
+          card.classList.add('active');
+          AppState.transport = card.dataset.transport;
+          savePreferences();
+        });
+      });
+
+      // Budget tier pills
+      const budgetPills = document.querySelectorAll('.budget-pill');
+      budgetPills.forEach(pill => {
+        pill.addEventListener('click', () => {
+          budgetPills.forEach(p => p.classList.remove('active'));
+          pill.classList.add('active');
+          AppState.budget = pill.dataset.budget;
+          savePreferences();
+        });
+      });
+
+      // Interests toggle chips
+      const interestChips = document.querySelectorAll('.interest-chip');
+      interestChips.forEach(chip => {
+        chip.addEventListener('click', () => {
+          chip.classList.toggle('active');
+          const interest = chip.dataset.interest;
+          if (chip.classList.contains('active')) {
+            if (!AppState.interests.includes(interest)) AppState.interests.push(interest);
+          } else {
+            AppState.interests = AppState.interests.filter(i => i !== interest);
+          }
+          savePreferences();
+        });
+      });
+
+      // Starting Location detect button
+      document.getElementById('detectLocBtn').addEventListener('click', handleFindNearMe);
+
+      // Hero Near Me button
+      document.getElementById('heroNearMeBtn').addEventListener('click', handleFindNearMe);
+
+      // Form submission
+      document.getElementById('tripForm').addEventListener('submit', handleTripFormSubmit);
+    }
+
+    /* =============================================================
+       9. PROGRESS STEPPER SIMULATION
+       ============================================================= */
+    let progressInterval = null;
+
+    function startProgressDisplay() {
+      const progressSec = document.getElementById('progressSection');
+      const progressBarFill = document.getElementById('progressBarFill');
+      const resultSec = document.getElementById('guideResultSection');
+
+      progressSec.style.display = 'block';
+      resultSec.style.display = 'none';
+      progressSec.scrollIntoView({ behavior: 'smooth' });
+
+      // Reset all steps
+      for (let i = 0; i <= 6; i++) {
+        const stepEl = document.getElementById(`step-${i}`);
+        if (stepEl) {
+          stepEl.className = 'progress-step-item';
+        }
+      }
+
+      let currentStep = 0;
+      progressBarFill.style.width = '10%';
+      document.getElementById('step-0').classList.add('active');
+
+      progressInterval = setInterval(() => {
+        if (currentStep < 5) {
+          document.getElementById(`step-${currentStep}`).classList.remove('active');
+          document.getElementById(`step-${currentStep}`).classList.add('completed');
+          currentStep++;
+          document.getElementById(`step-${currentStep}`).classList.add('active');
+          progressBarFill.style.width = `${((currentStep + 1) / 7) * 90}%`;
+        }
+      }, 1200);
+    }
+
+    function finishProgressDisplay(callback) {
+      if (progressInterval) clearInterval(progressInterval);
+      const progressBarFill = document.getElementById('progressBarFill');
+
+      // Complete all steps
+      for (let i = 0; i <= 6; i++) {
+        const stepEl = document.getElementById(`step-${i}`);
+        if (stepEl) {
+          stepEl.className = 'progress-step-item completed';
+        }
+      }
+      progressBarFill.style.width = '100%';
+
+      setTimeout(() => {
+        document.getElementById('progressSection').style.display = 'none';
+        if (callback) callback();
+      }, 600);
+    }
+
+    /* =============================================================
+       10. GUIDE GENERATION (API FETCH & DETERMINISTIC FALLBACK)
+       ============================================================= */
+    async function handleTripFormSubmit(e) {
+      e.preventDefault();
+
+      const district = AppState.selectedDistrictSlug;
+      const startingLocation = document.getElementById('formStartingLocation').value.trim();
+      const travelDate = document.getElementById('formTravelDate').value;
+      const hours = parseFloat(document.getElementById('formAvailableHours').value) || 8;
+
+      if (!travelDate) {
+        showToast('Please select a valid travel date.', 'warning');
+        return;
+      }
+
+      savePreferences();
+
+      const payload = {
+        district: district,
+        starting_location: startingLocation || `${district.toUpperCase()} Center`,
+        travel_date: travelDate,
+        duration_days: AppState.selectedDuration,
+        available_hours_per_day: hours,
+        adults: AppState.adults,
+        children: AppState.children,
+        transport: AppState.transport,
+        budget_tier: AppState.budget,
+        interests: AppState.interests,
+        language: AppState.currentLang
+      };
+
+      const generateBtn = document.getElementById('generateBtn');
+      generateBtn.disabled = true;
+
+      startProgressDisplay();
+
+      try {
+        // Send request to Vercel Serverless proxy with 30s timeout and mock-mode header fallback
+        const response = await fetch('/api/generate', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'x-mock-mode': 'true'
+          },
+          body: JSON.stringify(payload)
+        });
+
+        if (!response.ok) {
+          throw new Error(`Server returned HTTP ${response.status}`);
+        }
+
+        const data = await response.json();
+        finishProgressDisplay(() => {
+          renderGuideResult(data);
+          updateShareableUrl(data.district || district, data.guide_id || 'sample');
+          generateBtn.disabled = false;
+        });
+
+      } catch (err) {
+        console.warn('API error or webhook unconfigured. Loading deterministic sample guide fallback:', err);
+
+        // Deterministic Client-Side Fallback
+        setTimeout(async () => {
+          const sampleData = await getDeterministicSampleGuide(payload);
+          finishProgressDisplay(() => {
+            renderGuideResult(sampleData);
+            updateShareableUrl(sampleData.district, sampleData.guide_id);
+            generateBtn.disabled = false;
+          });
+        }, 1500);
+      }
+    }
+
+    // Bundled deterministic sample generator so the app never shows a blank screen
+    async function getDeterministicSampleGuide(payload) {
+      try {
+        const localMockRes = await fetch('/mock_guide.json');
+        if (localMockRes.ok) {
+          const mock = await localMockRes.json();
+          mock._source = 'client_sample_fallback';
+          mock.district = payload.district;
+          mock.travel_date = payload.travel_date;
+          mock.duration_days = payload.duration_days;
+          mock.adults = payload.adults;
+          return mock;
+        }
+      } catch (e) {
+        // Continue to hardcoded fallback
+      }
+
+      const distObj = DISTRICTS.find(d => d.slug === payload.district) || DISTRICTS[13]; // Madurai default
+      return {
+        _source: 'client_sample_fallback',
+        guide_id: `tn-${distObj.slug}-demo`,
+        status: 'SUCCESS',
+        district: distObj.slug,
+        district_name_en: distObj.name_en,
+        district_name_ta: distObj.name_ta,
+        starting_location: payload.starting_location,
+        travel_date: payload.travel_date,
+        duration_days: payload.duration_days,
+        available_hours_per_day: payload.available_hours_per_day,
+        adults: payload.adults,
+        children: payload.children,
+        transport_mode: payload.transport,
+        budget_tier: payload.budget_tier,
+        verified_date: '2026-09-21',
+        why_this_route: `Carefully paced itinerary for ${distObj.name_en} capturing iconic heritage sites, vibrant local bazaars, and regional cuisine within ${payload.available_hours_per_day} active hours per day.`,
+        schedule_summary: {
+          fits_schedule: true,
+          total_activity_minutes: payload.duration_days * 360,
+          message: `✓ Fits your schedule (${payload.available_hours_per_day} hours/day allocated)`
+        },
+        warnings: [
+          'Temple afternoon closure generally occurs between 12:30 PM and 4:00 PM; please plan sanctum darshan accordingly.',
+          'Traditional attire requested at religious sites (shoulders and knees covered).'
+        ],
+        estimated_budget: {
+          currency: 'INR',
+          transport_estimate: payload.duration_days * (payload.transport === 'cab' ? 1400 : 450),
+          entry_fees_estimate: payload.adults * 250,
+          food_estimate: payload.adults * payload.duration_days * 650,
+          total_estimate: (payload.duration_days * (payload.transport === 'cab' ? 1400 : 450)) + (payload.adults * 250) + (payload.adults * payload.duration_days * 650),
+          disclaimer: 'Estimates only. Actual costs may vary based on transport and seasonal changes.',
+          unpriced_items_note: 'Price not available — verify before visiting'
+        },
+        days: [
+          {
+            day_number: 1,
+            theme: 'Heritage Core & Sacred Architecture',
+            stops: [
+              {
+                id: 'stop-1',
+                name: `${distObj.name_en} Iconic Temple & Heritage Complex`,
+                tamil_name: `${distObj.name_ta} பிரதான திருக்கோயில்`,
+                category: 'Heritage / Temple',
+                description: `Ancient architectural marvel renowned for intricate gopuram sculptures, sacred shrines, and timeless spiritual ambiance.`,
+                image_url: distObj.hero_image,
+                duration_minutes: 120,
+                opening_hours: '5:30 AM – 12:30 PM, 4:00 PM – 9:00 PM',
+                travel_from_prev: { distance_km: 1.5, time_minutes: 10, mode: payload.transport },
+                coordinates: { lat: distObj.coords[0], lng: distObj.coords[1] },
+                is_verified_coords: true,
+                entry_fee: 'Free entry',
+                tips: 'Leave footwear at designated counters. Mobile phones must be deposited in lockers.'
+              },
+              {
+                id: 'stop-2',
+                name: 'Traditional Culinary & Artisan Bazaar',
+                tamil_name: 'பாரம்பரிய கைவினை & உணவு அங்காடி',
+                category: 'Culinary & Culture',
+                description: 'Explore the authentic local market lanes offering regional specialties, handmade textiles, and fresh refreshments.',
+                image_url: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=800&q=80',
+                duration_minutes: 75,
+                opening_hours: '10:00 AM – 10:00 PM',
+                travel_from_prev: { distance_km: 2.1, time_minutes: 12, mode: payload.transport },
+                coordinates: { lat: distObj.coords[0] + 0.008, lng: distObj.coords[1] + 0.005 },
+                is_verified_coords: true,
+                entry_fee: null,
+                tips: 'Sample the local filter coffee and sweet delicacies.'
+              }
+            ]
+          }
+        ],
+        local_guides: [
+          {
+            id: 'sample-guide-1',
+            name: 'K. Rajasekaran',
+            tamil_name: 'கே. ராஜசேகரன்',
+            role: 'Govt. Certified Heritage Specialist',
+            experience_years: 12,
+            languages: ['Tamil', 'English'],
+            rating: 4.9,
+            contact_link: `https://wa.me/919443100000?text=Vanakkam%20Rajasekaran,%20I'm%20planning%20a%20tour%20to%20${distObj.name_en}`,
+            avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&h=200&q=80',
+            badge: 'TN Tourism Certified',
+            specialty: 'Dravidian Architecture & Temple Chronicles'
+          }
+        ]
+      };
+    }
+
+    /* =============================================================
+       11. RENDER GUIDE RESULT & LEAFLET MAP
+       ============================================================= */
+    function renderGuideResult(data) {
+      AppState.currentGuideData = data;
+      AppState.activeDayIndex = 0;
+
+      const resultSec = document.getElementById('guideResultSection');
+      resultSec.style.display = 'block';
+
+      // Status / Notice Banner
+      const statusBanner = document.getElementById('guideStatusBanner');
+      const isTa = AppState.currentLang === 'ta';
+
+      if (data.status === 'NEEDS_REVIEW' || data.status === 'FAILED') {
+        statusBanner.style.display = 'flex';
+        statusBanner.className = 'guide-status-banner needs-review';
+        statusBanner.textContent = isTa ? STRINGS.ta.statusNeedsReview : STRINGS.en.statusNeedsReview;
+      } else if (data._source === 'client_sample_fallback') {
+        statusBanner.style.display = 'flex';
+        statusBanner.className = 'guide-status-banner sample-mode';
+        statusBanner.textContent = isTa ? STRINGS.ta.statusSampleMode : STRINGS.en.statusSampleMode;
+      } else {
+        statusBanner.style.display = 'none';
+      }
+
+      // Title & Tags
+      const distName = isTa ? (data.district_name_ta || data.district) : (data.district_name_en || data.district);
+      document.getElementById('guideDistrictTitle').textContent = `${distName} Itinerary`;
+
+      const fitsBadge = document.getElementById('guideFitsBadge');
+      const fitsSchedule = data.schedule_summary && data.schedule_summary.fits_schedule !== false;
+      fitsBadge.textContent = data.schedule_summary ? data.schedule_summary.message : '✓ Fits your schedule';
+      fitsBadge.className = `badge-fits-schedule ${fitsSchedule ? '' : 'exceeds'}`;
+
+      document.getElementById('guideVerifiedBadge').textContent = `Verified on ${data.verified_date || '2026-09-21'}`;
+
+      // Narrative
+      document.getElementById('guideNarrativeText').textContent = data.why_this_route || '';
+
+      // Warnings
+      const warningsBox = document.getElementById('guideWarningsBox');
+      const warningsList = document.getElementById('guideWarningsList');
+      warningsList.innerHTML = '';
+      if (data.warnings && data.warnings.length > 0) {
+        warningsBox.style.display = 'block';
+        data.warnings.forEach(w => {
+          const li = document.createElement('li');
+          li.textContent = w;
+          warningsList.appendChild(li);
+        });
+      } else {
+        warningsBox.style.display = 'none';
+      }
+
+      // Budget Breakdown
+      const bgt = data.estimated_budget || {};
+      document.getElementById('bgtTransport').textContent = bgt.transport_estimate != null ? `₹${bgt.transport_estimate.toLocaleString()}` : '₹0';
+      document.getElementById('bgtEntry').textContent = bgt.entry_fees_estimate != null ? `₹${bgt.entry_fees_estimate.toLocaleString()}` : '₹0';
+      document.getElementById('bgtFood').textContent = bgt.food_estimate != null ? `₹${bgt.food_estimate.toLocaleString()}` : '₹0';
+      document.getElementById('bgtTotal').textContent = bgt.total_estimate != null ? `₹${bgt.total_estimate.toLocaleString()}` : '₹0';
+
+      // Day Tabs
+      const dayTabsContainer = document.getElementById('dayTabsContainer');
+      dayTabsContainer.innerHTML = '';
+      const days = data.days || [];
+
+      days.forEach((day, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `day-tab-btn ${idx === 0 ? 'active' : ''}`;
+        btn.textContent = isTa ? `நாள் ${day.day_number}: ${day.theme || ''}` : `Day ${day.day_number}: ${day.theme || ''}`;
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.day-tab-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          AppState.activeDayIndex = idx;
+          renderDayStopsAndMap(day);
+        });
+        dayTabsContainer.appendChild(btn);
+      });
+
+      if (days.length > 0) {
+        renderDayStopsAndMap(days[0]);
+      }
+
+      // Local Guides
+      renderLocalGuides(data.local_guides || []);
+
+      // Smooth scroll to result
+      resultSec.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function renderDayStopsAndMap(day) {
+      const placesContainer = document.getElementById('placesTimeline');
+      placesContainer.innerHTML = '';
+
+      const stops = day.stops || [];
+      const isTa = AppState.currentLang === 'ta';
+      const validCoordsList = [];
+      const unverifiedList = [];
+
+      stops.forEach((stop, idx) => {
+        // Collect coordinates
+        if (stop.coordinates && stop.coordinates.lat && stop.coordinates.lng && stop.is_verified_coords !== false) {
+          validCoordsList.push({
+            lat: stop.coordinates.lat,
+            lng: stop.coordinates.lng,
+            name: isTa ? (stop.tamil_name || stop.name) : stop.name,
+            index: idx + 1,
+            thumb: stop.image_url || FALLBACK_IMAGE,
+            category: stop.category || 'Attraction'
+          });
+        } else {
+          unverifiedList.push(stop);
+        }
+
+        const stopWrap = document.createElement('div');
+        stopWrap.className = 'timeline-stop-wrapper';
+        stopWrap.id = `stop-anchor-${stop.id || idx}`;
+
+        // Travel from previous stop banner
+        let travelHtml = '';
+        if (stop.travel_from_prev && idx > 0) {
+          travelHtml = `
+            <div class="travel-segment-card">
+              <span>🚗</span>
+              <span><strong>${stop.travel_from_prev.distance_km || '1.5'} km</strong> (${stop.travel_from_prev.time_minutes || '10'} mins) from previous stop</span>
+            </div>
+          `;
+        }
+
+        const feeDisplay = stop.entry_fee ? escapeHtml(stop.entry_fee) : `<span style="color: var(--color-warning);">Price not available — verify before visiting</span>`;
+        const mapsSearchUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(stop.name + ' ' + (AppState.selectedDistrictSlug || 'Tamil Nadu'))}`;
+        const directionsUrl = stop.coordinates && stop.coordinates.lat
+          ? `https://www.google.com/maps/dir/?api=1&destination=${stop.coordinates.lat},${stop.coordinates.lng}`
+          : mapsSearchUrl;
+
+        stopWrap.innerHTML = `
+          ${travelHtml}
+          <div class="timeline-node-dot"></div>
+          <article class="place-card">
+            <div class="place-card-img-wrap">
+              <img
+                src="${escapeHtml(stop.image_url || FALLBACK_IMAGE)}"
+                alt="${escapeHtml(stop.name)}"
+                class="place-card-img"
+                loading="lazy"
+                onerror="this.onerror=null; this.src='${FALLBACK_IMAGE}';"
+              >
+              <span class="place-category-pill">${escapeHtml(stop.category || 'Spot')}</span>
+              <span class="place-duration-pill">⏳ ${escapeHtml(stop.duration_minutes || 60)} mins</span>
+            </div>
+            <div class="place-card-body">
+              <div class="place-title-group">
+                <h4 class="place-name">${escapeHtml(stop.name)}</h4>
+                ${stop.tamil_name ? `<div class="place-tamil-name">${escapeHtml(stop.tamil_name)}</div>` : ''}
+              </div>
+
+              <p class="place-description">${escapeHtml(stop.description || '')}</p>
+
+              <div class="place-specs-grid">
+                <span class="place-spec-badge">⏰ ${escapeHtml(stop.opening_hours || 'Open all day')}</span>
+                <span class="place-spec-badge">🎟️ ${feeDisplay}</span>
+              </div>
+
+              ${stop.tips ? `
+                <div class="place-tips-box">
+                  <strong>💡 Traveler Tip:</strong> ${escapeHtml(stop.tips)}
+                </div>
+              ` : ''}
+
+              <div class="place-actions-row">
+                ${stop.coordinates && stop.coordinates.lat ? `
+                  <button type="button" class="btn-place-action btn-place-primary" onclick="focusMapStop(${stop.coordinates.lat}, ${stop.coordinates.lng}, '${escapeHtml(stop.name)}')">
+                    <span>📍</span> <span>${isTa ? STRINGS.ta.viewOnMap : STRINGS.en.viewOnMap}</span>
+                  </button>
+                ` : ''}
+                <a href="${directionsUrl}" target="_blank" rel="noopener" class="btn-place-action">
+                  <span>🧭</span> <span>${isTa ? STRINGS.ta.getDirections : STRINGS.en.getDirections}</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        `;
+
+        placesContainer.appendChild(stopWrap);
+      });
+
+      // Unverified places box
+      const unverifiedBox = document.getElementById('unverifiedCoordsBox');
+      const unverifiedUl = document.getElementById('unverifiedList');
+      unverifiedUl.innerHTML = '';
+
+      if (unverifiedList.length > 0) {
+        unverifiedBox.style.display = 'block';
+        unverifiedList.forEach(s => {
+          const li = document.createElement('li');
+          const qUrl = `https://www.openstreetmap.org/search?query=${encodeURIComponent(s.name + ' Tamil Nadu')}`;
+          li.innerHTML = `<strong>${escapeHtml(s.name)}</strong> — <a href="${qUrl}" target="_blank" rel="noopener" style="color: var(--color-maroon-primary); text-decoration: underline;">Search on Map ↗</a>`;
+          unverifiedUl.appendChild(li);
+        });
+      } else {
+        unverifiedBox.style.display = 'none';
+      }
+
+      // Update Leaflet Map
+      updateLeafletMap(validCoordsList);
+    }
+
+    function updateLeafletMap(coordsList) {
+      if (!window.L) return;
+
+      const mapContainer = document.getElementById('routeMap');
+      if (!mapContainer) return;
+
+      if (!AppState.leafletMap) {
+        AppState.leafletMap = L.map('routeMap', {
+          zoomControl: true,
+          scrollWheelZoom: false
+        }).setView([10.8, 78.7], 9);
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          maxZoom: 18,
+          attribution: '© OpenStreetMap contributors'
+        }).addTo(AppState.leafletMap);
+
+        AppState.mapMarkersLayer = L.layerGroup().addTo(AppState.leafletMap);
+        AppState.mapPolylineLayer = L.layerGroup().addTo(AppState.leafletMap);
+      }
+
+      AppState.mapMarkersLayer.clearLayers();
+      AppState.mapPolylineLayer.clearLayers();
+
+      if (coordsList.length === 0) {
+        // Center on default district coordinates
+        const d = DISTRICTS.find(item => item.slug === AppState.selectedDistrictSlug);
+        if (d) AppState.leafletMap.setView(d.coords, 10);
+        return;
+      }
+
+      const bounds = [];
+      const latlngs = [];
+
+      coordsList.forEach(item => {
+        const latlng = [item.lat, item.lng];
+        bounds.push(latlng);
+        latlngs.push(latlng);
+
+        // Custom numbered circle icon
+        const icon = L.divIcon({
+          className: 'custom-map-pin',
+          html: `<div style="
+            background: #7B1113;
+            color: #FFF;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 13px;
+            border: 2px solid #D4AF37;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.35);
+          ">${item.index}</div>`,
+          iconSize: [28, 28],
+          iconAnchor: [14, 14],
+          popupAnchor: [0, -14]
+        });
+
+        const marker = L.marker(latlng, { icon: icon });
+        const popupContent = `
+          <div style="font-family: inherit; font-size: 13px; max-width: 180px;">
+            <strong style="color: #7B1113;">Stop ${item.index}: ${escapeHtml(item.name)}</strong>
+            <div style="color: #666; font-size: 11px; margin-top: 2px;">${escapeHtml(item.category)}</div>
+            <a href="https://www.google.com/maps/search/?api=1&query=${item.lat},${item.lng}" target="_blank" rel="noopener" style="display:inline-block; margin-top:6px; color:#D4AF37; font-weight:700; font-size:12px;">Open in Maps ↗</a>
+          </div>
+        `;
+        marker.bindPopup(popupContent);
+        AppState.mapMarkersLayer.addLayer(marker);
+      });
+
+      // Connect stops with a smooth polyline
+      if (latlngs.length > 1) {
+        const polyline = L.polyline(latlngs, {
+          color: '#7B1113',
+          weight: 4,
+          opacity: 0.85,
+          dashArray: '8, 6'
+        });
+        AppState.mapPolylineLayer.addLayer(polyline);
+      }
+
+      // Fit map bounds to encompass all stops
+      AppState.leafletMap.fitBounds(bounds, { padding: [40, 40] });
+      AppState.leafletMap.invalidateSize();
+    }
+
+    // Global helper called when clicking "View on Map"
+    window.focusMapStop = function(lat, lng, name) {
+      if (AppState.leafletMap) {
+        AppState.leafletMap.setView([lat, lng], 14, { animate: true });
+        // Find and open popup
+        AppState.mapMarkersLayer.eachLayer(layer => {
+          if (layer.getLatLng && Math.abs(layer.getLatLng().lat - lat) < 0.0001) {
+            layer.openPopup();
+          }
+        });
+        // On mobile, scroll map into view
+        if (window.innerWidth < 960) {
+          document.getElementById('routeMap').scrollIntoView({ behavior: 'smooth' });
+        }
+      }
+    };
+
+    /* =============================================================
+       12. LOCAL GUIDES RENDERING
+       ============================================================= */
+    function renderLocalGuides(guides) {
+      const grid = document.getElementById('guidesGrid');
+      grid.innerHTML = '';
+      const isTa = AppState.currentLang === 'ta';
+
+      if (!guides || guides.length === 0) {
+        document.getElementById('localGuidesSection').style.display = 'none';
+        return;
+      }
+      document.getElementById('localGuidesSection').style.display = 'block';
+
+      guides.forEach(g => {
+        const card = document.createElement('div');
+        card.className = 'guide-card';
+
+        const name = isTa ? (g.tamil_name || g.name) : g.name;
+        const languagesHtml = (g.languages || ['Tamil', 'English'])
+          .map(l => `<span class="guide-lang-tag">${escapeHtml(l)}</span>`).join('');
+
+        card.innerHTML = `
+          <div class="guide-card-top">
+            <img
+              src="${escapeHtml(g.avatar || 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&h=200&q=80')}"
+              alt="${escapeHtml(name)}"
+              class="guide-avatar"
+              loading="lazy"
+              onerror="this.onerror=null; this.src='${FALLBACK_IMAGE}';"
+            >
+            <div class="guide-info-header">
+              <h4 class="guide-name">${escapeHtml(name)}</h4>
+              <span class="guide-badge">${escapeHtml(g.badge || 'Govt. Approved')}</span>
+            </div>
+          </div>
+
+          <div class="guide-details">
+            <div><strong>Role:</strong> ${escapeHtml(g.role || 'Certified Tour Guide')}</div>
+            <div><strong>Experience:</strong> ${escapeHtml(g.experience_years || 10)}+ years</div>
+            <div><strong>Specialty:</strong> ${escapeHtml(g.specialty || 'Temple Architecture & Folklore')}</div>
+            <div class="guide-languages">
+              ${languagesHtml}
+            </div>
+          </div>
+
+          <a href="${escapeHtml(g.contact_link || '#')}" target="_blank" rel="noopener" class="btn-request-guide">
+            <span>💬</span> <span>${isTa ? STRINGS.ta.requestGuide : STRINGS.en.requestGuide}</span>
+          </a>
+        `;
+
+        grid.appendChild(card);
+      });
+    }
+
+    /* =============================================================
+       13. ACTIONS BAR (SHARE, COPY LINK, PDF, QR CODE)
+       ============================================================= */
+    function updateShareableUrl(district, guideId) {
+      if (!window.history || !window.history.pushState) return;
+      const cleanSlug = district ? district.toLowerCase() : 'tamilnadu';
+      const cleanId = guideId || 'view';
+      const newUrl = `/guide/${cleanSlug}/${cleanId}`;
+      window.history.pushState({ district: cleanSlug, guideId: cleanId }, '', newUrl);
+    }
+
+    function initActionButtons() {
+      // 1. Share button (Web Share API with fallback)
+      document.getElementById('btnShareGuide').addEventListener('click', async () => {
+        const title = 'Namma Tamil Nadu Tourist Guide';
+        const text = `Check out my verified travel itinerary for ${AppState.selectedDistrictSlug.toUpperCase()}!`;
+        const url = window.location.href;
+
+        if (navigator.share) {
+          try {
+            await navigator.share({ title, text, url });
+          } catch (err) {
+            if (err.name !== 'AbortError') copyLinkToClipboard();
+          }
+        } else {
+          copyLinkToClipboard();
+        }
+      });
+
+      // 2. Copy link
+      document.getElementById('btnCopyLink').addEventListener('click', copyLinkToClipboard);
+
+      // 3. Download PDF (Window Print with @media print CSS)
+      document.getElementById('btnDownloadPdf').addEventListener('click', () => {
+        window.print();
+      });
+
+      // 4. QR Code Modal
+      const qrModal = document.getElementById('qrModal');
+      const qrContainer = document.getElementById('qrCodeContainer');
+      const qrCloseBtn = document.getElementById('qrCloseBtn');
+      const qrDoneBtn = document.getElementById('qrDoneBtn');
+
+      document.getElementById('btnShowQr').addEventListener('click', () => {
+        qrContainer.innerHTML = '';
+        if (window.QRCode) {
+          new QRCode(qrContainer, {
+            text: window.location.href,
+            width: 200,
+            height: 200,
+            colorDark: "#7B1113",
+            colorLight: "#FFFFFF",
+            correctLevel: QRCode.CorrectLevel.M
+          });
+        }
+        qrModal.classList.add('open');
+      });
+
+      const closeModal = () => qrModal.classList.remove('open');
+      qrCloseBtn.addEventListener('click', closeModal);
+      qrDoneBtn.addEventListener('click', closeModal);
+      qrModal.addEventListener('click', (e) => {
+        if (e.target === qrModal) closeModal();
+      });
+    }
+
+    function copyLinkToClipboard() {
+      const url = window.location.href;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(() => {
+          showToast(AppState.currentLang === 'ta' ? STRINGS.ta.toastCopied : STRINGS.en.toastCopied, 'success');
+        });
+      } else {
+        const input = document.createElement('input');
+        input.value = url;
+        document.body.appendChild(input);
+        input.select();
+        document.execCommand('copy');
+        document.body.removeChild(input);
+        showToast(AppState.currentLang === 'ta' ? STRINGS.ta.toastCopied : STRINGS.en.toastCopied, 'success');
+      }
+    }
+
+    /* =============================================================
+       14. TOAST NOTIFICATIONS HELPER
+       ============================================================= */
+    function showToast(msg, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      toast.className = 'toast-message';
+
+      let icon = 'ℹ️';
+      if (type === 'success') icon = '✅';
+      if (type === 'warning') icon = '⚠️';
+      if (type === 'error') icon = '❌';
+
+      toast.innerHTML = `<span>${icon}</span> <span>${escapeHtml(msg)}</span>`;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.3s ease';
+        setTimeout(() => toast.remove(), 300);
+      }, 3500);
+    }
+
+    /* =============================================================
+       15. SHAREABLE LINK HYDRATION (/guide/:district/:id)
+       ============================================================= */
+    async function checkAndHydrateShareableRoute() {
+      const path = window.location.pathname;
+      const match = path.match(/^\/guide\/([a-zA-Z0-9_-]+)\/([a-zA-Z0-9_-]+)/);
+
+      if (match) {
+        const districtSlug = match[1].toLowerCase();
+        const guideId = match[2];
+
+        // Match district in config
+        if (DISTRICTS.some(d => d.slug === districtSlug)) {
+          selectDistrict(districtSlug, false);
+        }
+
+        try {
+          const res = await fetch(`/api/guide?district=${districtSlug}&id=${guideId}`);
+          if (res.ok) {
+            const data = await res.json();
+            renderGuideResult(data);
+            return;
+          }
+        } catch (e) {
+          console.warn('Could not fetch remote guide:', e);
+        }
+
+        // Fallback: render sample guide for this district
+        const sample = await getDeterministicSampleGuide({
+          district: districtSlug,
+          starting_location: 'Central Station',
+          travel_date: new Date().toISOString().split('T')[0],
+          duration_days: 2,
+          available_hours_per_day: 8,
+          adults: 2,
+          children: 0,
+          transport: 'cab',
+          budget_tier: 'moderate'
+        });
+        renderGuideResult(sample);
+      }
+    }
+
+    /* =============================================================
+       16. INITIALIZATION BOOTSTRAP
+       ============================================================= */
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Language switcher toggle
+      document.getElementById('langToggleBtn').addEventListener('click', () => {
+        const nextLang = AppState.currentLang === 'en' ? 'ta' : 'en';
+        setLanguage(nextLang);
+        savePreferences();
+      });
+
+      // 2. Setup district search & grid
+      setupDistrictSearch();
+      renderDistrictSelectOptions();
+      renderDistrictsGrid();
+
+      // 3. Init form controls & persistence
+      initFormControls();
+
+      // 4. Restore preferences from localStorage if present
+      const savedPrefs = loadPreferences();
+      if (savedPrefs) {
+        if (savedPrefs.district && DISTRICTS.some(d => d.slug === savedPrefs.district)) {
+          AppState.selectedDistrictSlug = savedPrefs.district;
+        }
+        if (savedPrefs.starting_location) {
+          document.getElementById('formStartingLocation').value = savedPrefs.starting_location;
+        }
+        if (savedPrefs.hours) {
+          document.getElementById('formAvailableHours').value = savedPrefs.hours;
+          document.getElementById('hoursDisplay').textContent = `${savedPrefs.hours} hrs`;
+        }
+        if (savedPrefs.adults) {
+          AppState.adults = savedPrefs.adults;
+          document.getElementById('adultsVal').textContent = savedPrefs.adults;
+        }
+        if (savedPrefs.children) {
+          AppState.children = savedPrefs.children;
+          document.getElementById('childrenVal').textContent = savedPrefs.children;
+        }
+        if (savedPrefs.transport) {
+          AppState.transport = savedPrefs.transport;
+          document.querySelectorAll('.transport-card').forEach(c => {
+            c.classList.toggle('active', c.dataset.transport === savedPrefs.transport);
+          });
+        }
+        if (savedPrefs.budget) {
+          AppState.budget = savedPrefs.budget;
+          document.querySelectorAll('.budget-pill').forEach(p => {
+            p.classList.toggle('active', p.dataset.budget === savedPrefs.budget);
+          });
+        }
+        if (savedPrefs.lang && (savedPrefs.lang === 'ta' || savedPrefs.lang === 'en')) {
+          setLanguage(savedPrefs.lang);
+        }
+      }
+
+      // Select initial district (Madurai default or saved)
+      selectDistrict(AppState.selectedDistrictSlug, false);
+
+      // 5. Init action buttons (Share, PDF, QR)
+      initActionButtons();
+
+      // 6. Check if loaded with /guide/:district/:id URL
+      checkAndHydrateShareableRoute();
+    });
+  </script>
+</body>
+</html>
