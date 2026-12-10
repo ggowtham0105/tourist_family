@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Lock, Mail, User } from 'lucide-react';
+import { BrandLogo } from '../components/BrandLogo';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import { Button, Card, ErrorBanner } from '../components/ui';
@@ -62,12 +63,17 @@ export function LoginPage() {
           </button>
         </div>
 
-        <h1 className="mt-6 text-2xl font-extrabold text-[#101B35]">
-          {mode === 'login' ? 'Welcome Back to YatraVerse AI' : 'Join YatraVerse AI'}
-        </h1>
-        <p className="mt-1 text-xs text-slate-500">
-          Save trips, manage travel expenses, bookmark destinations, and share itineraries.
-        </p>
+        <div className="mt-6 flex items-center gap-3">
+          <BrandLogo size="md" />
+          <div>
+            <h1 className="text-2xl font-extrabold text-[#101B35]">
+              {mode === 'login' ? 'Welcome Back to YatraVerse AI' : 'Join YatraVerse AI'}
+            </h1>
+            <p className="mt-0.5 text-xs text-slate-500">
+              Save trips, manage travel expenses, bookmark destinations, and share itineraries.
+            </p>
+          </div>
+        </div>
 
         {error && <div className="mt-4"><ErrorBanner message={error} /></div>}
 

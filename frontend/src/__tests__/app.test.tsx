@@ -33,6 +33,8 @@ describe('YatraVerse Frontend Utilities & Core Pages', () => {
     );
     expect(screen.getByText('Welcome Back to YatraVerse AI')).toBeTruthy();
     expect(screen.getByText('Create Account')).toBeTruthy();
+    const logoImg = screen.getByAltText('YatraVerse AI logo') as HTMLImageElement;
+    expect(logoImg.getAttribute('src')).toBe('/logo.png');
   });
 
   it('renders HomePage hero and error banner cleanly when API returns HTML instead of JSON', async () => {

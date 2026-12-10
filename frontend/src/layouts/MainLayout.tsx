@@ -12,8 +12,8 @@ import {
   User,
   ShieldCheck,
   LogOut,
-  Navigation,
 } from 'lucide-react';
+import { BrandLogo } from '../components/BrandLogo';
 import { useAuth } from '../context/AuthContext';
 
 const NAV_ITEMS = [
@@ -35,9 +35,7 @@ export function MainLayout() {
       <header className="no-print sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
           <Link to="/" className="flex items-center gap-2.5">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#101B35] via-[#246BCE] to-[#18A999] text-white shadow-sm">
-              <Navigation className="h-5 w-5" />
-            </div>
+            <BrandLogo size="md" />
             <div>
               <span className="block text-lg font-extrabold tracking-tight text-[#101B35]">
                 YatraVerse <span className="text-[#246BCE]">AI</span>
@@ -190,8 +188,8 @@ export function MainLayout() {
       <footer className="no-print border-t border-slate-200 bg-[#101B35] text-slate-300">
         <div className="mx-auto grid max-w-7xl gap-8 px-4 py-12 sm:grid-cols-2 sm:px-6 lg:grid-cols-4">
           <div>
-            <div className="flex items-center gap-2 text-lg font-extrabold text-white">
-              <Navigation className="h-5 w-5 text-[#18A999]" />
+            <div className="flex items-center gap-2.5 text-lg font-extrabold text-white">
+              <BrandLogo size="sm" variant="dark" />
               <span>YatraVerse AI</span>
             </div>
             <p className="mt-2 text-sm leading-relaxed text-slate-400">
