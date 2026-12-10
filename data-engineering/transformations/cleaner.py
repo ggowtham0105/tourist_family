@@ -211,3 +211,4 @@ def detect_duplicate_destinations(
             unique.append(rec)
 
     return unique, duplicates
+

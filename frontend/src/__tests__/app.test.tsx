@@ -34,3 +34,4 @@ describe('YatraVerse Frontend Utilities & Core Pages', () => {
     expect(screen.getByText('Create Account')).toBeTruthy();
   });
 });
+

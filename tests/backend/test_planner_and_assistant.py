@@ -111,3 +111,4 @@ def test_assistant_english_and_tamil_queries(client):
     )
     assert tamil_q.status_code == 200
     assert tamil_q.json()["language"] == "ta"
+

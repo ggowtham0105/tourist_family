@@ -64,3 +64,4 @@ class SavedDestinationOut(BaseModel):
     is_favorite: bool
     created_at: datetime
     destination: Optional[DestinationSummaryOut] = None
+

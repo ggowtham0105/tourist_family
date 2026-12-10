@@ -481,3 +481,4 @@ async def orchestrate_trip_generation(db: Session, req: TripGenerateIn) -> Gener
         weather=weather,
         agents_executed=agents_executed,
     )
+

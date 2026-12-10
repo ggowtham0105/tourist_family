@@ -103,3 +103,4 @@ BEGIN
     ON CONFLICT (slug) DO NOTHING;
   END IF;
 END $$;
+

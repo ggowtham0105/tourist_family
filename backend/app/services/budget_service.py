@@ -213,3 +213,4 @@ def compute_budget_vs_actual(
         "categories": comparison,
         "member_settlements": settlements,
     }
+

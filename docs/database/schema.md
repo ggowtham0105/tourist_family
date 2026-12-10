@@ -43,3 +43,4 @@ Execute in order via Supabase SQL Editor or `psql $DATABASE_URL`:
 1. `database/migrations/001_initial_yatraverse_schema.sql`
 2. `database/migrations/002_indexes_triggers_rls.sql`
 3. `database/migrations/003_migrate_legacy_namma_tn.sql`
+

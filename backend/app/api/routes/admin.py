@@ -441,3 +441,4 @@ def admin_trigger_etl(_admin: UserProfile = Depends(require_admin)):
     assert spec and spec.loader
     spec.loader.exec_module(mod)
     return mod.run_pipeline()
+

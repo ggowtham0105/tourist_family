@@ -431,3 +431,4 @@ CREATE TABLE IF NOT EXISTS public.data_ingestion_logs (
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+

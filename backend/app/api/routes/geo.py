@@ -48,3 +48,4 @@ async def get_local_discovery(
         service_type=service_type,
         radius_meters=radius_meters,
     )
+

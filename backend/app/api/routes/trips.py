@@ -386,3 +386,4 @@ def delete_trip(
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Not authorized to delete this trip.")
     db.delete(plan)
     db.commit()
+

@@ -145,3 +145,4 @@ def get_trip_budget_summary(
         members=members,
         headcount=plan.adults + plan.children,
     )
+

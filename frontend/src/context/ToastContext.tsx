@@ -69,3 +69,4 @@ export function useToast(): ToastContextValue {
   if (!ctx) throw new Error('useToast must be used inside ToastProvider');
   return ctx;
 }
+

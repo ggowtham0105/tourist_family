@@ -30,3 +30,4 @@ def clean_destinations(raw_records: List[Dict[str, Any]] | None = None) -> List[
 
 if __name__ == "__main__":
     clean_destinations()
+

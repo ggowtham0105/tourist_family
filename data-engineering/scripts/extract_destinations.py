@@ -24,3 +24,4 @@ def extract_destinations() -> List[Dict[str, Any]]:
 
 if __name__ == "__main__":
     extract_destinations()
+

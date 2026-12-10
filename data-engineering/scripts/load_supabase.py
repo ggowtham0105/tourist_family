@@ -327,3 +327,4 @@ def load_curated_data(
 
 if __name__ == "__main__":
     load_curated_data()
+

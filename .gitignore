@@ -20,6 +20,7 @@ build/
 node_modules/
 frontend/dist/
 frontend/.vite/
+*.tsbuildinfo
 .vercel/
 npm-debug.log*
 
@@ -37,3 +38,4 @@ Thumbs.db
 .vscode/
 .idea/
 scratch_*
+

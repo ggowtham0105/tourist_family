@@ -227,3 +227,4 @@ class AssistantChatIn(BaseModel):
     context_state: Optional[str] = None
     context_destination: Optional[str] = None
     history: List[Dict[str, str]] = Field(default_factory=list)
+

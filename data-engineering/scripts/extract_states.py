@@ -36,3 +36,4 @@ def extract_states() -> Dict[str, Any]:
 
 if __name__ == "__main__":
     extract_states()
+

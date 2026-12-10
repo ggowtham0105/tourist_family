@@ -150,3 +150,4 @@ def submit_destination_review(
         moderation_status=review.moderation_status,
         created_at=review.created_at,
     )
+

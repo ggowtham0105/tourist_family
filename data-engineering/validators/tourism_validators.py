@@ -164,3 +164,4 @@ def validate_destination_batch(records: List[dict[str, Any]]) -> Tuple[List[dict
                 "error": str(exc),
             })
     return valid, rejected
+

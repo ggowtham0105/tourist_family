@@ -221,3 +221,4 @@ CREATE POLICY "Insert own reviews" ON public.reviews
   FOR INSERT WITH CHECK (auth.uid() = user_id);
 CREATE POLICY "Moderate reviews admin" ON public.reviews
   FOR UPDATE USING (auth.uid() = user_id OR public.is_admin_user());
+

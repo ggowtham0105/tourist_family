@@ -80,3 +80,4 @@ export function DestinationCard({ destination, isSaved = false, onToggleSave }: 
     </article>
   );
 }
+

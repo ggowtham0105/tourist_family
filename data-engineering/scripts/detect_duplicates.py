@@ -35,3 +35,4 @@ def detect_duplicates(valid_records: List[Dict[str, Any]] | None = None) -> Tupl
 
 if __name__ == "__main__":
     detect_duplicates()
+

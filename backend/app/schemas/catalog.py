@@ -177,3 +177,4 @@ class StateDetailOut(StateOut):
     districts: List[DistrictOut] = Field(default_factory=list)
     destinations: List[DestinationSummaryOut] = Field(default_factory=list)
     popular_attractions: List[AttractionSummaryOut] = Field(default_factory=list)
+

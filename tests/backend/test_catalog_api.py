@@ -46,3 +46,4 @@ def test_destination_search_filters_and_null_coords_truthfulness(client):
 def test_missing_destination_returns_404(client):
     res = client.get("/api/destinations/non-existent-place-xyz")
     assert res.status_code == 404
+

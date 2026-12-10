@@ -187,3 +187,4 @@ def delete_saved_destination(
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Saved destination not found.")
     db.delete(saved)
     db.commit()
+

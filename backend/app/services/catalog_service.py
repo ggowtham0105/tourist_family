@@ -376,3 +376,4 @@ def get_attraction_detail(db: Session, attr_ref: str) -> Optional[AttractionDeta
         images=[AttractionImageOut.model_validate(img) for img in attr.images],
         last_verified_at=attr.last_verified_at,
     )
+

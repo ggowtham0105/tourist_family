@@ -106,3 +106,4 @@ def require_admin(user: UserProfile = Depends(get_current_user)) -> UserProfile:
     if user.role != "admin":
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Administrator privileges required.")
     return user
+

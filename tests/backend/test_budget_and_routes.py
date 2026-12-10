@@ -98,3 +98,4 @@ def test_weather_upstream_failure_fallback(client, monkeypatch):
     res = client.get("/api/weather/madurai-heritage-core")
     assert res.status_code == 200
     assert res.json()["weather_available"] is False
+

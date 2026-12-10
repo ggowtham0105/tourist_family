@@ -50,3 +50,4 @@ Interactive OpenAPI / Swagger UI is served automatically by FastAPI at `/api/doc
 - `POST/DELETE /api/admin/images`, `GET/POST /api/admin/sources`
 - `GET /api/admin/duplicates`, `GET/PATCH /api/admin/users`, `GET/PATCH /api/admin/reviews`
 - `GET /api/admin/etl-logs`, `POST /api/admin/etl-run`
+

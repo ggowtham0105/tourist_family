@@ -428,3 +428,4 @@ async def _query_overpass_osm(lat: float, lng: float, service_type: str, radius_
             "source": "OpenStreetMap Overpass API",
         })
     return results
+

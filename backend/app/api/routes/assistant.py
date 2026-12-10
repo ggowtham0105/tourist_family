@@ -23,3 +23,4 @@ async def chat_with_assistant(
 ):
     """Conversational travel assistant supporting English and Tamil."""
     return await handle_assistant_chat(db, payload)
+

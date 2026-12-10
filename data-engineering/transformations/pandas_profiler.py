@@ -27,3 +27,4 @@ def profile_destinations_with_pandas(records: List[Dict[str, Any]], output_csv: 
         export_cols = [c for c in ["state_code", "district_name", "name", "slug", "category_slug", "budget_tier", "latitude", "longitude", "popularity_score"] if c in df.columns]
         df[export_cols].to_csv(output_csv, index=False, encoding="utf-8")
     return summary
+

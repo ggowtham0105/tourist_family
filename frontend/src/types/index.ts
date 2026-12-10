@@ -301,3 +301,4 @@ export interface TripMember {
   share_weight: number;
   role: string;
 }
+

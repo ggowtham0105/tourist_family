@@ -18,3 +18,4 @@ export function haversineKm(lat1: number, lng1: number, lat2: number, lng2: numb
 
 export const FALLBACK_CARD_IMAGE =
   'https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=1000&q=80';
+

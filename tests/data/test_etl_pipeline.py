@@ -90,3 +90,4 @@ def test_end_to_end_etl_pipeline_is_idempotent(tmp_path):
         assert db.scalar(select(func.count(DataIngestionLog.id))) == 2
         tn = db.scalar(select(State).where(State.code == "TN"))
         assert db.scalar(select(func.count(District.id)).where(District.state_id == tn.id)) == 38
+

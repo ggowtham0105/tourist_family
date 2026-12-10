@@ -43,3 +43,4 @@ class RequestLoggingMiddleware(BaseHTTPMiddleware):
             elapsed_ms,
         )
         return response
+
