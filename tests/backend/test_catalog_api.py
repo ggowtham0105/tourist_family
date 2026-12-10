@@ -56,3 +56,25 @@ def test_normalize_supabase_postgres_urls_to_psycopg():
     assert normalize_database_url("postgresql+psycopg://u:p@host:5432/db") == "postgresql+psycopg://u:p@host:5432/db"
     assert normalize_database_url("sqlite:///./local.db") == "sqlite:///./local.db"
 
+
+def test_district_highlights_returns_famous_places_and_coordinates(client):
+    madurai = client.get("/api/districts/highlights?q=Madurai")
+    assert madurai.status_code == 200
+    m_data = madurai.json()
+    assert len(m_data) >= 1
+    assert m_data[0]["district_name"] == "Madurai"
+    assert any(fp["is_primary_famous"] and fp["latitude"] is not None for fp in m_data[0]["famous_places"])
+
+    ariyalur = client.get("/api/districts/highlights?q=Ariyalur")
+    assert ariyalur.status_code == 200
+    a_data = ariyalur.json()
+    assert len(a_data) >= 1
+    assert a_data[0]["district_name"] == "Ariyalur"
+    assert any("Gangaikonda Cholapuram" in fp["name"] for fp in a_data[0]["famous_places"])
+
+    jaipur = client.get("/api/districts/highlights?q=Jaipur")
+    assert jaipur.status_code == 200
+    j_data = jaipur.json()
+    assert len(j_data) >= 1
+    assert any("Jaipur" in fp["name"] for fp in j_data[0]["famous_places"])
+

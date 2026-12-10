@@ -4,6 +4,7 @@ import type {
   DestinationDetail,
   DestinationSummary,
   District,
+  DistrictSpotlight,
   ExpenseItem,
   LocalDiscoveryItem,
   ReviewItem,
@@ -93,6 +94,8 @@ export const api = {
   getStateDetail: (stateRef: string) => apiFetch<StateDetail>(`/api/states/${encodeURIComponent(stateRef)}`),
   getDistricts: (stateRef: string, q?: string) =>
     apiFetch<District[]>(`/api/districts/${encodeURIComponent(stateRef)}${q ? `?q=${encodeURIComponent(q)}` : ''}`),
+  getDistrictHighlights: (q: string, limit = 6) =>
+    apiFetch<DistrictSpotlight[]>(`/api/districts/highlights?q=${encodeURIComponent(q)}&limit=${limit}`),
   getCategories: () => apiFetch<Category[]>('/api/categories'),
   getDestinations: (params: Record<string, string | number | boolean | undefined> = {}) => {
     const sp = new URLSearchParams();

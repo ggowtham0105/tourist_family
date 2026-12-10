@@ -8,8 +8,12 @@ export interface MapMarkerPoint {
   latitude: number;
   longitude: number;
   order?: number;
+  badge?: string;
   color?: string;
   href?: string;
+  isRouteStop?: boolean;
+  isHighlighted?: boolean;
+  metaTag?: string;
 }
 
 interface IndiaLeafletMapProps {
@@ -19,6 +23,12 @@ interface IndiaLeafletMapProps {
   center?: [number, number];
   zoom?: number;
   focusedId?: string | null;
+  focusHighlighted?: boolean;
+  onAddWaypoint?: (point: MapMarkerPoint) => void;
+}
+
+function escapeHtml(raw: string): string {
+  return raw.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
 export function IndiaLeafletMap({
@@ -28,11 +38,15 @@ export function IndiaLeafletMap({
   center = [21.1458, 79.0882],
   zoom = 5,
   focusedId = null,
+  focusHighlighted = false,
+  onAddWaypoint,
 }: IndiaLeafletMapProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<L.Map | null>(null);
   const layerGroupRef = useRef<L.LayerGroup | null>(null);
   const markerMapRef = useRef<Map<string, L.Marker>>(new Map());
+  const onAddRef = useRef(onAddWaypoint);
+  onAddRef.current = onAddWaypoint;
 
   useEffect(() => {
     if (!containerRef.current || mapRef.current) return;
@@ -72,36 +86,98 @@ export function IndiaLeafletMap({
       return;
     }
 
-    const latlngs: [number, number][] = [];
+    const allLatLngs: [number, number][] = [];
+    const highlightedLatLngs: [number, number][] = [];
+    const routeLatLngs: [number, number][] = [];
+
     valid.forEach((m, idx) => {
       const pos: [number, number] = [m.latitude, m.longitude];
-      latlngs.push(pos);
-      const badgeLabel = m.order ?? idx + 1;
-      const pinColor = m.color || '#246BCE';
+      allLatLngs.push(pos);
+      if (m.isHighlighted) highlightedLatLngs.push(pos);
+      if (m.isRouteStop || m.order != null) routeLatLngs.push(pos);
+
+      const badgeLabel = m.badge ?? (m.isHighlighted ? '★' : m.order ?? idx + 1);
+      const pinColor = m.color || (m.isHighlighted ? '#D97706' : '#246BCE');
+      const size = m.isHighlighted ? 34 : 28;
+      const anchor = size / 2;
+      const ring = m.isHighlighted ? 'box-shadow:0 0 0 4px rgba(245,158,11,0.35),0 4px 12px rgba(16,27,53,0.4);' : 'box-shadow:0 3px 10px rgba(16,27,53,0.35);';
+
       const icon = L.divIcon({
         className: 'yv-map-pin',
-        html: `<div style="background:${pinColor};color:#fff;width:28px;height:28px;border-radius:9999px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;border:2px solid #fff;box-shadow:0 3px 10px rgba(16,27,53,0.35);">${badgeLabel}</div>`,
-        iconSize: [28, 28],
-        iconAnchor: [14, 14],
-        popupAnchor: [0, -14],
+        html: `<div style="background:${pinColor};color:#fff;width:${size}px;height:${size}px;border-radius:9999px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:${m.isHighlighted ? 14 : 12}px;border:2px solid #fff;${ring}">${escapeHtml(String(badgeLabel))}</div>`,
+        iconSize: [size, size],
+        iconAnchor: [anchor, anchor],
+        popupAnchor: [0, -anchor],
       });
 
-      const safeTitle = m.title.replace(/</g, '&lt;').replace(/>/g, '&gt;');
-      const safeSub = (m.subtitle || '').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-      const gmaps = `https://www.google.com/maps/search/?api=1&query=${m.latitude},${m.longitude}`;
-      const marker = L.marker(pos, { icon }).bindPopup(
-        `<div style="min-width:160px;font-family:sans-serif;">
-          <div style="font-weight:700;color:#101B35;font-size:13px;">${safeTitle}</div>
-          ${safeSub ? `<div style="color:#475569;font-size:11px;margin-top:2px;">${safeSub}</div>` : ''}
-          <a href="${gmaps}" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:6px;color:#246BCE;font-weight:600;font-size:12px;">Directions ↗</a>
-        </div>`
-      );
+      const popupEl = document.createElement('div');
+      popupEl.style.minWidth = '185px';
+      popupEl.style.fontFamily = 'sans-serif';
+
+      if (m.metaTag) {
+        const tag = document.createElement('div');
+        tag.textContent = m.metaTag;
+        tag.style.cssText = m.isHighlighted
+          ? 'display:inline-block;margin-bottom:4px;padding:2px 6px;border-radius:6px;background:#FEF3C7;color:#92400E;font-size:10px;font-weight:700;'
+          : 'display:inline-block;margin-bottom:4px;padding:2px 6px;border-radius:6px;background:#DBEAFE;color:#1E40AF;font-size:10px;font-weight:700;';
+        popupEl.appendChild(tag);
+      }
+
+      const titleEl = document.createElement('div');
+      titleEl.textContent = m.title;
+      titleEl.style.cssText = 'font-weight:700;color:#101B35;font-size:13px;';
+      popupEl.appendChild(titleEl);
+
+      if (m.subtitle) {
+        const subEl = document.createElement('div');
+        subEl.textContent = m.subtitle;
+        subEl.style.cssText = 'color:#475569;font-size:11px;margin-top:2px;';
+        popupEl.appendChild(subEl);
+      }
+
+      const actionsEl = document.createElement('div');
+      actionsEl.style.cssText = 'display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px;';
+
+      const dirLink = document.createElement('a');
+      dirLink.href = `https://www.google.com/maps/search/?api=1&query=${m.latitude},${m.longitude}`;
+      dirLink.target = '_blank';
+      dirLink.rel = 'noopener noreferrer';
+      dirLink.textContent = 'Directions ↗';
+      dirLink.style.cssText = 'color:#246BCE;font-weight:600;font-size:12px;';
+      actionsEl.appendChild(dirLink);
+
+      if (m.href) {
+        const detailLink = document.createElement('a');
+        detailLink.href = m.href;
+        detailLink.textContent = 'Guide ↗';
+        detailLink.style.cssText = 'color:#0F766E;font-weight:600;font-size:12px;';
+        actionsEl.appendChild(detailLink);
+      }
+
+      if (onAddRef.current && !m.isRouteStop) {
+        const addBtn = document.createElement('button');
+        addBtn.type = 'button';
+        addBtn.textContent = '+ Add to Route';
+        addBtn.style.cssText =
+          'background:#101B35;color:#fff;border:none;border-radius:6px;padding:4px 8px;font-size:11px;font-weight:700;cursor:pointer;';
+        addBtn.addEventListener('click', () => {
+          onAddRef.current?.(m);
+        });
+        actionsEl.appendChild(addBtn);
+      }
+
+      popupEl.appendChild(actionsEl);
+
+      const marker = L.marker(pos, {
+        icon,
+        zIndexOffset: m.isHighlighted ? 600 : m.isRouteStop ? 200 : 0,
+      }).bindPopup(popupEl);
       group.addLayer(marker);
       markerMapRef.current.set(m.id, marker);
     });
 
-    if (connectRoute && latlngs.length > 1) {
-      L.polyline(latlngs, {
+    if (connectRoute && routeLatLngs.length > 1) {
+      L.polyline(routeLatLngs, {
         color: '#18A999',
         weight: 4,
         opacity: 0.85,
@@ -109,13 +185,20 @@ export function IndiaLeafletMap({
       }).addTo(group);
     }
 
-    if (latlngs.length === 1) {
-      map.setView(latlngs[0], 12);
-    } else {
-      map.fitBounds(latlngs, { padding: [36, 36] });
+    const boundsTarget =
+      focusHighlighted && highlightedLatLngs.length > 0
+        ? highlightedLatLngs
+        : routeLatLngs.length > 0 && !focusHighlighted
+          ? routeLatLngs
+          : allLatLngs;
+
+    if (boundsTarget.length === 1) {
+      map.setView(boundsTarget[0], 12);
+    } else if (boundsTarget.length > 1) {
+      map.fitBounds(boundsTarget, { padding: [40, 40] });
     }
     setTimeout(() => map.invalidateSize(), 100);
-  }, [markers, connectRoute]);
+  }, [markers, connectRoute, focusHighlighted]);
 
   useEffect(() => {
     if (!focusedId || !mapRef.current) return;
@@ -134,4 +217,3 @@ export function IndiaLeafletMap({
     />
   );
 }
-

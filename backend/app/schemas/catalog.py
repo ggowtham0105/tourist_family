@@ -178,3 +178,32 @@ class StateDetailOut(StateOut):
     destinations: List[DestinationSummaryOut] = Field(default_factory=list)
     popular_attractions: List[AttractionSummaryOut] = Field(default_factory=list)
 
+
+class FamousPlaceHighlightOut(BaseModel):
+    id: str
+    name: str
+    kind: str
+    subtitle: Optional[str] = None
+    description: str
+    district_name: Optional[str] = None
+    state_name: Optional[str] = None
+    state_code: Optional[str] = None
+    destination_slug: Optional[str] = None
+    latitude: Optional[float] = None
+    longitude: Optional[float] = None
+    popularity_score: int = 0
+    is_primary_famous: bool = False
+
+
+class DistrictSpotlightOut(BaseModel):
+    district_name: str
+    district_slug: str
+    local_name: Optional[str] = None
+    tagline: Optional[str] = None
+    state_name: str
+    state_code: Optional[str] = None
+    latitude: Optional[float] = None
+    longitude: Optional[float] = None
+    aliases: List[str] = Field(default_factory=list)
+    famous_places: List[FamousPlaceHighlightOut] = Field(default_factory=list)
+

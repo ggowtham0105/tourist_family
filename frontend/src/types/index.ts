@@ -145,6 +145,35 @@ export interface StateDetail extends StateSummary {
   popular_attractions: Attraction[];
 }
 
+export interface FamousPlaceHighlight {
+  id: string;
+  name: string;
+  kind: 'destination' | 'attraction' | 'district_highlight' | string;
+  subtitle?: string | null;
+  description: string;
+  district_name?: string | null;
+  state_name?: string | null;
+  state_code?: string | null;
+  destination_slug?: string | null;
+  latitude?: number | null;
+  longitude?: number | null;
+  popularity_score: number;
+  is_primary_famous: boolean;
+}
+
+export interface DistrictSpotlight {
+  district_name: string;
+  district_slug: string;
+  local_name?: string | null;
+  tagline?: string | null;
+  state_name: string;
+  state_code?: string | null;
+  latitude?: number | null;
+  longitude?: number | null;
+  aliases: string[];
+  famous_places: FamousPlaceHighlight[];
+}
+
 export interface UserProfile {
   id: string;
   email: string;

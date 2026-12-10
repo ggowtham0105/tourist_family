@@ -26,6 +26,8 @@ from backend.app.schemas.catalog import (
     DestinationDetailOut,
     DestinationSummaryOut,
     DistrictOut,
+    DistrictSpotlightOut,
+    FamousPlaceHighlightOut,
     ReviewOut,
     StateDetailOut,
     StateOut,
@@ -376,4 +378,235 @@ def get_attraction_detail(db: Session, attr_ref: str) -> Optional[AttractionDeta
         images=[AttractionImageOut.model_validate(img) for img in attr.images],
         last_verified_at=attr.last_verified_at,
     )
+
+
+def _highlight_from_destination(
+    d: Destination,
+    district_label: str,
+    is_primary: bool = False,
+) -> FamousPlaceHighlightOut:
+    return FamousPlaceHighlightOut(
+        id=str(d.id),
+        name=d.name,
+        kind="destination",
+        subtitle=f"{district_label} · {d.state.name if d.state else 'India'}",
+        description=d.summary,
+        district_name=district_label,
+        state_name=d.state.name if d.state else None,
+        state_code=d.state.code if d.state else None,
+        destination_slug=d.slug,
+        latitude=d.latitude,
+        longitude=d.longitude,
+        popularity_score=d.popularity_score,
+        is_primary_famous=is_primary,
+    )
+
+
+def _highlight_from_attraction(
+    a: Attraction,
+    d: Destination,
+    district_label: str,
+    is_primary: bool = False,
+) -> FamousPlaceHighlightOut:
+    return FamousPlaceHighlightOut(
+        id=str(a.id),
+        name=a.name,
+        kind="attraction",
+        subtitle=f"Famous attraction in {district_label}",
+        description=a.description,
+        district_name=district_label,
+        state_name=d.state.name if d.state else None,
+        state_code=d.state.code if d.state else None,
+        destination_slug=d.slug,
+        latitude=a.latitude,
+        longitude=a.longitude,
+        popularity_score=max(d.popularity_score - 1, 1),
+        is_primary_famous=is_primary,
+    )
+
+
+def search_district_highlights(db: Session, q: str = "", limit: int = 6) -> List[DistrictSpotlightOut]:
+    """Find districts matching a query and return their famous destinations & attractions."""
+    ql = q.strip().lower()
+    districts = db.scalars(
+        select(District)
+        .options(selectinload(District.state))
+        .where(District.verification_status != "archived")
+        .order_by(District.name.asc())
+    ).all()
+    dests = db.scalars(
+        select(Destination)
+        .options(
+            selectinload(Destination.state),
+            selectinload(Destination.district),
+            selectinload(Destination.city),
+            selectinload(Destination.attractions),
+        )
+        .where(Destination.verification_status == "verified")
+        .order_by(Destination.popularity_score.desc(), Destination.name.asc())
+    ).all()
+
+    by_district_id: dict[uuid.UUID, List[Destination]] = {}
+    for dest in dests:
+        if dest.district_id:
+            by_district_id.setdefault(dest.district_id, []).append(dest)
+
+    scored_spotlights: List[tuple[int, int, DistrictSpotlightOut]] = []
+    seen_keys: set[str] = set()
+
+    def _collect_famous_for_dests(matched_dests: List[Destination], district_label: str) -> List[FamousPlaceHighlightOut]:
+        highlights: List[FamousPlaceHighlightOut] = []
+        seen_names: set[str] = set()
+        for d_idx, dest in enumerate(matched_dests):
+            if dest.latitude is not None and dest.longitude is not None and dest.name.lower() not in seen_names:
+                highlights.append(_highlight_from_destination(dest, district_label, is_primary=(d_idx == 0)))
+                seen_names.add(dest.name.lower())
+            verified_attrs = [
+                a for a in dest.attractions
+                if a.verification_status == "verified" and a.latitude is not None and a.longitude is not None
+            ]
+            for attr in verified_attrs[:4]:
+                if attr.name.lower() not in seen_names:
+                    highlights.append(_highlight_from_attraction(attr, dest, district_label, is_primary=False))
+                    seen_names.add(attr.name.lower())
+        return highlights[:8]
+
+    for dist in districts:
+        aliases = [str(a).lower() for a in (dist.aliases or [])]
+        name_l = dist.name.lower()
+        local_l = (dist.local_name or "").lower()
+        tag_l = (dist.tagline or "").lower()
+        state_name = dist.state.name if dist.state else "India"
+        state_code = dist.state.code if dist.state else None
+
+        linked = list(by_district_id.get(dist.id, []))
+        # Also catch destinations matching one of the district's iconic aliases (e.g., Chengalpattu <-> Mamallapuram)
+        if not linked and aliases:
+            for dest in dests:
+                if dist.state_id == dest.state_id:
+                    dest_text = f"{dest.name} {dest.slug} {dest.city.name if dest.city else ''}".lower()
+                    if any(len(al) >= 4 and al != name_l and al in dest_text for al in aliases):
+                        linked.append(dest)
+
+        match_score = -1
+        if not ql:
+            match_score = 10 if linked else 0
+        elif name_l == ql or dist.slug.lower() == ql or ql in aliases:
+            match_score = 100
+        elif name_l.startswith(ql) or local_l.startswith(ql):
+            match_score = 85
+        elif ql in name_l or ql in local_l or ql in tag_l or any(ql in a for a in aliases):
+            match_score = 70
+        elif any(ql in d.name.lower() or (d.city and ql in d.city.name.lower()) for d in linked):
+            match_score = 60
+
+        if match_score <= 0:
+            continue
+
+        famous = _collect_famous_for_dests(linked, dist.name)
+        if not famous and dist.latitude is not None and dist.longitude is not None:
+            famous.append(
+                FamousPlaceHighlightOut(
+                    id=f"district-{dist.slug}",
+                    name=dist.tagline.split("&")[0].strip() if dist.tagline else f"{dist.name} Signature Spot",
+                    kind="district_highlight",
+                    subtitle=f"Famous highlight in {dist.name} District · {state_name}",
+                    description=dist.tagline or f"Featured travel landmark in {dist.name} District, {state_name}.",
+                    district_name=dist.name,
+                    state_name=state_name,
+                    state_code=state_code,
+                    destination_slug=None,
+                    latitude=dist.latitude,
+                    longitude=dist.longitude,
+                    popularity_score=75,
+                    is_primary_famous=True,
+                )
+            )
+            # Also surface up to 2 nearest verified destinations within 85km
+            nearby_candidates = []
+            for dest in dests:
+                if dest.latitude is not None and dest.longitude is not None:
+                    km = haversine_km(dist.latitude, dist.longitude, dest.latitude, dest.longitude)
+                    if km <= 85.0:
+                        nearby_candidates.append((km, dest))
+            nearby_candidates.sort(key=lambda x: x[0])
+            for km, nd in nearby_candidates[:2]:
+                item = _highlight_from_destination(nd, nd.district.name if nd.district else dist.name, is_primary=False)
+                item.subtitle = f"~{round(km)} km from {dist.name} · {nd.state.name if nd.state else state_name}"
+                famous.append(item)
+
+        if not famous:
+            continue
+
+        key = f"{state_code or state_name}:{dist.slug}".lower()
+        seen_keys.add(key)
+        top_pop = max((f.popularity_score for f in famous), default=0)
+        scored_spotlights.append(
+            (
+                match_score,
+                top_pop,
+                DistrictSpotlightOut(
+                    district_name=dist.name,
+                    district_slug=dist.slug,
+                    local_name=dist.local_name,
+                    tagline=dist.tagline,
+                    state_name=state_name,
+                    state_code=state_code,
+                    latitude=dist.latitude or famous[0].latitude,
+                    longitude=dist.longitude or famous[0].longitude,
+                    aliases=dist.aliases or [],
+                    famous_places=famous,
+                ),
+            )
+        )
+
+    # Also match destinations whose district/city wasn't covered above (for states without separate District rows)
+    for dest in dests:
+        d_name = dest.district.name if dest.district else (dest.city.name if dest.city else dest.name)
+        d_slug = dest.district.slug if dest.district else dest.slug
+        st_name = dest.state.name if dest.state else "India"
+        st_code = dest.state.code if dest.state else None
+        key = f"{st_code or st_name}:{d_slug}".lower()
+        if key in seen_keys:
+            continue
+
+        city_l = dest.city.name.lower() if dest.city else ""
+        dest_l = dest.name.lower()
+        dist_l = d_name.lower()
+        if not ql:
+            m_score = 50
+        elif dist_l == ql or city_l == ql:
+            m_score = 95
+        elif dist_l.startswith(ql) or city_l.startswith(ql) or dest_l.startswith(ql):
+            m_score = 80
+        elif ql in dist_l or ql in city_l or ql in dest_l or ql in st_name.lower():
+            m_score = 65
+        else:
+            continue
+
+        famous = _collect_famous_for_dests([dest], d_name)
+        if not famous:
+            continue
+        seen_keys.add(key)
+        scored_spotlights.append(
+            (
+                m_score,
+                dest.popularity_score,
+                DistrictSpotlightOut(
+                    district_name=d_name,
+                    district_slug=d_slug,
+                    local_name=dest.local_name,
+                    tagline=dest.summary,
+                    state_name=st_name,
+                    state_code=st_code,
+                    latitude=dest.latitude,
+                    longitude=dest.longitude,
+                    aliases=[],
+                    famous_places=famous,
+                ),
+            )
+        )
+
+    scored_spotlights.sort(key=lambda item: (-item[0], -item[1], item[2].district_name.lower()))
+    return [item[2] for item in scored_spotlights[:limit]]
 

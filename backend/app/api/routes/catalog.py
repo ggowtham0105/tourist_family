@@ -14,6 +14,7 @@ from backend.app.schemas.catalog import (
     CategoryOut,
     DestinationDetailOut,
     DistrictOut,
+    DistrictSpotlightOut,
     ReviewCreateIn,
     ReviewOut,
     StateDetailOut,
@@ -43,6 +44,16 @@ def get_state_detail(state_id: str, db: Session = Depends(get_db)):
     if not detail:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=f"State '{state_id}' not found.")
     return detail
+
+
+@router.get("/districts/highlights", response_model=List[DistrictSpotlightOut])
+def get_district_highlights(
+    q: str = Query(default="", max_length=100),
+    limit: int = Query(default=6, ge=1, le=20),
+    db: Session = Depends(get_db),
+):
+    """Search districts across India and return famous destinations & attractions to highlight."""
+    return catalog_service.search_district_highlights(db, q=q, limit=limit)
 
 
 @router.get("/districts/{state_id}", response_model=List[DistrictOut])
