@@ -11,6 +11,16 @@ ROOT_DIR = Path(__file__).resolve().parents[3]
 DEFAULT_SQLITE_PATH = ROOT_DIR / "backend" / "yatraverse.db"
 
 
+def normalize_database_url(raw_url: str) -> str:
+    """Ensure Supabase/Render postgres URLs use the installed psycopg v3 SQLAlchemy driver."""
+    url = raw_url.strip()
+    if url.startswith("postgres://"):
+        return "postgresql+psycopg://" + url[len("postgres://") :]
+    if url.startswith("postgresql://"):
+        return "postgresql+psycopg://" + url[len("postgresql://") :]
+    return url
+
+
 class Settings(BaseSettings):
     """Centralized configuration for YatraVerse AI FastAPI backend."""
 
@@ -57,7 +67,7 @@ class Settings(BaseSettings):
     @property
     def resolved_database_url(self) -> str:
         if self.database_url.strip():
-            return self.database_url.strip()
+            return normalize_database_url(self.database_url)
         return f"sqlite:///{DEFAULT_SQLITE_PATH.as_posix()}"
 
     @property

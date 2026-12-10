@@ -4,7 +4,7 @@ from collections.abc import Generator
 from sqlalchemy import create_engine, event
 from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
 
-from backend.app.core.config import get_settings
+from backend.app.core.config import get_settings, normalize_database_url
 
 
 class Base(DeclarativeBase):
@@ -13,7 +13,7 @@ class Base(DeclarativeBase):
 
 def build_engine(database_url: str | None = None):
     """Create SQLAlchemy engine with dialect-appropriate pooling and PRAGMAs."""
-    url = database_url or get_settings().resolved_database_url
+    url = normalize_database_url(database_url) if database_url else get_settings().resolved_database_url
     connect_args = {}
     if url.startswith("sqlite"):
         connect_args["check_same_thread"] = False

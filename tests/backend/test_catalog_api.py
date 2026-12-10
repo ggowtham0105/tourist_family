@@ -47,3 +47,12 @@ def test_missing_destination_returns_404(client):
     res = client.get("/api/destinations/non-existent-place-xyz")
     assert res.status_code == 404
 
+
+def test_normalize_supabase_postgres_urls_to_psycopg():
+    from backend.app.core.config import normalize_database_url
+
+    assert normalize_database_url("postgres://u:p@host:5432/db") == "postgresql+psycopg://u:p@host:5432/db"
+    assert normalize_database_url("postgresql://u:p@host:5432/db") == "postgresql+psycopg://u:p@host:5432/db"
+    assert normalize_database_url("postgresql+psycopg://u:p@host:5432/db") == "postgresql+psycopg://u:p@host:5432/db"
+    assert normalize_database_url("sqlite:///./local.db") == "sqlite:///./local.db"
+
