@@ -14,10 +14,28 @@ ROOT_DIR = Path(__file__).resolve().parents[1]
 if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
+from backend.app.core.config import get_settings
 from backend.app.core.database import build_engine, get_db, init_db
 from backend.app.core.security import hash_password
 from backend.app.main import app
 from backend.app.models.entities import UserProfile
+
+
+@pytest.fixture(autouse=True)
+def _isolate_external_api_keys(monkeypatch):
+    """Ensure automated unit/integration tests stay offline and deterministic even when .env has live keys."""
+    settings = get_settings()
+    for field in (
+        "google_maps_api_key",
+        "openai_api_key",
+        "gemini_api_key",
+        "anthropic_api_key",
+        "crewai_url",
+        "crewai_bearer_token",
+        "webhook_url",
+        "bearer_token",
+    ):
+        monkeypatch.setattr(settings, field, "")
 
 
 @pytest.fixture(scope="session")

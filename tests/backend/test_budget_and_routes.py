@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import httpx
+from backend.app.core.config import get_settings
 
 
 def test_deterministic_budget_calculator_and_group_splitting(client):
@@ -71,7 +72,8 @@ def test_deterministic_budget_calculator_and_group_splitting(client):
     assert settlements["Divya"]["net_balance_inr"] == -1000.0
 
 
-def test_route_computation_without_api_key_never_fakes_road_durations(client):
+def test_route_computation_without_api_key_never_fakes_road_durations(client, monkeypatch):
+    monkeypatch.setattr(get_settings(), "google_maps_api_key", "")
     res = client.post(
         "/api/routes/compute",
         json={
