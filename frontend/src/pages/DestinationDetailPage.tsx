@@ -126,9 +126,34 @@ export function DestinationDetailPage() {
 
   return (
     <div className="mx-auto max-w-7xl space-y-10 px-4 py-8 sm:px-6">
+      {/* Hierarchical Breadcrumb */}
+      <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-xs text-[#777F79]">
+        <Link to="/" className="hover:text-[#153D32]">India</Link>
+        <span>/</span>
+        <Link to="/explore" className="hover:text-[#153D32]">Explore</Link>
+        {detail.state_name && (
+          <>
+            <span>/</span>
+            <Link to={`/states/${detail.state_slug || encodeURIComponent(detail.state_name)}`} className="hover:text-[#153D32]">
+              {detail.state_name}
+            </Link>
+          </>
+        )}
+        {detail.district_name && (
+          <>
+            <span>/</span>
+            <Link to={`/district/${encodeURIComponent(detail.district_name.toLowerCase().replace(/\s+/g, '-'))}`} className="hover:text-[#153D32]">
+              {detail.district_name}
+            </Link>
+          </>
+        )}
+        <span>/</span>
+        <span className="font-semibold text-[#102C25]">{detail.name}</span>
+      </nav>
+
       {/* Hero & Core Facts */}
-      <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
-        <div className="relative h-64 bg-slate-200 sm:h-80">
+      <div className="overflow-hidden rounded-3xl border border-[#E8E6DF] bg-white shadow-sm">
+        <div className="relative h-64 bg-[#F7F5EF] sm:h-80">
           <img
             src={detail.hero_image_url || FALLBACK_CARD_IMAGE}
             alt={detail.name}
@@ -137,16 +162,16 @@ export function DestinationDetailPage() {
             }}
             className="h-full w-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#101B35]/90 via-[#101B35]/30 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#102C25]/92 via-[#102C25]/35 to-transparent" />
           <div className="absolute bottom-5 left-6 right-6 text-white">
             <div className="flex flex-wrap items-center gap-2">
-              <Badge tone="teal">{detail.state_name}</Badge>
-              {detail.category_name && <Badge tone="ocean">{detail.category_name}</Badge>}
+              <Badge tone="gold">{detail.state_name}</Badge>
+              {detail.category_name && <Badge tone="forest" className="bg-white/90 text-[#102C25]">{detail.category_name}</Badge>}
               <Badge tone="navy" className="bg-white/20 text-white">
-                <ShieldCheck className="h-3.5 w-3.5 text-[#18A999]" /> {detail.verification_status}
+                <ShieldCheck className="h-3.5 w-3.5 text-[#D5A65B]" /> {detail.verification_status}
               </Badge>
             </div>
-            <h1 className="mt-2 text-3xl font-extrabold sm:text-4xl">{detail.name}</h1>
+            <h1 className="heading-section mt-2 font-bold text-white">{detail.name}</h1>
             {detail.local_name && <p className="text-sm text-slate-200">{detail.local_name}</p>}
           </div>
           {detail.image_attribution && (
@@ -266,9 +291,9 @@ export function DestinationDetailPage() {
               </div>
               <p className="mt-2 text-sm text-slate-700">{attr.description}</p>
 
-              <div className="mt-3 grid gap-2 rounded-xl bg-[#FAF8F2] p-3 text-xs text-slate-600 sm:grid-cols-2">
-                <div><strong>Hours:</strong> {attr.visiting_hours || 'Verify locally before visiting'}</div>
-                <div><strong>Entry Fee:</strong> {attr.entry_fee_info || 'Not verified — check official counter'}</div>
+              <div className="mt-3 grid gap-2 rounded-xl bg-[#F7F5EF] p-3 text-xs text-[#222B29] sm:grid-cols-2">
+                <div><strong>Hours:</strong> {attr.visiting_hours || 'Information not available'}</div>
+                <div><strong>Entry Fee:</strong> {attr.entry_fee_info || 'Information not available'}</div>
               </div>
               {attr.tips && (
                 <div className="mt-3 flex items-start gap-2 rounded-xl bg-amber-50 p-3 text-xs text-amber-900">

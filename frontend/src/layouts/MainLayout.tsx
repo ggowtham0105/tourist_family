@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
+import React, { useEffect, useState } from 'react';
+import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import {
   Compass,
   Map as MapIcon,
@@ -12,75 +12,114 @@ import {
   User,
   ShieldCheck,
   LogOut,
+  Info,
 } from 'lucide-react';
 import { BrandLogo } from '../components/BrandLogo';
 import { useAuth } from '../context/AuthContext';
 
 const NAV_ITEMS = [
+  { to: '/', label: 'Home', icon: Compass, end: true },
   { to: '/explore', label: 'Explore India', icon: Compass },
   { to: '/planner', label: 'AI Planner', icon: Sparkles },
   { to: '/map', label: 'Travel Map', icon: MapIcon },
   { to: '/budget', label: 'Budget', icon: Wallet },
-  { to: '/local-discovery', label: 'Nearby Services', icon: MapPin },
-  { to: '/assistant', label: 'AI Assistant', icon: Bot },
+  { to: '/local-discovery', label: 'Nearby', icon: MapPin },
+  { to: '/assistant', label: 'Assistant', icon: Bot },
+  { to: '/about', label: 'About Us', icon: Info },
 ];
 
 export function MainLayout() {
   const { user, logout } = useAuth();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const navigate = useNavigate();
+  const location = useLocation();
+
+  const isHomeHero = location.pathname === '/';
+  const transparentTop = isHomeHero && !scrolled && !mobileOpen;
+
+  useEffect(() => {
+    const onScroll = () => {
+      setScrolled(window.scrollY > 40);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#FAF8F2] text-[#101B35]">
-      <header className="no-print sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
-          <Link to="/" className="flex items-center gap-2.5">
-            <BrandLogo size="md" />
+    <div className="flex min-h-screen flex-col bg-[#F7F5EF] text-[#222B29]">
+      <header
+        className={`no-print ${isHomeHero ? 'fixed inset-x-0 top-0' : 'sticky top-0'} z-40 transition-all duration-300 ${
+          transparentTop
+            ? 'border-b border-white/15 bg-gradient-to-b from-[#102C25]/85 to-transparent text-white'
+            : 'border-b border-[#E8E6DF] bg-white/95 text-[#222B29] shadow-[0_2px_18px_rgba(16,44,37,0.06)] backdrop-blur-md'
+        }`}
+      >
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
+          <Link to="/" className="flex shrink-0 items-center gap-2.5">
+            <BrandLogo size="md" variant={transparentTop ? 'dark' : 'light'} />
             <div>
-              <span className="block text-lg font-extrabold tracking-tight text-[#101B35]">
-                YatraVerse <span className="text-[#246BCE]">AI</span>
+              <span
+                className={`font-editorial block text-lg font-bold tracking-tight ${
+                  transparentTop ? 'text-white' : 'text-[#102C25]'
+                }`}
+              >
+                YatraVerse <span className="text-[#D5A65B]">AI</span>
               </span>
-              <span className="block text-[11px] font-medium text-slate-500">
-                Explore India. Plan Intelligently.
+              <span
+                className={`block text-[11px] font-medium ${
+                  transparentTop ? 'text-white/80' : 'text-[#777F79]'
+                }`}
+              >
+                Tourist Family · Travel Your Way
               </span>
             </div>
           </Link>
 
-          <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary Navigation">
-            {NAV_ITEMS.map(({ to, label, icon: Icon }) => (
+          <nav className="hidden items-center gap-0.5 lg:flex" aria-label="Primary Navigation">
+            {NAV_ITEMS.map(({ to, label, end }) => (
               <NavLink
                 key={to}
                 to={to}
+                end={end}
                 className={({ isActive }) =>
-                  `inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-semibold transition-colors ${
-                    isActive
-                      ? 'bg-[#246BCE]/10 text-[#246BCE]'
-                      : 'text-slate-600 hover:bg-slate-100 hover:text-[#101B35]'
+                  `relative rounded-xl px-2.5 py-2 text-[13px] font-medium transition-colors ${
+                    transparentTop
+                      ? isActive
+                        ? 'bg-white/15 text-[#D5A65B]'
+                        : 'text-white/90 hover:bg-white/10 hover:text-white'
+                      : isActive
+                        ? 'bg-[#153D32]/10 font-semibold text-[#153D32]'
+                        : 'text-[#222B29]/80 hover:bg-[#F7F5EF] hover:text-[#153D32]'
                   }`
                 }
               >
-                <Icon className="h-4 w-4" />
-                <span>{label}</span>
+                {label}
               </NavLink>
             ))}
           </nav>
 
-          <div className="hidden items-center gap-2 lg:flex">
+          <div className="hidden shrink-0 items-center gap-2 lg:flex">
             {user ? (
               <>
                 <Link
                   to="/dashboard"
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-[#101B35] hover:border-[#246BCE]"
+                  className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold transition ${
+                    transparentTop
+                      ? 'border-white/30 bg-white/10 text-white hover:bg-white/20'
+                      : 'border-[#E8E6DF] bg-white text-[#102C25] hover:border-[#153D32]'
+                  }`}
                 >
-                  <User className="h-4 w-4 text-[#246BCE]" />
-                  <span>{user.full_name.split(' ')[0]}</span>
+                  <User className="h-3.5 w-3.5 text-[#D5A65B]" />
+                  <span>My Trips ({user.full_name.split(' ')[0]})</span>
                 </Link>
                 {user.role === 'admin' && (
                   <Link
                     to="/admin"
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-[#101B35] px-3 py-2 text-sm font-semibold text-white hover:bg-[#1a2b52]"
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-[#153D32] px-3 py-2 text-xs font-semibold text-white hover:bg-[#102C25]"
                   >
-                    <ShieldCheck className="h-4 w-4 text-[#18A999]" />
+                    <ShieldCheck className="h-3.5 w-3.5 text-[#D5A65B]" />
                     <span>Admin</span>
                   </Link>
                 )}
@@ -90,7 +129,9 @@ export function MainLayout() {
                     logout();
                     navigate('/');
                   }}
-                  className="rounded-xl p-2 text-slate-500 hover:bg-slate-100 hover:text-rose-600"
+                  className={`rounded-xl p-2 transition ${
+                    transparentTop ? 'text-white/80 hover:bg-white/15' : 'text-[#777F79] hover:bg-[#F7F5EF] hover:text-rose-600'
+                  }`}
                   title="Sign out"
                   aria-label="Sign out"
                 >
@@ -100,9 +141,13 @@ export function MainLayout() {
             ) : (
               <Link
                 to="/login"
-                className="inline-flex items-center gap-1.5 rounded-xl bg-[#101B35] px-4 py-2 text-sm font-semibold text-white hover:bg-[#1c2e59]"
+                className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-semibold transition ${
+                  transparentTop
+                    ? 'bg-[#D5A65B] text-[#102C25] hover:bg-[#e1b76f]'
+                    : 'bg-[#153D32] text-white hover:bg-[#102C25]'
+                }`}
               >
-                <User className="h-4 w-4" />
+                <User className="h-3.5 w-3.5" />
                 <span>Sign In</span>
               </Link>
             )}
@@ -110,25 +155,29 @@ export function MainLayout() {
 
           <button
             type="button"
-            className="rounded-xl p-2 text-[#101B35] hover:bg-slate-100 lg:hidden"
+            className={`rounded-xl p-2 lg:hidden ${
+              transparentTop ? 'text-white hover:bg-white/15' : 'text-[#102C25] hover:bg-[#F7F5EF]'
+            }`}
             onClick={() => setMobileOpen((v) => !v)}
             aria-label="Toggle navigation menu"
+            aria-expanded={mobileOpen}
           >
             {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </button>
         </div>
 
         {mobileOpen && (
-          <div className="border-t border-slate-100 bg-white px-4 py-3 lg:hidden">
+          <div className="border-t border-[#E8E6DF] bg-white px-4 py-3 text-[#222B29] lg:hidden">
             <div className="flex flex-col gap-1">
-              {NAV_ITEMS.map(({ to, label, icon: Icon }) => (
+              {NAV_ITEMS.map(({ to, label, icon: Icon, end }) => (
                 <NavLink
                   key={to}
                   to={to}
+                  end={end}
                   onClick={() => setMobileOpen(false)}
                   className={({ isActive }) =>
                     `flex items-center gap-2 rounded-xl px-3 py-2.5 text-sm font-semibold ${
-                      isActive ? 'bg-[#246BCE]/10 text-[#246BCE]' : 'text-slate-700'
+                      isActive ? 'bg-[#153D32]/10 text-[#153D32]' : 'text-[#222B29]'
                     }`
                   }
                 >
@@ -136,21 +185,21 @@ export function MainLayout() {
                   <span>{label}</span>
                 </NavLink>
               ))}
-              <div className="mt-2 flex flex-wrap gap-2 border-t border-slate-100 pt-2">
+              <div className="mt-2 flex flex-wrap gap-2 border-t border-[#E8E6DF] pt-2">
                 {user ? (
                   <>
                     <Link
                       to="/dashboard"
                       onClick={() => setMobileOpen(false)}
-                      className="rounded-xl border border-slate-200 px-3 py-2 text-sm font-semibold"
+                      className="rounded-xl border border-[#E8E6DF] px-3 py-2 text-sm font-semibold"
                     >
-                      Dashboard
+                      My Trips
                     </Link>
                     {user.role === 'admin' && (
                       <Link
                         to="/admin"
                         onClick={() => setMobileOpen(false)}
-                        className="rounded-xl bg-[#101B35] px-3 py-2 text-sm font-semibold text-white"
+                        className="rounded-xl bg-[#153D32] px-3 py-2 text-sm font-semibold text-white"
                       >
                         Admin Console
                       </Link>
@@ -170,7 +219,7 @@ export function MainLayout() {
                   <Link
                     to="/login"
                     onClick={() => setMobileOpen(false)}
-                    className="rounded-xl bg-[#246BCE] px-4 py-2 text-sm font-semibold text-white"
+                    className="rounded-xl bg-[#153D32] px-4 py-2 text-sm font-semibold text-white"
                   >
                     Sign In / Register
                   </Link>
@@ -185,40 +234,52 @@ export function MainLayout() {
         <Outlet />
       </main>
 
-      <footer className="no-print border-t border-slate-200 bg-[#101B35] text-slate-300">
-        <div className="mx-auto grid max-w-7xl gap-8 px-4 py-12 sm:grid-cols-2 sm:px-6 lg:grid-cols-4">
+      <footer className="no-print border-t border-[#153D32] bg-[#102C25] text-slate-300">
+        <div className="mx-auto grid max-w-7xl gap-8 px-4 py-14 sm:grid-cols-2 sm:px-6 lg:grid-cols-4">
           <div>
-            <div className="flex items-center gap-2.5 text-lg font-extrabold text-white">
+            <div className="flex items-center gap-2.5 text-lg font-bold text-white">
               <BrandLogo size="sm" variant="dark" />
-              <span>YatraVerse AI</span>
+              <span className="font-editorial">YatraVerse AI</span>
             </div>
-            <p className="mt-2 text-sm leading-relaxed text-slate-400">
-              Explore India. Plan Intelligently. Travel Freely. Evolved from Namma TN Guide into an India-wide verified travel platform across 28 States & 8 Union Territories.
+            <p className="mt-1 text-xs font-medium text-[#D5A65B]">
+              Tourist Family · Discover India. Create Memories. Travel Your Way.
+            </p>
+            <p className="mt-3 text-sm leading-relaxed text-slate-300/85">
+              India-wide verified travel discovery &amp; AI trip planning across all 28 States &amp; 8 Union Territories, preserving all 38 Tamil Nadu districts.
             </p>
           </div>
           <div>
-            <h4 className="text-xs font-bold uppercase tracking-wider text-white">Discover</h4>
+            <h4 className="text-xs font-bold uppercase tracking-[0.14em] text-[#D5A65B]">Explore Destinations</h4>
             <ul className="mt-3 space-y-2 text-sm">
-              <li><Link to="/explore" className="hover:text-[#18A999]">Explore All 36 States & UTs</Link></li>
-              <li><Link to="/states/tamil-nadu" className="hover:text-[#18A999]">Tamil Nadu (38 Districts)</Link></li>
-              <li><Link to="/states/kerala" className="hover:text-[#18A999]">Kerala Backwaters & Hills</Link></li>
-              <li><Link to="/states/rajasthan" className="hover:text-[#18A999]">Rajasthan Heritage Forts</Link></li>
+              <li><Link to="/explore" className="hover:text-white">All 36 States &amp; Union Territories</Link></li>
+              <li><Link to="/states/tamil-nadu" className="hover:text-white">Tamil Nadu (38 Districts)</Link></li>
+              <li><Link to="/states/kerala" className="hover:text-white">Kerala Highlands &amp; Backwaters</Link></li>
+              <li><Link to="/states/rajasthan" className="hover:text-white">Rajasthan Royal Heritage</Link></li>
+              <li><Link to="/states/ladakh" className="hover:text-white">Ladakh High Passes</Link></li>
             </ul>
           </div>
           <div>
-            <h4 className="text-xs font-bold uppercase tracking-wider text-white">Smart Tools</h4>
+            <h4 className="text-xs font-bold uppercase tracking-[0.14em] text-[#D5A65B]">Platform &amp; Tools</h4>
             <ul className="mt-3 space-y-2 text-sm">
-              <li><Link to="/planner" className="hover:text-[#18A999]">AI Trip Planner</Link></li>
-              <li><Link to="/map" className="hover:text-[#18A999]">Interactive Route Map</Link></li>
-              <li><Link to="/budget" className="hover:text-[#18A999]">Travel Budget Manager</Link></li>
-              <li><Link to="/local-discovery" className="hover:text-[#18A999]">Nearby Hotels, EV & Hospitals</Link></li>
-              <li><Link to="/assistant" className="hover:text-[#18A999]">AI Travel Assistant (EN / தமிழ்)</Link></li>
+              <li><Link to="/planner" className="hover:text-white">AI Trip Planner</Link></li>
+              <li><Link to="/map" className="hover:text-white">Interactive India Map</Link></li>
+              <li><Link to="/budget" className="hover:text-white">Travel Budget Manager</Link></li>
+              <li><Link to="/local-discovery" className="hover:text-white">Nearby Hotels, EV &amp; Hospitals</Link></li>
+              <li><Link to="/assistant" className="hover:text-white">AI Assistant (English &amp; தமிழ்)</Link></li>
             </ul>
           </div>
           <div>
-            <h4 className="text-xs font-bold uppercase tracking-wider text-white">Transparency</h4>
-            <p className="mt-3 text-xs leading-relaxed text-slate-400">
-              Destinations are grounded in verified database records & official tourism advisories. Map tiles © OpenStreetMap contributors; optional Google Maps Platform integration via API configuration.
+            <h4 className="text-xs font-bold uppercase tracking-[0.14em] text-[#D5A65B]">Trust &amp; Legal</h4>
+            <p className="mt-3 text-xs leading-relaxed text-slate-300/85">
+              Destinations are grounded in verified database records &amp; Wikimedia Commons attributions. Map tiles © OpenStreetMap contributors.
+            </p>
+            <ul className="mt-3 space-y-1.5 text-xs">
+              <li><Link to="/about" className="hover:text-white">About YatraVerse AI &amp; Contact</Link></li>
+              <li><Link to="/about#privacy" className="hover:text-white">Privacy Policy</Link></li>
+              <li><Link to="/about#terms" className="hover:text-white">Terms &amp; Data Attribution</Link></li>
+            </ul>
+            <p className="mt-4 text-[11px] text-slate-400">
+              © {new Date().getFullYear()} YatraVerse AI · Tourist Family.
             </p>
           </div>
         </div>
@@ -226,4 +287,3 @@ export function MainLayout() {
     </div>
   );
 }
-

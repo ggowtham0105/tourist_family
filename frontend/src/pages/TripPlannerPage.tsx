@@ -10,6 +10,8 @@ import {
   Save,
   Share2,
   Copy,
+  Download,
+  FileText,
   Printer,
   QrCode,
   AlertTriangle,
@@ -68,11 +70,13 @@ export function TripPlannerPage() {
   });
   const [adults, setAdults] = useState(2);
   const [children, setChildren] = useState(0);
+  const [travelGroup, setTravelGroup] = useState<'family' | 'friends' | 'solo' | 'couple'>('family');
+  const [hoursPerDay, setHoursPerDay] = useState(8);
   const [totalBudget, setTotalBudget] = useState('');
   const [budgetTier, setBudgetTier] = useState<'budget' | 'moderate' | 'luxury'>('moderate');
   const [transportMode, setTransportMode] = useState('car');
   const [accommodationPref, setAccommodationPref] = useState('midrange_hotel');
-  const [interests, setInterests] = useState<string[]>(['history', 'temples', 'food']);
+  const [interests, setInterests] = useState<string[]>(['history', 'temples', 'food', 'family']);
   const [language, setLanguage] = useState<'en' | 'ta'>('en');
 
   const [generating, setGenerating] = useState(false);
@@ -133,19 +137,24 @@ export function TripPlannerPage() {
     }, 900);
 
     try {
+      const mergedInterests =
+        travelGroup === 'family' && !interests.includes('family')
+          ? [...interests, 'family']
+          : interests;
       const res = await api.generateTrip({
         starting_location: startingLocation,
         destination: destinationInput,
         start_date: startDate,
         end_date: endDate,
-        adults,
-        children,
+        adults: travelGroup === 'solo' ? 1 : adults,
+        children: travelGroup === 'solo' ? 0 : children,
         total_budget: totalBudget ? Number(totalBudget) : null,
         budget_tier: budgetTier,
         transport_mode: transportMode,
         accommodation_preference: accommodationPref,
-        travel_interests: interests,
+        travel_interests: mergedInterests,
         preferred_language: language,
+        available_hours_per_day: hoursPerDay,
       });
       setStageIdx(6);
       setPlan(res.trip);
@@ -268,6 +277,64 @@ export function TripPlannerPage() {
     notify('Shareable trip link copied!', 'success');
   };
 
+  const buildItineraryMarkdown = (trip: TravelPlan): string => {
+    const lines: string[] = [
+      `# ${trip.title}`,
+      '',
+      `- **From:** ${trip.starting_location}`,
+      `- **Dates:** ${trip.start_date} to ${trip.end_date} (${trip.duration_days} days)`,
+      `- **Travelers:** ${trip.adults} Adults${trip.children ? `, ${trip.children} Children` : ''}`,
+      `- **Transport:** ${trip.transport_mode.replace('_', ' ')} | **Budget Tier:** ${trip.budget_tier}`,
+      `- **Share Link:** ${shareUrl}`,
+      '',
+    ];
+    if (trip.why_this_route) {
+      lines.push(`## Route & Pacing Rationale`, '', trip.why_this_route, '');
+    }
+    if (trip.estimated_budget_json?.categories) {
+      lines.push(`## Estimated Budget Breakdown (INR)`);
+      Object.entries(trip.estimated_budget_json.categories).forEach(([cat, val]) => {
+        lines.push(`- **${cat.replace('_', ' ')}:** ${formatINR(val)}`);
+      });
+      lines.push(`- **Estimated Total:** ${formatINR(trip.estimated_budget_json.total_inr)}`, '');
+    }
+    trip.days.forEach((day) => {
+      lines.push(`## Day ${day.day_number}${day.theme ? ` — ${day.theme}` : ''}${day.trip_date ? ` (${day.trip_date})` : ''}`);
+      day.stops.forEach((stop) => {
+        lines.push(
+          `- **${stop.time_slot.toUpperCase()} · ${stop.title}** (${stop.duration_minutes || 60} mins)${stop.description ? `: ${stop.description}` : ''}`
+        );
+      });
+      lines.push('');
+    });
+    if (trip.warnings?.length) {
+      lines.push(`## Travel Notices & Advisories`);
+      trip.warnings.forEach((w) => lines.push(`- ${w}`));
+    }
+    return lines.join('\n');
+  };
+
+  const handleCopyMarkdown = async () => {
+    if (!plan) return;
+    await navigator.clipboard.writeText(buildItineraryMarkdown(plan));
+    notify('Formatted Markdown itinerary copied to clipboard!', 'success');
+  };
+
+  const handleDownloadMarkdown = () => {
+    if (!plan) return;
+    const md = buildItineraryMarkdown(plan);
+    const blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${(plan.share_slug || 'yatraverse-itinerary').replace(/[^a-z0-9-_]/gi, '_')}.md`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    notify('Markdown itinerary downloaded (.md)!', 'success');
+  };
+
   const handleShareNative = async () => {
     if (navigator.share) {
       try {
@@ -352,7 +419,30 @@ export function TripPlannerPage() {
             </div>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div>
+              <label className="text-xs font-bold text-slate-600">Travel Group</label>
+              <select
+                value={travelGroup}
+                onChange={(e) => {
+                  const grp = e.target.value as 'family' | 'friends' | 'solo' | 'couple';
+                  setTravelGroup(grp);
+                  if (grp === 'solo') {
+                    setAdults(1);
+                    setChildren(0);
+                  } else if (grp === 'couple') {
+                    setAdults(2);
+                    setChildren(0);
+                  }
+                }}
+                className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"
+              >
+                <option value="family">Family</option>
+                <option value="couple">Couple</option>
+                <option value="friends">Friends</option>
+                <option value="solo">Solo</option>
+              </select>
+            </div>
             <div>
               <label className="text-xs font-bold text-slate-600">Adults</label>
               <input
@@ -375,6 +465,21 @@ export function TripPlannerPage() {
                 className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"
               />
             </div>
+            <div>
+              <label className="text-xs font-bold text-slate-600">Daily Hours ({hoursPerDay}h)</label>
+              <input
+                type="number"
+                min={2}
+                max={16}
+                step={1}
+                value={hoursPerDay}
+                onChange={(e) => setHoursPerDay(Math.min(16, Math.max(2, Number(e.target.value))))}
+                className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"
+              />
+            </div>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-3">
             <div>
               <label className="text-xs font-bold text-slate-600">Total Target Budget (INR, Optional)</label>
               <input
@@ -555,6 +660,12 @@ export function TripPlannerPage() {
                 </Button>
                 <Button size="sm" variant="outline" onClick={handleCopyShare}>
                   <Copy className="h-4 w-4" /> Copy Link
+                </Button>
+                <Button size="sm" variant="outline" onClick={handleCopyMarkdown}>
+                  <FileText className="h-4 w-4" /> Copy Itinerary
+                </Button>
+                <Button size="sm" variant="outline" onClick={handleDownloadMarkdown}>
+                  <Download className="h-4 w-4" /> Download .md
                 </Button>
                 <Button size="sm" variant="outline" onClick={() => setQrOpen(true)}>
                   <QrCode className="h-4 w-4" /> QR

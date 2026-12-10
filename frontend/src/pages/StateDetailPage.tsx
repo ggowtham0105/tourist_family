@@ -79,18 +79,27 @@ export function StateDetailPage() {
   return (
     <div>
       {/* Hero Banner */}
-      <section className="relative bg-[#101B35] text-white">
+      <section className="relative bg-[#102C25] text-white">
         <div
-          className="absolute inset-0 bg-cover bg-center opacity-35"
+          className="absolute inset-0 bg-cover bg-center opacity-40"
           style={{ backgroundImage: `url('${stateData.hero_image_url || FALLBACK_CARD_IMAGE}')` }}
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#101B35] via-[#101B35]/75 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#102C25] via-[#102C25]/75 to-transparent" />
         <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6">
-          <div className="flex flex-wrap items-center gap-2">
-            <Badge tone="teal">{stateData.territory_type === 'union_territory' ? 'Union Territory' : 'Indian State'} · {stateData.region} India</Badge>
-            <Badge tone="ocean" className="bg-white/15 text-white">Capital: {stateData.capital}</Badge>
+          <div className="mb-4 flex flex-wrap items-center gap-1.5 text-xs text-slate-300">
+            <Link to="/" className="hover:text-[#D5A65B]">India</Link>
+            <span>/</span>
+            <Link to="/explore" className="hover:text-[#D5A65B]">Explore India</Link>
+            <span>/</span>
+            <span className="font-semibold text-white">{stateData.name}</span>
           </div>
-          <h1 className="mt-3 text-4xl font-extrabold sm:text-5xl">
+          <div className="flex flex-wrap items-center gap-2">
+            <Badge tone="gold" className="bg-[#D5A65B]/20 text-[#f2d08f]">
+              {stateData.territory_type === 'union_territory' ? 'Union Territory' : 'Indian State'} · {stateData.region} India
+            </Badge>
+            <Badge tone="slate" className="border-white/20 bg-white/15 text-white">Capital: {stateData.capital}</Badge>
+          </div>
+          <h1 className="heading-section mt-3 font-bold text-white">
             {stateData.name} {stateData.local_name ? <span className="font-normal text-slate-300">({stateData.local_name})</span> : null}
           </h1>
           {stateData.tagline && <p className="mt-2 max-w-3xl text-lg text-slate-200">{stateData.tagline}</p>}
@@ -194,14 +203,14 @@ export function StateDetailPage() {
               {stateData.districts.map((dist) => (
                 <Link
                   key={dist.id}
-                  to={`/explore?state=${encodeURIComponent(stateData.slug)}&district=${encodeURIComponent(dist.slug)}`}
-                  className="rounded-xl border border-slate-200 bg-white p-3.5 transition hover:border-[#246BCE] hover:shadow-sm"
+                  to={`/district/${encodeURIComponent(dist.slug)}`}
+                  className="rounded-xl border border-[#E8E6DF] bg-white p-3.5 transition hover:border-[#153D32] hover:shadow-sm"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-bold text-[#101B35]">{dist.name}</span>
-                    {dist.local_name && <span className="text-xs font-semibold text-[#246BCE]">{dist.local_name}</span>}
+                    <span className="font-bold text-[#102C25]">{dist.name}</span>
+                    {dist.local_name && <span className="text-xs font-semibold text-[#153D32]">{dist.local_name}</span>}
                   </div>
-                  {dist.tagline && <p className="mt-1 line-clamp-2 text-xs text-slate-600">{dist.tagline}</p>}
+                  {dist.tagline && <p className="mt-1 line-clamp-2 text-xs text-[#777F79]">{dist.tagline}</p>}
                 </Link>
               ))}
             </div>

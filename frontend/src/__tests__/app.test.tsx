@@ -1,13 +1,15 @@
 import { describe, expect, it, vi } from 'vitest';
 import React from 'react';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
-import { MemoryRouter } from 'react-router-dom';
+import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { formatINR, haversineKm } from '../utils/geo';
 import { AuthProvider } from '../context/AuthContext';
 import { ToastProvider } from '../context/ToastContext';
 import { LoginPage } from '../pages/LoginPage';
 import { HomePage } from '../pages/HomePage';
 import { InteractiveMapPage } from '../pages/InteractiveMapPage';
+import { AboutPage } from '../pages/AboutPage';
+import { DistrictDetailPage } from '../pages/DistrictDetailPage';
 
 describe('YatraVerse Frontend Utilities & Core Pages', () => {
   it('formats INR amounts deterministically', () => {
@@ -57,7 +59,7 @@ describe('YatraVerse Frontend Utilities & Core Pages', () => {
         </AuthProvider>
       </MemoryRouter>
     );
-    expect(screen.getByText('Your Journey Across India Starts Here.')).toBeTruthy();
+    expect(screen.getByText('Discover India, One Journey at a Time.')).toBeTruthy();
     expect(await screen.findByText(/Backend API returned HTML instead of JSON/i)).toBeTruthy();
   });
 
@@ -143,6 +145,68 @@ describe('YatraVerse Frontend Utilities & Core Pages', () => {
     await waitFor(() => {
       expect(screen.getByText('Selected Route Stops (4)')).toBeTruthy();
     });
+  });
+
+  it('renders AboutPage sections and privacy/terms policy anchors', () => {
+    render(
+      <MemoryRouter>
+        <AboutPage />
+      </MemoryRouter>
+    );
+    expect(screen.getByText('Discover India. Create Memories. Travel Your Way.')).toBeTruthy();
+    expect(screen.getByText('Privacy Policy')).toBeTruthy();
+    expect(screen.getByText('Terms, Attributions & Contact')).toBeTruthy();
+  });
+
+  it('renders DistrictDetailPage famous places and breadcrumbs from API', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue({
+        ok: true,
+        status: 200,
+        headers: new Headers({ 'content-type': 'application/json' }),
+        text: async () =>
+          JSON.stringify([
+            {
+              district_name: 'Madurai',
+              district_slug: 'madurai',
+              local_name: 'மதுரை',
+              tagline: 'Meenakshi Amman temple & Chola-Pandya heritage',
+              state_name: 'Tamil Nadu',
+              state_code: 'TN',
+              latitude: 9.9195,
+              longitude: 78.1193,
+              aliases: [],
+              famous_places: [
+                {
+                  id: 'm1',
+                  name: 'Meenakshi Amman Temple',
+                  kind: 'attraction',
+                  subtitle: 'Famous attraction in Madurai',
+                  description: 'Historic Dravidian temple complex.',
+                  district_name: 'Madurai',
+                  state_name: 'Tamil Nadu',
+                  state_code: 'TN',
+                  destination_slug: 'madurai-heritage-core',
+                  latitude: 9.9195,
+                  longitude: 78.1193,
+                  popularity_score: 98,
+                  is_primary_famous: true,
+                },
+              ],
+            },
+          ]),
+      })
+    );
+    render(
+      <MemoryRouter initialEntries={['/district/madurai']}>
+        <Routes>
+          <Route path="/district/:slug" element={<DistrictDetailPage />} />
+        </Routes>
+      </MemoryRouter>
+    );
+    expect(await screen.findByText('Meenakshi Amman Temple')).toBeTruthy();
+    expect(screen.getByText(/Famous Places & Highlights/i)).toBeTruthy();
   });
 });
 

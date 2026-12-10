@@ -13,12 +13,12 @@ export function Button({
   ...props
 }: ButtonProps) {
   const base =
-    'inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-55 focus:outline-none focus:ring-2 focus:ring-[#246BCE]/40';
+    'inline-flex items-center justify-center gap-2 rounded-xl font-medium transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-55 focus:outline-none focus:ring-2 focus:ring-[#153D32]/35';
   const variants: Record<NonNullable<ButtonProps['variant']>, string> = {
-    primary: 'bg-[#246BCE] text-white hover:bg-[#1c57ad] shadow-sm hover:shadow',
-    secondary: 'bg-[#18A999] text-white hover:bg-[#138a7c] shadow-sm',
-    outline: 'border border-slate-200 bg-white text-[#101B35] hover:border-[#246BCE] hover:text-[#246BCE]',
-    ghost: 'text-[#101B35] hover:bg-[#101B35]/5',
+    primary: 'bg-[#153D32] text-white hover:bg-[#102C25] shadow-sm hover:shadow',
+    secondary: 'bg-[#D5A65B] text-[#102C25] font-semibold hover:bg-[#c79545] shadow-sm',
+    outline: 'border border-[#E8E6DF] bg-white text-[#222B29] hover:border-[#153D32] hover:text-[#153D32]',
+    ghost: 'text-[#222B29] hover:bg-[#153D32]/6',
     danger: 'bg-rose-600 text-white hover:bg-rose-700',
   };
   const sizes: Record<NonNullable<ButtonProps['size']>, string> = {
@@ -42,7 +42,7 @@ export function Card({
   children: React.ReactNode;
 }) {
   return (
-    <div className={`rounded-2xl border border-slate-200/80 bg-white shadow-sm ${className}`}>
+    <div className={`rounded-2xl border border-[#E8E6DF] bg-white shadow-[0_4px_20px_rgba(16,44,37,0.04)] ${className}`}>
       {children}
     </div>
   );
@@ -53,17 +53,19 @@ export function Badge({
   children,
   className = '',
 }: {
-  tone?: 'navy' | 'ocean' | 'teal' | 'amber' | 'rose' | 'slate';
+  tone?: 'navy' | 'ocean' | 'teal' | 'forest' | 'gold' | 'amber' | 'rose' | 'slate';
   children: React.ReactNode;
   className?: string;
 }) {
   const tones = {
-    navy: 'bg-[#101B35]/10 text-[#101B35]',
-    ocean: 'bg-[#246BCE]/10 text-[#246BCE]',
-    teal: 'bg-[#18A999]/15 text-[#0f766e]',
+    navy: 'bg-[#102C25]/10 text-[#102C25]',
+    forest: 'bg-[#153D32]/12 text-[#153D32]',
+    ocean: 'bg-[#153D32]/10 text-[#153D32]',
+    teal: 'bg-[#D5A65B]/20 text-[#865f1d]',
+    gold: 'bg-[#D5A65B]/20 text-[#7d5819]',
     amber: 'bg-amber-100 text-amber-800',
     rose: 'bg-rose-100 text-rose-800',
-    slate: 'bg-slate-100 text-slate-700',
+    slate: 'bg-[#F7F5EF] text-[#222B29] border border-[#E8E6DF]',
   };
   return (
     <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold ${tones[tone]} ${className}`}>
@@ -72,8 +74,31 @@ export function Badge({
   );
 }
 
+export function SectionHeading({
+  eyebrow,
+  title,
+  subtitle,
+  action,
+}: {
+  eyebrow: string;
+  title: string;
+  subtitle?: string;
+  action?: React.ReactNode;
+}) {
+  return (
+    <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#D5A65B]">{eyebrow}</span>
+        <h2 className="heading-section mt-1 font-bold text-[#102C25]">{title}</h2>
+        {subtitle && <p className="mt-1.5 max-w-2xl text-sm text-[#777F79]">{subtitle}</p>}
+      </div>
+      {action && <div>{action}</div>}
+    </div>
+  );
+}
+
 export function Skeleton({ className = 'h-6 w-full' }: { className?: string }) {
-  return <div className={`animate-pulse rounded-xl bg-slate-200/80 ${className}`} />;
+  return <div className={`animate-pulse rounded-xl bg-[#E8E6DF] ${className}`} />;
 }
 
 export function CardGridSkeleton({ count = 6 }: { count?: number }) {
@@ -103,10 +128,10 @@ export function EmptyState({
   action?: React.ReactNode;
 }) {
   return (
-    <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-white/80 px-6 py-12 text-center">
-      {icon && <div className="mb-3 rounded-full bg-[#246BCE]/10 p-3 text-[#246BCE]">{icon}</div>}
-      <h3 className="text-lg font-bold text-[#101B35]">{title}</h3>
-      <p className="mt-1 max-w-md text-sm text-slate-600">{description}</p>
+    <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-[#E8E6DF] bg-white/90 px-6 py-12 text-center">
+      {icon && <div className="mb-3 rounded-full bg-[#153D32]/10 p-3 text-[#153D32]">{icon}</div>}
+      <h3 className="font-editorial text-xl font-bold text-[#102C25]">{title}</h3>
+      <p className="mt-1 max-w-md text-sm text-[#777F79]">{description}</p>
       {action && <div className="mt-4">{action}</div>}
     </div>
   );
@@ -145,20 +170,20 @@ export function Modal({
   if (!open) return null;
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#101B35]/60 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#102C25]/65 p-4 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="relative w-full max-w-lg rounded-2xl bg-white p-6 shadow-2xl">
-        <div className="mb-4 flex items-center justify-between border-b border-slate-100 pb-3">
-          <h3 className="text-lg font-bold text-[#101B35]">{title}</h3>
+      <div className="relative w-full max-w-lg rounded-2xl border border-[#E8E6DF] bg-white p-6 shadow-2xl">
+        <div className="mb-4 flex items-center justify-between border-b border-[#E8E6DF] pb-3">
+          <h3 className="font-editorial text-lg font-bold text-[#102C25]">{title}</h3>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+            className="rounded-lg p-1 text-[#777F79] hover:bg-[#F7F5EF] hover:text-[#222B29]"
             aria-label="Close modal"
           >
             ✕
@@ -169,4 +194,3 @@ export function Modal({
     </div>
   );
 }
-

@@ -1,8 +1,8 @@
-# YatraVerse AI
+# YatraVerse AI · Tourist Family
 
-**Explore India. Plan Intelligently. Travel Freely.**
+**Discover India. Create Memories. Travel Your Way.**
 
-YatraVerse AI is the production India-wide evolution of **Namma TN Guide**. It preserves all 38 curated Tamil Nadu districts, bilingual English/Tamil support, Leaflet interactive routing, QR/shareable itinerary links, and CrewAI Cloud integration while scaling to **all 28 Indian States and 8 Union Territories**, backed by a **FastAPI** API server, **Supabase PostgreSQL + PostGIS** schema, a **7-stage Python ETL pipeline**, **7-agent CrewAI trip orchestration**, **Google Maps / OpenStreetMap routing & local discovery**, **deterministic INR budget management**, and **role-protected Admin governance**.
+YatraVerse AI (Tourist Family platform) is the India-wide evolution of **Namma TN Guide**. It preserves all 38 curated Tamil Nadu districts, bilingual English/Tamil support, Leaflet interactive routing, QR/shareable itinerary links, Markdown (`.md`) & Print PDF export, and CrewAI Cloud integration while scaling to **all 28 Indian States and 8 Union Territories** with **123 unique verified Wikimedia Commons photos**, backed by a **FastAPI** API server, **Supabase PostgreSQL + PostGIS** schema, a **7-stage Python ETL pipeline**, **Google Maps / OpenStreetMap routing & local discovery**, **deterministic INR budget management**, and **role-protected Admin governance**.
 
 ---
 

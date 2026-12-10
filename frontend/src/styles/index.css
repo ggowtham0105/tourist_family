@@ -2,24 +2,86 @@
 @import "leaflet/dist/leaflet.css";
 
 @theme {
-  --color-navy: #101B35;
-  --color-ocean: #246BCE;
-  --color-teal: #18A999;
-  --color-cream: #FAF8F2;
-  --font-sans: "Plus Jakarta Sans", "Mukta Malar", system-ui, -apple-system, sans-serif;
+  --color-forest: #153D32;
+  --color-deep-forest: #102C25;
+  --color-gold: #D5A65B;
+  --color-ivory: #F7F5EF;
+  --color-charcoal: #222B29;
+  --color-muted: #777F79;
+  --color-line: #E8E6DF;
+  --font-sans: "Inter", "Mukta Malar", system-ui, -apple-system, sans-serif;
+  --font-display: "Playfair Display", Georgia, serif;
 }
 
 :root {
-  --yv-navy: #101B35;
-  --yv-ocean: #246BCE;
-  --yv-teal: #18A999;
-  --yv-cream: #FAF8F2;
+  --yv-forest: #153D32;
+  --yv-deep-forest: #102C25;
+  --yv-gold: #D5A65B;
+  --yv-ivory: #F7F5EF;
+  --yv-white: #FFFFFF;
+  --yv-charcoal: #222B29;
+  --yv-muted: #777F79;
+  --yv-border: #E8E6DF;
+  /* Legacy aliases preserved cleanly */
+  --yv-navy: #102C25;
+  --yv-ocean: #153D32;
+  --yv-teal: #D5A65B;
+  --yv-cream: #F7F5EF;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   font-family: var(--font-sans);
-  background-color: var(--yv-cream);
-  color: var(--yv-navy);
+  background-color: var(--yv-ivory);
+  color: var(--yv-charcoal);
+}
+
+h1,
+h2,
+.font-editorial {
+  font-family: "Playfair Display", "Mukta Malar", Georgia, serif;
+}
+
+.heading-hero {
+  font-size: clamp(2.25rem, 4.8vw, 4.1rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+.heading-section {
+  font-size: clamp(1.65rem, 2.8vw, 2.35rem);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+@keyframes slowHeroZoom {
+  0% {
+    transform: scale(1.0);
+  }
+  100% {
+    transform: scale(1.07);
+  }
+}
+
+.hero-ken-burns {
+  animation: slowHeroZoom 22s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .hero-ken-burns,
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 /* Custom subtle scrollbars */
@@ -28,14 +90,14 @@ body {
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #f1ede3;
+  background: #efece3;
 }
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: #c7c4ba;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: #777F79;
 }
 
 /* Clean print stylesheet for PDF export of itineraries & budgets */
@@ -60,4 +122,3 @@ body {
     box-shadow: none !important;
   }
 }
-

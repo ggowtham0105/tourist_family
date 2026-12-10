@@ -97,10 +97,10 @@ export function IndiaLeafletMap({
       if (m.isRouteStop || m.order != null) routeLatLngs.push(pos);
 
       const badgeLabel = m.badge ?? (m.isHighlighted ? '★' : m.order ?? idx + 1);
-      const pinColor = m.color || (m.isHighlighted ? '#D97706' : '#246BCE');
+      const pinColor = m.color || (m.isHighlighted ? '#D5A65B' : '#153D32');
       const size = m.isHighlighted ? 34 : 28;
       const anchor = size / 2;
-      const ring = m.isHighlighted ? 'box-shadow:0 0 0 4px rgba(245,158,11,0.35),0 4px 12px rgba(16,27,53,0.4);' : 'box-shadow:0 3px 10px rgba(16,27,53,0.35);';
+      const ring = m.isHighlighted ? 'box-shadow:0 0 0 4px rgba(213,166,91,0.38),0 4px 12px rgba(16,44,37,0.4);' : 'box-shadow:0 3px 10px rgba(16,44,37,0.35);';
 
       const icon = L.divIcon({
         className: 'yv-map-pin',
@@ -178,7 +178,7 @@ export function IndiaLeafletMap({
 
     if (connectRoute && routeLatLngs.length > 1) {
       L.polyline(routeLatLngs, {
-        color: '#18A999',
+        color: '#153D32',
         weight: 4,
         opacity: 0.85,
         dashArray: '8, 6',
