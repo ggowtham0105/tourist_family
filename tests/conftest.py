@@ -3,8 +3,12 @@
 from __future__ import annotations
 
 import importlib.util
+import os
 from pathlib import Path
 import sys
+
+# Ensure tests never connect to live Supabase even when .env defines DATABASE_URL
+os.environ["DATABASE_URL"] = ""
 
 import pytest
 from fastapi.testclient import TestClient
@@ -17,6 +21,7 @@ if str(ROOT_DIR) not in sys.path:
 from backend.app.core.config import get_settings
 from backend.app.core.database import build_engine, get_db, init_db
 from backend.app.core.security import hash_password
+import backend.app.main as main_module
 from backend.app.main import app
 from backend.app.models.entities import UserProfile
 
@@ -72,7 +77,7 @@ def seeded_engine(test_db_url: str):
 
 
 @pytest.fixture()
-def client(seeded_engine):
+def client(seeded_engine, monkeypatch):
     TestingSession = sessionmaker(bind=seeded_engine, autoflush=False, autocommit=False, expire_on_commit=False)
 
     def _override_get_db():
@@ -82,6 +87,8 @@ def client(seeded_engine):
         finally:
             db.close()
 
+    monkeypatch.setattr(main_module, "SessionLocal", TestingSession)
+    monkeypatch.setattr(main_module, "init_db", lambda target_engine=None: init_db(target_engine or seeded_engine))
     app.dependency_overrides[get_db] = _override_get_db
     with TestClient(app) as tc:
         yield tc

@@ -18,10 +18,21 @@
     "best_visiting_season": "October to March",
     "best_season_source": "Tamil Nadu Tourism Development Corporation (TTDC)",
     "budget_tier": "budget",
-    "activities": ["Temple Architecture Walk", "Heritage Palace Tour", "Culinary Street Food Trail", "Pottery Village Visit"],
-    "tags": ["madurai", "temple", "heritage", "food", "family"],
-    "hero_image_url": "https://images.unsplash.com/photo-1609137144822-42c26359f5b6?auto=format&fit=crop&w=1200&q=80",
-    "image_attribution": "Kiran CK / Unsplash",
+    "activities": [
+      "Temple Architecture Walk",
+      "Heritage Palace Tour",
+      "Culinary Street Food Trail",
+      "Pottery Village Visit"
+    ],
+    "tags": [
+      "madurai",
+      "temple",
+      "heritage",
+      "food",
+      "family"
+    ],
+    "hero_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Sri_Meenakshi_Devasthanam_Temple_from_courtyard.jpg/1280px-Sri_Meenakshi_Devasthanam_Temple_from_courtyard.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "image_attribution": "Wikimedia Commons (Sri Meenakshi Devasthanam Temple from courtyard.jpg)",
     "is_featured": true,
     "is_trending": true,
     "popularity_score": 98,
@@ -132,10 +143,20 @@
     "best_visiting_season": "October to March",
     "best_season_source": "Tamil Nadu Tourism Development Corporation (TTDC)",
     "budget_tier": "budget",
-    "activities": ["UNESCO Monument Exploration", "Palace Art Gallery Visit", "Tanjore Painting Workshop"],
-    "tags": ["unesco", "chola", "temple", "heritage", "art"],
-    "hero_image_url": "https://images.unsplash.com/photo-1609137144822-42c26359f5b6?auto=format&fit=crop&w=1200&q=80",
-    "image_attribution": "Rajesh K / Unsplash",
+    "activities": [
+      "UNESCO Monument Exploration",
+      "Palace Art Gallery Visit",
+      "Tanjore Painting Workshop"
+    ],
+    "tags": [
+      "unesco",
+      "chola",
+      "temple",
+      "heritage",
+      "art"
+    ],
+    "hero_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Brihadisvara_Temple_during_Maha_Shivaratri-WUS03611_%28edit%29.jpg/1280px-Brihadisvara_Temple_during_Maha_Shivaratri-WUS03611_%28edit%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image_attribution": "Wikimedia Commons / Wikipedia (Brihadisvara Temple)",
     "is_featured": true,
     "is_trending": false,
     "popularity_score": 94,
@@ -190,10 +211,21 @@
     "best_visiting_season": "March to June and September to November",
     "best_season_source": "Tamil Nadu Tourism Development Corporation (TTDC)",
     "budget_tier": "moderate",
-    "activities": ["Heritage Toy Train Ride", "Botanical Walk", "Tea Factory Tour", "Viewpoint Sightseeing"],
-    "tags": ["hill-station", "nature", "family", "tea", "unesco"],
-    "hero_image_url": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80",
-    "image_attribution": "Ganesh H / Unsplash",
+    "activities": [
+      "Heritage Toy Train Ride",
+      "Botanical Walk",
+      "Tea Factory Tour",
+      "Viewpoint Sightseeing"
+    ],
+    "tags": [
+      "hill-station",
+      "nature",
+      "family",
+      "tea",
+      "unesco"
+    ],
+    "hero_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Ooty_lake.jpg/1280px-Ooty_lake.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image_attribution": "Wikimedia Commons / Wikipedia (Ooty)",
     "is_featured": true,
     "is_trending": true,
     "popularity_score": 96,
@@ -248,10 +280,19 @@
     "best_visiting_season": "November to February",
     "best_season_source": "Archaeological Survey of India (ASI)",
     "budget_tier": "budget",
-    "activities": ["UNESCO Stone Architecture Tour", "Coastal Sunrise Walk", "Stone Carving Studio Visit"],
-    "tags": ["unesco", "beach", "heritage", "pallava"],
-    "hero_image_url": "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=1200&q=80",
-    "image_attribution": "Balaji Srinivasan / Unsplash",
+    "activities": [
+      "UNESCO Stone Architecture Tour",
+      "Coastal Sunrise Walk",
+      "Stone Carving Studio Visit"
+    ],
+    "tags": [
+      "unesco",
+      "beach",
+      "heritage",
+      "pallava"
+    ],
+    "hero_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Shore_Temple_-Mamallapuram_-Tamil_Nadu_-N-TN-C55.jpg/1280px-Shore_Temple_-Mamallapuram_-Tamil_Nadu_-N-TN-C55.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image_attribution": "Wikimedia Commons / Wikipedia (Shore Temple)",
     "is_featured": true,
     "is_trending": false,
     "popularity_score": 92,
@@ -306,10 +347,20 @@
     "best_visiting_season": "September to May",
     "best_season_source": "Tamil Nadu Tourism Development Corporation (TTDC)",
     "budget_tier": "moderate",
-    "activities": ["Lakeside Cycling", "Ridge Walking", "Waterfall Viewing", "Shola Forest Trail"],
-    "tags": ["hill-station", "nature", "family", "lake"],
-    "hero_image_url": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80",
-    "image_attribution": "Bailey Zindel / Unsplash",
+    "activities": [
+      "Lakeside Cycling",
+      "Ridge Walking",
+      "Waterfall Viewing",
+      "Shola Forest Trail"
+    ],
+    "tags": [
+      "hill-station",
+      "nature",
+      "family",
+      "lake"
+    ],
+    "hero_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Boating_in_Kodaikanal_Lake_with_Mist.jpg/1280px-Boating_in_Kodaikanal_Lake_with_Mist.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image_attribution": "Wikimedia Commons / Wikipedia (Kodaikanal)",
     "is_featured": true,
     "is_trending": true,
     "popularity_score": 93,
@@ -364,10 +415,21 @@
     "best_visiting_season": "October to March",
     "best_season_source": "Rajasthan Tourism Development Corporation (RTDC)",
     "budget_tier": "moderate",
-    "activities": ["Fort & Palace Heritage", "Bazaar Craft Walk", "Astronomical Observatory Tour", "Rajasthani Thali Tasting"],
-    "tags": ["fort", "unesco", "palace", "family", "shopping"],
-    "hero_image_url": "https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=1200&q=80",
-    "image_attribution": "Unsplash Open Attribution",
+    "activities": [
+      "Fort & Palace Heritage",
+      "Bazaar Craft Walk",
+      "Astronomical Observatory Tour",
+      "Rajasthani Thali Tasting"
+    ],
+    "tags": [
+      "fort",
+      "unesco",
+      "palace",
+      "family",
+      "shopping"
+    ],
+    "hero_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/East_facade_Hawa_Mahal_Jaipur_from_ground_level_%28July_2022%29_-_img_01.jpg/1280px-East_facade_Hawa_Mahal_Jaipur_from_ground_level_%28July_2022%29_-_img_01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image_attribution": "Wikimedia Commons / Wikipedia (Hawa Mahal)",
     "is_featured": true,
     "is_trending": true,
     "popularity_score": 97,
@@ -422,10 +484,19 @@
     "best_visiting_season": "October to March",
     "best_season_source": "Rajasthan Tourism Development Corporation (RTDC)",
     "budget_tier": "moderate",
-    "activities": ["Lake Boat Ride", "Palace Museum Visit", "Bagore Ki Haveli Folk Show"],
-    "tags": ["lakes", "palace", "family", "heritage"],
-    "hero_image_url": "https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=1200&q=80",
-    "image_attribution": "Unsplash Open Attribution",
+    "activities": [
+      "Lake Boat Ride",
+      "Palace Museum Visit",
+      "Bagore Ki Haveli Folk Show"
+    ],
+    "tags": [
+      "lakes",
+      "palace",
+      "family",
+      "heritage"
+    ],
+    "hero_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Udaipur_City_Palace.jpg/1280px-Udaipur_City_Palace.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image_attribution": "Wikimedia Commons / Wikipedia (City Palace, Udaipur)",
     "is_featured": true,
     "is_trending": false,
     "popularity_score": 93,
@@ -466,10 +537,20 @@
     "best_visiting_season": "September to May",
     "best_season_source": "Kerala Tourism",
     "budget_tier": "budget",
-    "activities": ["Tea Estate Walk", "Eravikulam Wildlife Reserve", "Waterfall Sightseeing"],
-    "tags": ["hill-station", "nature", "tea", "budget", "kerala"],
-    "hero_image_url": "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=1200&q=80",
-    "image_attribution": "Unsplash Open Attribution",
+    "activities": [
+      "Tea Estate Walk",
+      "Eravikulam Wildlife Reserve",
+      "Waterfall Sightseeing"
+    ],
+    "tags": [
+      "hill-station",
+      "nature",
+      "tea",
+      "budget",
+      "kerala"
+    ],
+    "hero_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Munnar_Overview.jpg/1280px-Munnar_Overview.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image_attribution": "Wikimedia Commons / Wikipedia (Munnar)",
     "is_featured": true,
     "is_trending": true,
     "popularity_score": 95,
@@ -510,10 +591,20 @@
     "best_visiting_season": "September to March",
     "best_season_source": "Kerala Tourism",
     "budget_tier": "budget",
-    "activities": ["Shikara / Houseboat Canal Cruise", "Village Canoe Tour", "Alappuzha Beach Sunset"],
-    "tags": ["backwaters", "nature", "budget", "kerala", "family"],
-    "hero_image_url": "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=1200&q=80",
-    "image_attribution": "Unsplash Open Attribution",
+    "activities": [
+      "Shikara / Houseboat Canal Cruise",
+      "Village Canoe Tour",
+      "Alappuzha Beach Sunset"
+    ],
+    "tags": [
+      "backwaters",
+      "nature",
+      "budget",
+      "kerala",
+      "family"
+    ],
+    "hero_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Alappuzha_Boat_Beauty_W.jpg/1280px-Alappuzha_Boat_Beauty_W.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image_attribution": "Wikimedia Commons / Wikipedia (Alappuzha)",
     "is_featured": false,
     "is_trending": true,
     "popularity_score": 91,
@@ -554,10 +645,19 @@
     "best_visiting_season": "October to March",
     "best_season_source": "Uttar Pradesh Tourism / ASI",
     "budget_tier": "moderate",
-    "activities": ["Taj Mahal Sunrise Visit", "Agra Fort Tour", "Yamuna Sunset at Mehtab Bagh"],
-    "tags": ["unesco", "monument", "history", "family"],
-    "hero_image_url": "https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=1200&q=80",
-    "image_attribution": "Unsplash Open Attribution",
+    "activities": [
+      "Taj Mahal Sunrise Visit",
+      "Agra Fort Tour",
+      "Yamuna Sunset at Mehtab Bagh"
+    ],
+    "tags": [
+      "unesco",
+      "monument",
+      "history",
+      "family"
+    ],
+    "hero_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Taj_Mahal_%28Edited%29.jpeg/1280px-Taj_Mahal_%28Edited%29.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image_attribution": "Wikimedia Commons / Wikipedia (Taj Mahal)",
     "is_featured": true,
     "is_trending": true,
     "popularity_score": 99,
@@ -612,10 +712,20 @@
     "best_visiting_season": "October to March",
     "best_season_source": "Uttar Pradesh Tourism",
     "budget_tier": "budget",
-    "activities": ["Dawn Boat Ride on Ganga", "Dashashwamedh Evening Aarti", "Sarnath Stupa Visit", "Banarasi Silk Weaving Trail"],
-    "tags": ["temples", "culture", "food", "heritage"],
-    "hero_image_url": "https://images.unsplash.com/photo-1561361513-2d000a50f0dc?auto=format&fit=crop&w=1200&q=80",
-    "image_attribution": "Unsplash Open Attribution",
+    "activities": [
+      "Dawn Boat Ride on Ganga",
+      "Dashashwamedh Evening Aarti",
+      "Sarnath Stupa Visit",
+      "Banarasi Silk Weaving Trail"
+    ],
+    "tags": [
+      "temples",
+      "culture",
+      "food",
+      "heritage"
+    ],
+    "hero_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Varanasi%2C_India%2C_Ghats%2C_Cremation_ceremony_in_progress.jpg/1280px-Varanasi%2C_India%2C_Ghats%2C_Cremation_ceremony_in_progress.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image_attribution": "Wikimedia Commons / Wikipedia (Varanasi)",
     "is_featured": true,
     "is_trending": false,
     "popularity_score": 95,
@@ -670,10 +780,19 @@
     "best_visiting_season": "October to February",
     "best_season_source": "Karnataka State Tourism Development Corporation (KSTDC)",
     "budget_tier": "budget",
-    "activities": ["Boulder Heritage Cycling", "Sunset from Matanga Hill", "Tungabhadra Coracle Crossing"],
-    "tags": ["unesco", "monuments", "heritage", "adventure"],
-    "hero_image_url": "https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?auto=format&fit=crop&w=1200&q=80",
-    "image_attribution": "Unsplash Open Attribution",
+    "activities": [
+      "Boulder Heritage Cycling",
+      "Sunset from Matanga Hill",
+      "Tungabhadra Coracle Crossing"
+    ],
+    "tags": [
+      "unesco",
+      "monuments",
+      "heritage",
+      "adventure"
+    ],
+    "hero_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Wide_angle_of_Galigopuram_of_Virupaksha_Temple%2C_Hampi_%2804%29_%28cropped%29.jpg/1280px-Wide_angle_of_Galigopuram_of_Virupaksha_Temple%2C_Hampi_%2804%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image_attribution": "Wikimedia Commons / Wikipedia (Hampi)",
     "is_featured": true,
     "is_trending": true,
     "popularity_score": 94,
@@ -714,10 +833,19 @@
     "best_visiting_season": "October to March",
     "best_season_source": "Karnataka State Tourism Development Corporation (KSTDC)",
     "budget_tier": "moderate",
-    "activities": ["Coffee Plantation Walk", "Waterfall Visit", "Madikeri Sunset Viewpoint"],
-    "tags": ["hills", "nature", "coffee", "family"],
-    "hero_image_url": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80",
-    "image_attribution": "Unsplash Open Attribution",
+    "activities": [
+      "Coffee Plantation Walk",
+      "Waterfall Visit",
+      "Madikeri Sunset Viewpoint"
+    ],
+    "tags": [
+      "hills",
+      "nature",
+      "coffee",
+      "family"
+    ],
+    "hero_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Tadiandamol_Valley%2C_Western_Ghats.jpg/1280px-Tadiandamol_Valley%2C_Western_Ghats.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image_attribution": "Wikimedia Commons / Wikipedia (Kodagu district)",
     "is_featured": false,
     "is_trending": false,
     "popularity_score": 89,
@@ -758,10 +886,19 @@
     "best_visiting_season": "November to February",
     "best_season_source": "Goa Tourism Development Corporation (GTDC)",
     "budget_tier": "moderate",
-    "activities": ["Fontainhas Heritage Walk", "Beach Sunset", "Old Goa Churches Tour"],
-    "tags": ["beaches", "heritage", "food", "adventure"],
-    "hero_image_url": "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=1200&q=80",
-    "image_attribution": "Unsplash Open Attribution",
+    "activities": [
+      "Fontainhas Heritage Walk",
+      "Beach Sunset",
+      "Old Goa Churches Tour"
+    ],
+    "tags": [
+      "beaches",
+      "heritage",
+      "food",
+      "adventure"
+    ],
+    "hero_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Front_Elevation_of_Basilica_of_Bom_Jesus.jpg/1280px-Front_Elevation_of_Basilica_of_Bom_Jesus.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image_attribution": "Wikimedia Commons / Wikipedia (Basilica of Bom Jesus)",
     "is_featured": true,
     "is_trending": true,
     "popularity_score": 95,
@@ -802,10 +939,19 @@
     "best_visiting_season": "October to March",
     "best_season_source": "Delhi Tourism (DTTDC)",
     "budget_tier": "moderate",
-    "activities": ["UNESCO Heritage Circuit", "Metro & Rickshaw Old Delhi Food Walk", "Museum Tour"],
-    "tags": ["unesco", "history", "food", "family"],
-    "hero_image_url": "https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=1200&q=80",
-    "image_attribution": "Unsplash Open Attribution",
+    "activities": [
+      "UNESCO Heritage Circuit",
+      "Metro & Rickshaw Old Delhi Food Walk",
+      "Museum Tour"
+    ],
+    "tags": [
+      "unesco",
+      "history",
+      "food",
+      "family"
+    ],
+    "hero_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/India_Gate_front.jpg/1280px-India_Gate_front.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image_attribution": "Wikimedia Commons / Wikipedia (India Gate)",
     "is_featured": true,
     "is_trending": false,
     "popularity_score": 94,
@@ -860,10 +1006,19 @@
     "best_visiting_season": "November to February",
     "best_season_source": "Maharashtra Tourism Development Corporation (MTDC)",
     "budget_tier": "moderate",
-    "activities": ["Art Deco Heritage Walk", "Elephanta Island Ferry", "Marine Drive Sunset"],
-    "tags": ["unesco", "coast", "food", "culture"],
-    "hero_image_url": "https://images.unsplash.com/photo-1567157577867-05ccb1388e66?auto=format&fit=crop&w=1200&q=80",
-    "image_attribution": "Unsplash Open Attribution",
+    "activities": [
+      "Art Deco Heritage Walk",
+      "Elephanta Island Ferry",
+      "Marine Drive Sunset"
+    ],
+    "tags": [
+      "unesco",
+      "coast",
+      "food",
+      "culture"
+    ],
+    "hero_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Mumbai_03-2016_30_Gateway_of_India.jpg/1280px-Mumbai_03-2016_30_Gateway_of_India.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image_attribution": "Wikimedia Commons / Wikipedia (Gateway of India)",
     "is_featured": true,
     "is_trending": false,
     "popularity_score": 92,
@@ -904,10 +1059,19 @@
     "best_visiting_season": "March to June and October to February",
     "best_season_source": "Himachal Pradesh Tourism Development Corporation (HPTDC)",
     "budget_tier": "moderate",
-    "activities": ["Cedar Forest Walk", "Solang Valley Ropeway", "Hadimba Temple Visit"],
-    "tags": ["himalayas", "adventure", "hills", "snow"],
-    "hero_image_url": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80",
-    "image_attribution": "Unsplash Open Attribution",
+    "activities": [
+      "Cedar Forest Walk",
+      "Solang Valley Ropeway",
+      "Hadimba Temple Visit"
+    ],
+    "tags": [
+      "himalayas",
+      "adventure",
+      "hills",
+      "snow"
+    ],
+    "hero_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Manali_City.jpg/1280px-Manali_City.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image_attribution": "Wikimedia Commons / Wikipedia (Manali, Himachal Pradesh)",
     "is_featured": false,
     "is_trending": true,
     "popularity_score": 91,
@@ -948,10 +1112,19 @@
     "best_visiting_season": "September to November and February to May",
     "best_season_source": "Uttarakhand Tourism Development Board",
     "budget_tier": "budget",
-    "activities": ["Triveni Ghat Evening Aarti", "White-Water Rafting (Seasonal)", "Yoga & Meditation"],
-    "tags": ["adventure", "river", "spiritual", "budget"],
-    "hero_image_url": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80",
-    "image_attribution": "Unsplash Open Attribution",
+    "activities": [
+      "Triveni Ghat Evening Aarti",
+      "White-Water Rafting (Seasonal)",
+      "Yoga & Meditation"
+    ],
+    "tags": [
+      "adventure",
+      "river",
+      "spiritual",
+      "budget"
+    ],
+    "hero_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Rishikesh-Lakshman_Jhula_by_Kaustubh_Nayyar.jpg/1280px-Rishikesh-Lakshman_Jhula_by_Kaustubh_Nayyar.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image_attribution": "Wikimedia Commons / Wikipedia (Lakshman Jhula)",
     "is_featured": true,
     "is_trending": true,
     "popularity_score": 92,
@@ -992,10 +1165,19 @@
     "best_visiting_season": "May to September",
     "best_season_source": "Administration of UT of Ladakh Tourism",
     "budget_tier": "moderate",
-    "activities": ["Monastery Trail", "Pangong Lake Day/Overnight Excursion", "Acclimatization Walk"],
-    "tags": ["ladakh", "bike", "adventure", "mountains"],
-    "hero_image_url": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80",
-    "image_attribution": "Unsplash Open Attribution",
+    "activities": [
+      "Monastery Trail",
+      "Pangong Lake Day/Overnight Excursion",
+      "Acclimatization Walk"
+    ],
+    "tags": [
+      "ladakh",
+      "bike",
+      "adventure",
+      "mountains"
+    ],
+    "hero_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/ISS054-E-7809_-_View_of_Earth_%28cropped%29.jpg/1280px-ISS054-E-7809_-_View_of_Earth_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image_attribution": "Wikimedia Commons / Wikipedia (Pangong Tso)",
     "is_featured": true,
     "is_trending": true,
     "popularity_score": 96,
@@ -1050,10 +1232,19 @@
     "best_visiting_season": "April to October",
     "best_season_source": "Jammu & Kashmir Tourism Department",
     "budget_tier": "moderate",
-    "activities": ["Dal Lake Shikara Ride", "Mughal Gardens Walk", "Kahwa & Wazwan Tasting"],
-    "tags": ["lakes", "hills", "family", "nature"],
-    "hero_image_url": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80",
-    "image_attribution": "Unsplash Open Attribution",
+    "activities": [
+      "Dal Lake Shikara Ride",
+      "Mughal Gardens Walk",
+      "Kahwa & Wazwan Tasting"
+    ],
+    "tags": [
+      "lakes",
+      "hills",
+      "family",
+      "nature"
+    ],
+    "hero_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Dal_Lake_Hazratbal_Srinagar.jpg/1280px-Dal_Lake_Hazratbal_Srinagar.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image_attribution": "Wikimedia Commons / Wikipedia (Dal Lake)",
     "is_featured": true,
     "is_trending": false,
     "popularity_score": 93,
@@ -1094,10 +1285,19 @@
     "best_visiting_season": "November to May",
     "best_season_source": "Andaman & Nicobar Administration Tourism",
     "budget_tier": "moderate",
-    "activities": ["Beach Sunset", "Guided Coral Snorkeling", "Cellular Jail Heritage Visit"],
-    "tags": ["islands", "beaches", "family", "nature"],
-    "hero_image_url": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80",
-    "image_attribution": "Unsplash Open Attribution",
+    "activities": [
+      "Beach Sunset",
+      "Guided Coral Snorkeling",
+      "Cellular Jail Heritage Visit"
+    ],
+    "tags": [
+      "islands",
+      "beaches",
+      "family",
+      "nature"
+    ],
+    "hero_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Havelock%2C_Andaman_%26_Nicobar_Islands.JPG/1280px-Havelock%2C_Andaman_%26_Nicobar_Islands.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image_attribution": "Wikimedia Commons / Wikipedia (Havelock Island)",
     "is_featured": true,
     "is_trending": true,
     "popularity_score": 94,
@@ -1138,10 +1338,19 @@
     "best_visiting_season": "November to April",
     "best_season_source": "Assam Tourism Development Corporation",
     "budget_tier": "moderate",
-    "activities": ["Jeep Wildlife Safari", "Orchid Park Visit", "Assamese Tea Estate Tour"],
-    "tags": ["wildlife", "unesco", "nature", "family"],
-    "hero_image_url": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80",
-    "image_attribution": "Unsplash Open Attribution",
+    "activities": [
+      "Jeep Wildlife Safari",
+      "Orchid Park Visit",
+      "Assamese Tea Estate Tour"
+    ],
+    "tags": [
+      "wildlife",
+      "unesco",
+      "nature",
+      "family"
+    ],
+    "hero_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Beauty_of_Kaziranga_National_Park.jpg/1280px-Beauty_of_Kaziranga_National_Park.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image_attribution": "Wikimedia Commons / Wikipedia (Kaziranga National Park)",
     "is_featured": true,
     "is_trending": false,
     "popularity_score": 91,
@@ -1182,10 +1391,19 @@
     "best_visiting_season": "October to April",
     "best_season_source": "Meghalaya Tourism",
     "budget_tier": "budget",
-    "activities": ["Nongriat Trek", "Waterfall Viewpoints", "Dawki Boating"],
-    "tags": ["waterfalls", "adventure", "nature", "northeast"],
-    "hero_image_url": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80",
-    "image_attribution": "Unsplash Open Attribution",
+    "activities": [
+      "Nongriat Trek",
+      "Waterfall Viewpoints",
+      "Dawki Boating"
+    ],
+    "tags": [
+      "waterfalls",
+      "adventure",
+      "nature",
+      "northeast"
+    ],
+    "hero_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Living_root_bridges%2C_Nongriat_village%2C_Meghalaya2.jpg/1280px-Living_root_bridges%2C_Nongriat_village%2C_Meghalaya2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image_attribution": "Wikimedia Commons / Wikipedia (Living root bridge)",
     "is_featured": true,
     "is_trending": true,
     "popularity_score": 93,
@@ -1226,10 +1444,19 @@
     "best_visiting_season": "March to May and October to December",
     "best_season_source": "West Bengal Tourism Development Corporation",
     "budget_tier": "moderate",
-    "activities": ["DHR Joy Ride", "Tiger Hill Sunrise", "Tea Tasting"],
-    "tags": ["hills", "unesco", "tea", "family"],
-    "hero_image_url": "https://images.unsplash.com/photo-1558431382-27e303142255?auto=format&fit=crop&w=1200&q=80",
-    "image_attribution": "Unsplash Open Attribution",
+    "activities": [
+      "DHR Joy Ride",
+      "Tiger Hill Sunrise",
+      "Tea Tasting"
+    ],
+    "tags": [
+      "hills",
+      "unesco",
+      "tea",
+      "family"
+    ],
+    "hero_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/DarjeelingTrainFruitshop_%282%29.jpg/1280px-DarjeelingTrainFruitshop_%282%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image_attribution": "Wikimedia Commons / Wikipedia (Darjeeling)",
     "is_featured": true,
     "is_trending": false,
     "popularity_score": 90,
@@ -1270,10 +1497,19 @@
     "best_visiting_season": "November to February",
     "best_season_source": "Tourism Corporation of Gujarat Limited (TCGL)",
     "budget_tier": "moderate",
-    "activities": ["Full-Moon Salt Desert Walk", "Rogan Art & Weaving Village Visit", "Dholavira UNESCO Harappan Site"],
-    "tags": ["desert", "culture", "craft", "family"],
-    "hero_image_url": "https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?auto=format&fit=crop&w=1200&q=80",
-    "image_attribution": "Unsplash Open Attribution",
+    "activities": [
+      "Full-Moon Salt Desert Walk",
+      "Rogan Art & Weaving Village Visit",
+      "Dholavira UNESCO Harappan Site"
+    ],
+    "tags": [
+      "desert",
+      "culture",
+      "craft",
+      "family"
+    ],
+    "hero_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Rann_of_Kutch_-_White_Desert.jpg/1280px-Rann_of_Kutch_-_White_Desert.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image_attribution": "Wikimedia Commons / Wikipedia (Rann of Kutch)",
     "is_featured": true,
     "is_trending": false,
     "popularity_score": 89,
@@ -1314,10 +1550,19 @@
     "best_visiting_season": "October to March",
     "best_season_source": "Odisha Tourism (OTDC)",
     "budget_tier": "budget",
-    "activities": ["UNESCO Temple Architecture Tour", "Pattachitra Craft Visit", "Marine Drive Coastal Walk"],
-    "tags": ["unesco", "temple", "beach", "heritage"],
-    "hero_image_url": "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=1200&q=80",
-    "image_attribution": "Unsplash Open Attribution",
+    "activities": [
+      "UNESCO Temple Architecture Tour",
+      "Pattachitra Craft Visit",
+      "Marine Drive Coastal Walk"
+    ],
+    "tags": [
+      "unesco",
+      "temple",
+      "beach",
+      "heritage"
+    ],
+    "hero_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Konarka_Temple.jpg/1280px-Konarka_Temple.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image_attribution": "Wikimedia Commons / Wikipedia (Konark Sun Temple)",
     "is_featured": false,
     "is_trending": false,
     "popularity_score": 88,
@@ -1358,10 +1603,18 @@
     "best_visiting_season": "October to March",
     "best_season_source": "Madhya Pradesh Tourism Board",
     "budget_tier": "moderate",
-    "activities": ["Western Group Monument Tour", "Evening Heritage Walk", "Nearby Panna Reserve"],
-    "tags": ["unesco", "monuments", "heritage"],
-    "hero_image_url": "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1200&q=80",
-    "image_attribution": "Unsplash Open Attribution",
+    "activities": [
+      "Western Group Monument Tour",
+      "Evening Heritage Walk",
+      "Nearby Panna Reserve"
+    ],
+    "tags": [
+      "unesco",
+      "monuments",
+      "heritage"
+    ],
+    "hero_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/1_Khajuraho.jpg/1280px-1_Khajuraho.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image_attribution": "Wikimedia Commons / Wikipedia (Khajuraho Group of Monuments)",
     "is_featured": false,
     "is_trending": false,
     "popularity_score": 86,
@@ -1402,10 +1655,19 @@
     "best_visiting_season": "October to March",
     "best_season_source": "Punjab Heritage & Tourism Promotion Board",
     "budget_tier": "budget",
-    "activities": ["Harmandir Sahib Darshan", "Partition Museum", "Old City Food Walk"],
-    "tags": ["temples", "food", "history", "family"],
-    "hero_image_url": "https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=1200&q=80",
-    "image_attribution": "Unsplash Open Attribution",
+    "activities": [
+      "Harmandir Sahib Darshan",
+      "Partition Museum",
+      "Old City Food Walk"
+    ],
+    "tags": [
+      "temples",
+      "food",
+      "history",
+      "family"
+    ],
+    "hero_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/The_Golden_Temple_of_Amrithsar_7.jpg/1280px-The_Golden_Temple_of_Amrithsar_7.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image_attribution": "Wikimedia Commons / Wikipedia (Golden Temple)",
     "is_featured": true,
     "is_trending": false,
     "popularity_score": 94,
@@ -1446,10 +1708,18 @@
     "best_visiting_season": "September to February",
     "best_season_source": "Andhra Pradesh Tourism Development Corporation (APTDC)",
     "budget_tier": "budget",
-    "activities": ["Temple Pilgrimage", "Chandragiri Fort Heritage", "Natural Arch Silathoranam"],
-    "tags": ["temples", "pilgrimage", "family"],
-    "hero_image_url": "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=1200&q=80",
-    "image_attribution": "Unsplash Open Attribution",
+    "activities": [
+      "Temple Pilgrimage",
+      "Chandragiri Fort Heritage",
+      "Natural Arch Silathoranam"
+    ],
+    "tags": [
+      "temples",
+      "pilgrimage",
+      "family"
+    ],
+    "hero_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Tirumala_090615.jpg/1280px-Tirumala_090615.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image_attribution": "Wikimedia Commons / Wikipedia (Venkateswara Temple, Tirumala)",
     "is_featured": false,
     "is_trending": false,
     "popularity_score": 88,
@@ -1490,10 +1760,19 @@
     "best_visiting_season": "March to June and October to November",
     "best_season_source": "Arunachal Pradesh Tourism",
     "budget_tier": "moderate",
-    "activities": ["Monastery Tour", "Sela Pass Crossing", "Alpine Lake Views"],
-    "tags": ["monastery", "mountains", "adventure", "northeast"],
-    "hero_image_url": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80",
-    "image_attribution": "Unsplash Open Attribution",
+    "activities": [
+      "Monastery Tour",
+      "Sela Pass Crossing",
+      "Alpine Lake Views"
+    ],
+    "tags": [
+      "monastery",
+      "mountains",
+      "adventure",
+      "northeast"
+    ],
+    "hero_image_url": "https://upload.wikimedia.org/wikipedia/commons/9/92/TawangMonastery.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "image_attribution": "Wikimedia Commons / Wikipedia (Tawang Monastery)",
     "is_featured": false,
     "is_trending": false,
     "popularity_score": 84,
@@ -1534,10 +1813,18 @@
     "best_visiting_season": "October to March",
     "best_season_source": "Bihar State Tourism Development Corporation",
     "budget_tier": "budget",
-    "activities": ["Mahabodhi Meditation", "International Monasteries Walk", "Nalanda Excursion"],
-    "tags": ["unesco", "spiritual", "heritage"],
-    "hero_image_url": "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1200&q=80",
-    "image_attribution": "Unsplash Open Attribution",
+    "activities": [
+      "Mahabodhi Meditation",
+      "International Monasteries Walk",
+      "Nalanda Excursion"
+    ],
+    "tags": [
+      "unesco",
+      "spiritual",
+      "heritage"
+    ],
+    "hero_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Mahabodhitemple.jpg/1280px-Mahabodhitemple.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image_attribution": "Wikimedia Commons / Wikipedia (Mahabodhi Temple)",
     "is_featured": false,
     "is_trending": false,
     "popularity_score": 85,
@@ -1578,10 +1865,18 @@
     "best_visiting_season": "September to February",
     "best_season_source": "Chhattisgarh Tourism Board",
     "budget_tier": "budget",
-    "activities": ["Waterfall Viewpoint", "Kanger Valley Caves", "Tribal Craft Visit"],
-    "tags": ["waterfalls", "nature", "culture"],
-    "hero_image_url": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80",
-    "image_attribution": "Unsplash Open Attribution",
+    "activities": [
+      "Waterfall Viewpoint",
+      "Kanger Valley Caves",
+      "Tribal Craft Visit"
+    ],
+    "tags": [
+      "waterfalls",
+      "nature",
+      "culture"
+    ],
+    "hero_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Chitrakot_waterfalls.JPG/1280px-Chitrakot_waterfalls.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image_attribution": "Wikimedia Commons / Wikipedia (Chitrakote Falls)",
     "is_featured": false,
     "is_trending": false,
     "popularity_score": 81,
@@ -1622,10 +1917,17 @@
     "best_visiting_season": "October to March",
     "best_season_source": "Haryana Tourism Corporation",
     "budget_tier": "budget",
-    "activities": ["Sarovar Walk", "Museum Visit"],
-    "tags": ["temples", "history", "family"],
-    "hero_image_url": "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1200&q=80",
-    "image_attribution": "Unsplash Open Attribution",
+    "activities": [
+      "Sarovar Walk",
+      "Museum Visit"
+    ],
+    "tags": [
+      "temples",
+      "history",
+      "family"
+    ],
+    "hero_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Holy_pic_kkr.jpg/1280px-Holy_pic_kkr.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image_attribution": "Wikimedia Commons / Wikipedia (Brahma Sarovar)",
     "is_featured": false,
     "is_trending": false,
     "popularity_score": 76,
@@ -1666,10 +1968,16 @@
     "best_visiting_season": "October to February",
     "best_season_source": "Jharkhand Tourism Development Corporation",
     "budget_tier": "budget",
-    "activities": ["Waterfall Sightseeing", "Plateau Scenic Drive"],
-    "tags": ["waterfalls", "nature"],
-    "hero_image_url": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80",
-    "image_attribution": "Unsplash Open Attribution",
+    "activities": [
+      "Waterfall Sightseeing",
+      "Plateau Scenic Drive"
+    ],
+    "tags": [
+      "waterfalls",
+      "nature"
+    ],
+    "hero_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Hundru_Falls%2C_Jharkhand%2C_India_4.jpg/1280px-Hundru_Falls%2C_Jharkhand%2C_India_4.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image_attribution": "Wikimedia Commons / Wikipedia (Hundru Falls)",
     "is_featured": false,
     "is_trending": false,
     "popularity_score": 77,
@@ -1710,10 +2018,19 @@
     "best_visiting_season": "October to March",
     "best_season_source": "Manipur Tourism",
     "budget_tier": "budget",
-    "activities": ["Sendra Viewpoint", "Keibul Lamjao Sanctuary Visit", "Imphal Ima Market"],
-    "tags": ["wildlife", "lake", "northeast", "nature"],
-    "hero_image_url": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80",
-    "image_attribution": "Unsplash Open Attribution",
+    "activities": [
+      "Sendra Viewpoint",
+      "Keibul Lamjao Sanctuary Visit",
+      "Imphal Ima Market"
+    ],
+    "tags": [
+      "wildlife",
+      "lake",
+      "northeast",
+      "nature"
+    ],
+    "hero_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/The_Loktak_Lake.jpg/1280px-The_Loktak_Lake.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image_attribution": "Wikimedia Commons / Wikipedia (Loktak Lake)",
     "is_featured": false,
     "is_trending": false,
     "popularity_score": 82,
@@ -1754,10 +2071,18 @@
     "best_visiting_season": "October to March",
     "best_season_source": "Mizoram Tourism",
     "budget_tier": "moderate",
-    "activities": ["Reiek Peak Hike", "Heritage Village Tour", "Durtlang Hills Sunset"],
-    "tags": ["hills", "culture", "northeast"],
-    "hero_image_url": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80",
-    "image_attribution": "Unsplash Open Attribution",
+    "activities": [
+      "Reiek Peak Hike",
+      "Heritage Village Tour",
+      "Durtlang Hills Sunset"
+    ],
+    "tags": [
+      "hills",
+      "culture",
+      "northeast"
+    ],
+    "hero_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/DowntownAizawl.png/1280px-DowntownAizawl.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image_attribution": "Wikimedia Commons / Wikipedia (Aizawl)",
     "is_featured": false,
     "is_trending": false,
     "popularity_score": 78,
@@ -1798,10 +2123,18 @@
     "best_visiting_season": "October to May",
     "best_season_source": "Nagaland Tourism",
     "budget_tier": "moderate",
-    "activities": ["Khonoma Village Walk", "Dzukou Valley Trek", "Kisama Heritage Site"],
-    "tags": ["adventure", "culture", "northeast"],
-    "hero_image_url": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80",
-    "image_attribution": "Unsplash Open Attribution",
+    "activities": [
+      "Khonoma Village Walk",
+      "Dzukou Valley Trek",
+      "Kisama Heritage Site"
+    ],
+    "tags": [
+      "adventure",
+      "culture",
+      "northeast"
+    ],
+    "hero_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Breathtaking_beauty_of_Dzukou_Valley_in_Manipur-Nagaland_border_%28edit%29.jpg/1280px-Breathtaking_beauty_of_Dzukou_Valley_in_Manipur-Nagaland_border_%28edit%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image_attribution": "Wikimedia Commons / Wikipedia (Dzukou Valley)",
     "is_featured": false,
     "is_trending": false,
     "popularity_score": 83,
@@ -1842,10 +2175,19 @@
     "best_visiting_season": "March to May and October to December",
     "best_season_source": "Sikkim Tourism & Civil Aviation Department",
     "budget_tier": "moderate",
-    "activities": ["Rumtek Monastery Visit", "Tsomgo Lake Excursion", "MG Marg Walk"],
-    "tags": ["mountains", "monastery", "nature", "northeast"],
-    "hero_image_url": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80",
-    "image_attribution": "Unsplash Open Attribution",
+    "activities": [
+      "Rumtek Monastery Visit",
+      "Tsomgo Lake Excursion",
+      "MG Marg Walk"
+    ],
+    "tags": [
+      "mountains",
+      "monastery",
+      "nature",
+      "northeast"
+    ],
+    "hero_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Tsongmo_Lake_or_Changu_Lake_-_East_Sikkim.jpg/1280px-Tsongmo_Lake_or_Changu_Lake_-_East_Sikkim.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image_attribution": "Wikimedia Commons / Wikipedia (Lake Tsomgo)",
     "is_featured": true,
     "is_trending": false,
     "popularity_score": 90,
@@ -1886,10 +2228,19 @@
     "best_visiting_season": "October to February",
     "best_season_source": "Telangana State Tourism Development Corporation (TSTDC)",
     "budget_tier": "moderate",
-    "activities": ["Golconda Fort Climb", "Charminar & Old City Food Trail", "Salar Jung Museum"],
-    "tags": ["monuments", "food", "history", "family"],
-    "hero_image_url": "https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?auto=format&fit=crop&w=1200&q=80",
-    "image_attribution": "Unsplash Open Attribution",
+    "activities": [
+      "Golconda Fort Climb",
+      "Charminar & Old City Food Trail",
+      "Salar Jung Museum"
+    ],
+    "tags": [
+      "monuments",
+      "food",
+      "history",
+      "family"
+    ],
+    "hero_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Golconda_Fort_005.jpg/1280px-Golconda_Fort_005.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image_attribution": "Wikimedia Commons / Wikipedia (Golconda)",
     "is_featured": true,
     "is_trending": false,
     "popularity_score": 91,
@@ -1944,10 +2295,18 @@
     "best_visiting_season": "October to March",
     "best_season_source": "Tripura Tourism Development Corporation",
     "budget_tier": "budget",
-    "activities": ["Rudrasagar Boat Crossing", "Ujjayanta Palace Museum"],
-    "tags": ["palace", "lake", "northeast", "heritage"],
-    "hero_image_url": "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1200&q=80",
-    "image_attribution": "Unsplash Open Attribution",
+    "activities": [
+      "Rudrasagar Boat Crossing",
+      "Ujjayanta Palace Museum"
+    ],
+    "tags": [
+      "palace",
+      "lake",
+      "northeast",
+      "heritage"
+    ],
+    "hero_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Neer_Mahal%2C_the_water_palace_of_Tripura_02.jpg/1280px-Neer_Mahal%2C_the_water_palace_of_Tripura_02.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image_attribution": "Wikimedia Commons / Wikipedia (Neermahal)",
     "is_featured": false,
     "is_trending": false,
     "popularity_score": 78,
@@ -1988,10 +2347,18 @@
     "best_visiting_season": "October to March",
     "best_season_source": "Chandigarh Tourism",
     "budget_tier": "budget",
-    "activities": ["Rock Garden Walk", "Sukhna Lake Boating", "Capitol Complex Tour"],
-    "tags": ["architecture", "family", "unesco"],
-    "hero_image_url": "https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=1200&q=80",
-    "image_attribution": "Unsplash Open Attribution",
+    "activities": [
+      "Rock Garden Walk",
+      "Sukhna Lake Boating",
+      "Capitol Complex Tour"
+    ],
+    "tags": [
+      "architecture",
+      "family",
+      "unesco"
+    ],
+    "hero_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Chandigarh_Rock_Garden_4.jpg/1280px-Chandigarh_Rock_Garden_4.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image_attribution": "Wikimedia Commons / Wikipedia (Rock Garden of Chandigarh)",
     "is_featured": false,
     "is_trending": false,
     "popularity_score": 82,
@@ -2032,10 +2399,18 @@
     "best_visiting_season": "October to March",
     "best_season_source": "Daman & Diu Tourism Department",
     "budget_tier": "budget",
-    "activities": ["Diu Fort Walk", "Naida Caves Exploration", "Nagoa Beach Sunset"],
-    "tags": ["beaches", "fort", "islands"],
-    "hero_image_url": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80",
-    "image_attribution": "Unsplash Open Attribution",
+    "activities": [
+      "Diu Fort Walk",
+      "Naida Caves Exploration",
+      "Nagoa Beach Sunset"
+    ],
+    "tags": [
+      "beaches",
+      "fort",
+      "islands"
+    ],
+    "hero_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Diu_fort_Diu_india.jpg/1280px-Diu_fort_Diu_india.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "image_attribution": "Wikimedia Commons (Diu fort Diu india.jpg)",
     "is_featured": false,
     "is_trending": false,
     "popularity_score": 79,
@@ -2076,10 +2451,18 @@
     "best_visiting_season": "October to May",
     "best_season_source": "SPORTS Lakshadweep Tourism",
     "budget_tier": "luxury",
-    "activities": ["Lagoon Kayaking", "Coral Reef Snorkeling", "Sandbank Walk"],
-    "tags": ["islands", "beaches", "nature"],
-    "hero_image_url": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80",
-    "image_attribution": "Unsplash Open Attribution",
+    "activities": [
+      "Lagoon Kayaking",
+      "Coral Reef Snorkeling",
+      "Sandbank Walk"
+    ],
+    "tags": [
+      "islands",
+      "beaches",
+      "nature"
+    ],
+    "hero_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Agatti_Airstrip.jpg/1280px-Agatti_Airstrip.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image_attribution": "Wikimedia Commons / Wikipedia (Agatti Island)",
     "is_featured": true,
     "is_trending": true,
     "popularity_score": 90,
@@ -2120,10 +2503,19 @@
     "best_visiting_season": "October to March",
     "best_season_source": "Puducherry Tourism (PTDC)",
     "budget_tier": "moderate",
-    "activities": ["White Town Heritage Walk", "Promenade Sunrise", "Boulangerie & Tamil Food Trail"],
-    "tags": ["beaches", "culture", "food", "family"],
-    "hero_image_url": "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=1200&q=80",
-    "image_attribution": "Unsplash Open Attribution",
+    "activities": [
+      "White Town Heritage Walk",
+      "Promenade Sunrise",
+      "Boulangerie & Tamil Food Trail"
+    ],
+    "tags": [
+      "beaches",
+      "culture",
+      "food",
+      "family"
+    ],
+    "hero_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Town_Hall_of_Auroville.jpg/1280px-Town_Hall_of_Auroville.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image_attribution": "Wikimedia Commons / Wikipedia (Auroville)",
     "is_featured": true,
     "is_trending": false,
     "popularity_score": 89,
@@ -2164,10 +2556,19 @@
     "best_visiting_season": "October to March",
     "best_season_source": "Tamil Nadu Tourism Development Corporation (TTDC)",
     "budget_tier": "moderate",
-    "activities": ["Athangudi Tile Workshop", "Chettinad Banana-Leaf Feast", "Heritage Mansion Walk"],
-    "tags": ["food", "heritage", "culture", "tamil-nadu"],
-    "hero_image_url": "https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=1200&q=80",
-    "image_attribution": "Unsplash Open Attribution",
+    "activities": [
+      "Athangudi Tile Workshop",
+      "Chettinad Banana-Leaf Feast",
+      "Heritage Mansion Walk"
+    ],
+    "tags": [
+      "food",
+      "heritage",
+      "culture",
+      "tamil-nadu"
+    ],
+    "hero_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/The_Chettinad_palace_karaikudi_2013-09-07_00-11.jpg/1280px-The_Chettinad_palace_karaikudi_2013-09-07_00-11.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image_attribution": "Wikimedia Commons / Wikipedia (Chettinad)",
     "is_featured": true,
     "is_trending": false,
     "popularity_score": 87,
@@ -2208,10 +2609,19 @@
     "best_visiting_season": "October to April",
     "best_season_source": "Tamil Nadu Tourism Development Corporation (TTDC)",
     "budget_tier": "budget",
-    "activities": ["Ramanathaswamy Corridor Walk", "Pamban Bridge View", "Dhanushkodi Sunrise"],
-    "tags": ["islands", "temples", "beaches", "tamil-nadu"],
-    "hero_image_url": "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=1200&q=80",
-    "image_attribution": "Rohan M / Unsplash",
+    "activities": [
+      "Ramanathaswamy Corridor Walk",
+      "Pamban Bridge View",
+      "Dhanushkodi Sunrise"
+    ],
+    "tags": [
+      "islands",
+      "temples",
+      "beaches",
+      "tamil-nadu"
+    ],
+    "hero_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Pamban_Bridge_Train_Passing.jpg/1280px-Pamban_Bridge_Train_Passing.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image_attribution": "Wikimedia Commons / Wikipedia (Pamban Bridge)",
     "is_featured": false,
     "is_trending": true,
     "popularity_score": 92,
@@ -2266,10 +2676,19 @@
     "best_visiting_season": "October to March",
     "best_season_source": "Tamil Nadu Tourism Development Corporation (TTDC)",
     "budget_tier": "budget",
-    "activities": ["Tri-Sea Sunrise & Sunset", "Vivekananda Rock Ferry", "Padmanabhapuram Palace"],
-    "tags": ["beaches", "heritage", "family", "tamil-nadu"],
-    "hero_image_url": "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1200&q=80",
-    "image_attribution": "Siddhesh Mangela / Unsplash",
+    "activities": [
+      "Tri-Sea Sunrise & Sunset",
+      "Vivekananda Rock Ferry",
+      "Padmanabhapuram Palace"
+    ],
+    "tags": [
+      "beaches",
+      "heritage",
+      "family",
+      "tamil-nadu"
+    ],
+    "hero_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/RockMemorial.jpg/1280px-RockMemorial.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image_attribution": "Wikimedia Commons / Wikipedia (Vivekananda Rock Memorial)",
     "is_featured": false,
     "is_trending": false,
     "popularity_score": 90,
@@ -2310,10 +2729,19 @@
     "best_visiting_season": "October to March",
     "best_season_source": "Delhi Tourism (DTTDC)",
     "budget_tier": "budget",
-    "activities": ["Heritage Street Food Trail", "Khari Baoli Spice Market", "Jama Masjid Courtyard"],
-    "tags": ["food", "culture", "budget", "market"],
-    "hero_image_url": "https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=1200&q=80",
-    "image_attribution": "Unsplash Open Attribution",
+    "activities": [
+      "Heritage Street Food Trail",
+      "Khari Baoli Spice Market",
+      "Jama Masjid Courtyard"
+    ],
+    "tags": [
+      "food",
+      "culture",
+      "budget",
+      "market"
+    ],
+    "hero_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Gurudwara_Sisganj_Sahib_Chandni_Chowk_19.jpg/1280px-Gurudwara_Sisganj_Sahib_Chandni_Chowk_19.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image_attribution": "Wikimedia Commons / Wikipedia (Chandni Chowk)",
     "is_featured": false,
     "is_trending": true,
     "popularity_score": 88,
@@ -2354,10 +2782,19 @@
     "best_visiting_season": "November to June",
     "best_season_source": "Uttarakhand Tourism / Corbett Tiger Reserve",
     "budget_tier": "moderate",
-    "activities": ["Authorized Jeep Safari", "Birdwatching Along Kosi River", "Garjiya Devi Temple"],
-    "tags": ["wildlife", "nature", "family", "safari"],
-    "hero_image_url": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80",
-    "image_attribution": "Unsplash Open Attribution",
+    "activities": [
+      "Authorized Jeep Safari",
+      "Birdwatching Along Kosi River",
+      "Garjiya Devi Temple"
+    ],
+    "tags": [
+      "wildlife",
+      "nature",
+      "family",
+      "safari"
+    ],
+    "hero_image_url": "https://upload.wikimedia.org/wikipedia/commons/7/78/Bengal-Tiger_Corbett_Uttarakhand_Dec-2013.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "image_attribution": "Wikimedia Commons / Wikipedia (Jim Corbett National Park)",
     "is_featured": false,
     "is_trending": false,
     "popularity_score": 89,

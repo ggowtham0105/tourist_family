@@ -9,7 +9,7 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import sessionmaker
 
 from backend.app.core.database import build_engine
-from backend.app.models.entities import DataIngestionLog, District, State
+from backend.app.models.entities import DataIngestionLog, Destination, District, State
 
 ROOT_DIR = Path(__file__).resolve().parents[2]
 
@@ -90,4 +90,12 @@ def test_end_to_end_etl_pipeline_is_idempotent(tmp_path):
         assert db.scalar(select(func.count(DataIngestionLog.id))) == 2
         tn = db.scalar(select(State).where(State.code == "TN"))
         assert db.scalar(select(func.count(District.id)).where(District.state_id == tn.id)) == 38
+
+        dest_urls = [u for u in db.scalars(select(Destination.hero_image_url)).all() if u]
+        state_urls = [u for u in db.scalars(select(State.hero_image_url)).all() if u]
+        tn_dist_urls = [u for u in db.scalars(select(District.hero_image_url).where(District.state_id == tn.id)).all() if u]
+        assert len(dest_urls) == db.scalar(select(func.count(Destination.id)))
+        assert len(dest_urls) == len(set(dest_urls))
+        assert len(state_urls) == 36 and len(set(state_urls)) == 36
+        assert len(tn_dist_urls) == 38 and len(set(tn_dist_urls)) == 38
 

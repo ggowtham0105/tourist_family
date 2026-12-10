@@ -22,7 +22,7 @@ from backend.app.core.config import get_settings
 from backend.app.core.database import SessionLocal, init_db
 from backend.app.core.logging_config import RequestLoggingMiddleware, configure_logging
 from backend.app.middleware.rate_limit import limiter
-from backend.app.models.entities import State
+from backend.app.models.entities import Destination, State
 
 
 configure_logging()
@@ -37,7 +37,9 @@ async def lifespan(_app: FastAPI):
     try:
         with SessionLocal() as db:
             state_count = db.scalar(select(func.count(State.id))) or 0
-        if state_count == 0:
+            dest_count = db.scalar(select(func.count(Destination.id))) or 0
+            distinct_dest_imgs = db.scalar(select(func.count(func.distinct(Destination.hero_image_url)))) or 0
+        if state_count == 0 or dest_count == 0 or distinct_dest_imgs < dest_count:
             runner_path = Path(__file__).resolve().parents[2] / "data-engineering" / "scripts" / "run_pipeline.py"
             if runner_path.exists():
                 spec = importlib.util.spec_from_file_location("startup_etl_runner", runner_path)
