@@ -6,6 +6,7 @@ import { formatINR, haversineKm } from '../utils/geo';
 import { AuthProvider } from '../context/AuthContext';
 import { ToastProvider } from '../context/ToastContext';
 import { LoginPage } from '../pages/LoginPage';
+import { HomePage } from '../pages/HomePage';
 
 describe('YatraVerse Frontend Utilities & Core Pages', () => {
   it('formats INR amounts deterministically', () => {
@@ -20,7 +21,7 @@ describe('YatraVerse Frontend Utilities & Core Pages', () => {
   });
 
   it('renders LoginPage with Sign In and Create Account tabs', () => {
-    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, status: 200, text: async () => '{}' }));
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, status: 200, headers: new Headers({ 'content-type': 'application/json' }), text: async () => '{}' }));
     render(
       <MemoryRouter>
         <AuthProvider>
@@ -32,6 +33,29 @@ describe('YatraVerse Frontend Utilities & Core Pages', () => {
     );
     expect(screen.getByText('Welcome Back to YatraVerse AI')).toBeTruthy();
     expect(screen.getByText('Create Account')).toBeTruthy();
+  });
+
+  it('renders HomePage hero and error banner cleanly when API returns HTML instead of JSON', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue({
+        ok: true,
+        status: 200,
+        headers: new Headers({ 'content-type': 'text/html' }),
+        text: async () => '<!doctype html><html></html>',
+      })
+    );
+    render(
+      <MemoryRouter>
+        <AuthProvider>
+          <ToastProvider>
+            <HomePage />
+          </ToastProvider>
+        </AuthProvider>
+      </MemoryRouter>
+    );
+    expect(screen.getByText('Your Journey Across India Starts Here.')).toBeTruthy();
+    expect(await screen.findByText(/Backend API returned HTML instead of JSON/i)).toBeTruthy();
   });
 });
 

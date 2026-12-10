@@ -2,8 +2,11 @@
 
 from __future__ import annotations
 
+import importlib.util
 import logging
+import sys
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.encoders import jsonable_encoder
@@ -12,13 +15,14 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from slowapi.errors import RateLimitExceeded
 from slowapi.middleware import SlowAPIMiddleware
-from sqlalchemy import text
+from sqlalchemy import func, select, text
 
 from backend.app.api.routes import admin, assistant, auth, budget, catalog, geo, trips
 from backend.app.core.config import get_settings
 from backend.app.core.database import SessionLocal, init_db
 from backend.app.core.logging_config import RequestLoggingMiddleware, configure_logging
 from backend.app.middleware.rate_limit import limiter
+from backend.app.models.entities import State
 
 
 configure_logging()
@@ -28,8 +32,23 @@ settings = get_settings()
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
-    """Initialize relational tables on startup cleanly."""
+    """Initialize relational tables and auto-seed India-wide catalog if database is empty."""
     init_db()
+    try:
+        with SessionLocal() as db:
+            state_count = db.scalar(select(func.count(State.id))) or 0
+        if state_count == 0:
+            runner_path = Path(__file__).resolve().parents[2] / "data-engineering" / "scripts" / "run_pipeline.py"
+            if runner_path.exists():
+                spec = importlib.util.spec_from_file_location("startup_etl_runner", runner_path)
+                mod = importlib.util.module_from_spec(spec)
+                sys.modules["startup_etl_runner"] = mod
+                assert spec and spec.loader
+                spec.loader.exec_module(mod)
+                mod.run_pipeline()
+                logger.info('"Auto-seeded empty database via ETL pipeline on startup"')
+    except Exception as exc:
+        logger.warning('"Startup auto-seed skipped/failed: %s"', exc)
     yield
 
 

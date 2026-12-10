@@ -55,11 +55,20 @@ async function apiFetch<T>(path: string, init: RequestInit = {}): Promise<T> {
   }
 
   const text = await res.text();
+  const contentType = res.headers.get('content-type') || '';
   let data: any = null;
-  try {
-    data = text ? JSON.parse(text) : null;
-  } catch {
-    data = { message: text };
+
+  if (text) {
+    if (contentType.includes('text/html') || text.trimStart().startsWith('<!doctype') || text.trimStart().startsWith('<html')) {
+      throw new Error(
+        'Backend API returned HTML instead of JSON. Ensure BACKEND_API_URL (Vercel) or VITE_API_BASE_URL is configured to your FastAPI server.'
+      );
+    }
+    try {
+      data = JSON.parse(text);
+    } catch {
+      throw new Error(`Invalid JSON response from API (${res.status}).`);
+    }
   }
 
   if (!res.ok) {

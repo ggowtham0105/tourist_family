@@ -26,7 +26,7 @@ class Settings(BaseSettings):
     secret_key: str = "dev-insecure-change-in-production-yatraverse"
     access_token_expire_minutes: int = 60 * 24
     cors_origins_raw: str = Field(
-        default="http://localhost:5173,http://localhost:3000,http://127.0.0.1:5173",
+        default="http://localhost:5173,http://localhost:3000,http://127.0.0.1:5173,https://tourist-family.vercel.app,https://tourist-family-i6za.vercel.app",
         alias="CORS_ORIGINS",
     )
 

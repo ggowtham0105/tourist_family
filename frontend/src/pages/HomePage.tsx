@@ -54,10 +54,10 @@ export function HomePage() {
         api.getDestinations({ featured: true, limit: 6 }),
         api.getDestinations({ trending: true, limit: 6 }),
       ]);
-      setStates(stRes);
-      setCategories(catRes);
-      setPopular(popRes.items);
-      setTrending(trRes.items);
+      setStates(Array.isArray(stRes) ? stRes : []);
+      setCategories(Array.isArray(catRes) ? catRes : []);
+      setPopular(Array.isArray(popRes?.items) ? popRes.items : []);
+      setTrending(Array.isArray(trRes?.items) ? trRes.items : []);
     } catch (err: any) {
       setError(err.message || 'Unable to load destinations.');
     } finally {

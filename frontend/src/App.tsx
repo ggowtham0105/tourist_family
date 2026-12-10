@@ -2,6 +2,7 @@ import React, { Suspense, lazy } from 'react';
 import { BrowserRouter, Link, Route, Routes } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import { ToastProvider } from './context/ToastContext';
+import { ErrorBoundary } from './components/ErrorBoundary';
 import { MainLayout } from './layouts/MainLayout';
 import { CardGridSkeleton, Button } from './components/ui';
 
@@ -50,33 +51,35 @@ function NotFoundPage() {
 
 export function App() {
   return (
-    <BrowserRouter>
-      <AuthProvider>
-        <ToastProvider>
-          <Suspense fallback={<RouteFallback />}>
-            <Routes>
-              <Route element={<MainLayout />}>
-                <Route path="/" element={<HomePage />} />
-                <Route path="/explore" element={<ExplorePage />} />
-                <Route path="/states/:slug" element={<StateDetailPage />} />
-                <Route path="/destinations/:slug" element={<DestinationDetailPage />} />
-                <Route path="/planner" element={<TripPlannerPage />} />
-                <Route path="/guide/:slug" element={<TripPlannerPage />} />
-                <Route path="/guide/:district/:id" element={<TripPlannerPage />} />
-                <Route path="/map" element={<InteractiveMapPage />} />
-                <Route path="/local-discovery" element={<LocalDiscoveryPage />} />
-                <Route path="/assistant" element={<AssistantPage />} />
-                <Route path="/budget" element={<BudgetManagerPage />} />
-                <Route path="/login" element={<LoginPage />} />
-                <Route path="/dashboard" element={<DashboardPage />} />
-                <Route path="/admin" element={<AdminDashboardPage />} />
-                <Route path="*" element={<NotFoundPage />} />
-              </Route>
-            </Routes>
-          </Suspense>
-        </ToastProvider>
-      </AuthProvider>
-    </BrowserRouter>
+    <ErrorBoundary>
+      <BrowserRouter>
+        <AuthProvider>
+          <ToastProvider>
+            <Suspense fallback={<RouteFallback />}>
+              <Routes>
+                <Route element={<MainLayout />}>
+                  <Route path="/" element={<HomePage />} />
+                  <Route path="/explore" element={<ExplorePage />} />
+                  <Route path="/states/:slug" element={<StateDetailPage />} />
+                  <Route path="/destinations/:slug" element={<DestinationDetailPage />} />
+                  <Route path="/planner" element={<TripPlannerPage />} />
+                  <Route path="/guide/:slug" element={<TripPlannerPage />} />
+                  <Route path="/guide/:district/:id" element={<TripPlannerPage />} />
+                  <Route path="/map" element={<InteractiveMapPage />} />
+                  <Route path="/local-discovery" element={<LocalDiscoveryPage />} />
+                  <Route path="/assistant" element={<AssistantPage />} />
+                  <Route path="/budget" element={<BudgetManagerPage />} />
+                  <Route path="/login" element={<LoginPage />} />
+                  <Route path="/dashboard" element={<DashboardPage />} />
+                  <Route path="/admin" element={<AdminDashboardPage />} />
+                  <Route path="*" element={<NotFoundPage />} />
+                </Route>
+              </Routes>
+            </Suspense>
+          </ToastProvider>
+        </AuthProvider>
+      </BrowserRouter>
+    </ErrorBoundary>
   );
 }
 
